@@ -16,12 +16,12 @@ import {
   AlarmClock,
   CheckCircle,
   XCircle,
-  AlertTriangle,
   Sun,
   DollarSign,
   PackageCheck,
   CalendarOff,
   Zap,
+  Thermometer,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -44,7 +44,7 @@ const iconMap = {
     Milk: MilkIcon,
     CalendarOff: CalendarOff,
     PackageCheck: PackageCheck,
-    Thermometer: AlertTriangle,
+    Thermometer: Thermometer,
     Rice: RiceIcon,
     Bread: BreadIcon,
     Snacks: SnacksIcon,
@@ -105,7 +105,7 @@ const getAlertIcon = (status: string, iconName: string) => {
     const Icon = getIcon(iconName);
     switch (status) {
         case "warning":
-            return React.cloneElement(Icon, { className: `${baseClasses} text-amber-500`});
+            return React.cloneElement(Icon, { className: `${baseClasses} text-accent`});
         case "critical":
             return React.cloneElement(Icon, { className: `${baseClasses} text-red-500`});
         case "ok":
@@ -123,7 +123,7 @@ const LiveAlertsWidget = () => (
     <CardContent>
       <ul className="space-y-3">
         {liveAlerts.map((alert, index) => (
-          <li key={index} className={`flex items-center gap-4 p-3 rounded-lg ${alert.status === 'critical' ? 'bg-red-500/10' : alert.status === 'warning' ? 'bg-amber-500/10' : ''}`}>
+          <li key={index} className={`flex items-center gap-4 p-3 rounded-lg ${alert.status === 'critical' ? 'bg-red-500/10' : alert.status === 'warning' ? 'bg-accent/10' : ''}`}>
              {getAlertIcon(alert.status, alert.icon)}
             <p className="font-medium">{alert.message}</p>
           </li>
@@ -189,8 +189,8 @@ export default async function DashboardPage() {
                 <ClientTime />
                 <p className="text-muted-foreground">शनिवार, 15 अक्टूबर 2023</p>
             </div>
-            <div className="flex items-center gap-2 text-amber-600 font-semibold bg-amber-500/10 px-3 py-2 rounded-full">
-                <Sun className="h-5 w-5" />
+            <div className="flex items-center gap-2 text-accent-foreground font-semibold bg-accent/10 px-3 py-2 rounded-full">
+                <Sun className="h-5 w-5 text-accent" />
                 <span>धूप, ग्राहक आने का गोल्डन टाइम</span>
             </div>
         </div>
