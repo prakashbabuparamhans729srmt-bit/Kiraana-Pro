@@ -1,3 +1,4 @@
+import React from "react";
 import {
   Card,
   CardContent,
@@ -20,10 +21,12 @@ import {
   DollarSign,
   PackageCheck,
   CalendarOff,
+  Zap,
+  ShieldCheck,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { todaysMissions, storeMetrics, liveAlerts, topSellers } from "@/lib/data";
+import { todaysMissions, storeMetrics, liveAlerts, topSellers, systemHealth } from "@/lib/data";
 import {
     RiceIcon,
     MilkIcon,
@@ -154,6 +157,46 @@ const TopSellersWidget = () => (
   </Card>
 );
 
+const getStatusIcon = (status: string) => {
+    switch (status) {
+        case "ok":
+            return <CheckCircle className="w-5 h-5 text-green-500" />;
+        case "warning":
+            return <AlertTriangle className="w-5 h-5 text-amber-500" />;
+        case "critical":
+            return <XCircle className="w-5 h-5 text-red-500" />;
+        default:
+            return <CheckCircle className="w-5 h-5 text-muted-foreground" />;
+    }
+};
+
+const SystemHealthWidget = () => (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <ShieldCheck className="w-6 h-6" />
+          A-Z सिस्टम चेक
+        </CardTitle>
+        <CardDescription>सभी सिस्टम्स का रियल-टाइम स्टेटस</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <ul className="space-y-3">
+          {systemHealth.map((item, index) => (
+            <li key={index} className={`flex items-center justify-between gap-4 p-3 rounded-lg ${item.status === 'critical' ? 'bg-red-500/10' : item.status === 'warning' ? 'bg-amber-500/10' : ''}`}>
+               <div className="flex items-center gap-3">
+                  {getStatusIcon(item.status)}
+                  <span className="font-medium">{item.name}</span>
+               </div>
+              <span className={`font-semibold ${item.status === 'ok' ? 'text-green-500' : item.status === 'warning' ? 'text-amber-500' : 'text-red-500'}`}>
+                  {item.message}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </CardContent>
+    </Card>
+  );
+
 export default function DashboardPage() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
@@ -196,6 +239,7 @@ export default function DashboardPage() {
             <div className="space-y-4">
                 <TodaysMissionWidget />
                 <LiveAlertsWidget />
+                <SystemHealthWidget />
             </div>
             <div className="space-y-4">
                 <RealTimeMetricsWidget />
