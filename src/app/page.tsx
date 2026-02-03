@@ -1,3 +1,88 @@
-export default function Home() {
-  return <></>;
+import Link from "next/link";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import AppLogo from "@/components/common/AppLogo";
+import { MapPin } from "lucide-react";
+
+export default function OnboardingPage() {
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8 bg-background">
+      <Card className="w-full max-w-md mx-auto shadow-2xl">
+        <CardHeader className="text-center">
+          <div className="mx-auto mb-4">
+            <AppLogo />
+          </div>
+          <CardTitle className="text-3xl font-headline text-primary">
+            Kiraana Pro
+          </CardTitle>
+          <CardDescription className="text-lg">
+            "आपकी किराना दुकान का स्मार्ट ब्रेन"
+          </CardDescription>
+          <p className="text-sm text-amber-500 font-semibold pt-2">
+            ⭐⭐⭐⭐⭐ 4.9/5 (50,000+ दुकानें)
+          </p>
+        </CardHeader>
+        <CardContent className="space-y-8 pt-4">
+          <div className="space-y-4">
+            <h3 className="font-semibold text-foreground">
+              🎯 आपकी दुकान का प्रकार:
+            </h3>
+            <RadioGroup defaultValue="medium" className="gap-4">
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="small" id="small" />
+                <Label htmlFor="small">छोटी किराना (300 sq ft)</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="medium" id="medium" />
+                <Label htmlFor="medium">मीडियम किराना (500 sq ft)</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="super" id="super" />
+                <Label htmlFor="super">सुपर किराना (1000+ sq ft)</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="minimart" id="minimart" />
+                <Label htmlFor="minimart">मिनी मार्ट</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="delivery" id="delivery" />
+                <Label htmlFor="delivery">होम डिलीवरी स्पेशलिस्ट</Label>
+              </div>
+            </RadioGroup>
+          </div>
+
+          <Separator />
+
+          <div className="space-y-4">
+            <h3 className="font-semibold text-foreground">📍 आपका लोकेशन:</h3>
+            <Button variant="outline" className="w-full justify-start text-left h-auto">
+              <MapPin className="mr-4 text-primary" />
+              <div>
+                <p className="font-semibold">🗺️ ऑटो-डिटेक्ट</p>
+                <p className="text-muted-foreground">मुंबई, महाराष्ट्र</p>
+              </div>
+            </Button>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Button asChild className="w-full">
+              <Link href="/dashboard">अगला कदम</Link>
+            </Button>
+            <Button variant="ghost" asChild className="w-full">
+               <Link href="/dashboard">स्किप</Link>
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </main>
+  );
 }
