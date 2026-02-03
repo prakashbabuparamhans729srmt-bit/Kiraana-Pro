@@ -4,26 +4,25 @@
 
 @layer base {
   :root {
-    --background: 140 100% 97%;
+    --background: 210 20% 98%;
     --foreground: 224 71% 4%;
-    --card: 140 100% 100%;
+    --card: 210 20% 100%;
     --card-foreground: 224 71% 4%;
-    --popover: 140 100% 100%;
+    --popover: 210 20% 100%;
     --popover-foreground: 224 71% 4%;
     --primary: 145 63% 47%;
     --primary-foreground: 145 63% 97%;
-    --secondary: 145 20% 90%;
-    --secondary-foreground: 224 71% 4%;
-    --muted: 145 20% 95%;
+    --secondary: 217 91% 59%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 20% 95%;
     --muted-foreground: 224 71% 25%;
     --accent: 38 92% 50%;
     --accent-foreground: 38 92% 5%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 145 20% 85%;
-    --input: 145 20% 90%;
-    --ring: 145 63% 47%;
-    --radius: 0.5rem;
+    --border: 210 20% 85%;
+    --input: 210 20% 90%;
+    --ring: 217 91% 59%;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
@@ -38,28 +37,35 @@
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --fresh: 160 76% 42%;
+    --grocery: 80 78% 46%;
+    --dairy: 48 93% 90%;
+    --spices: 0 72% 51%;
+    --beverages: 221 78% 42%;
+    --snacks: 24 95% 53%;
   }
 
   .dark {
     --background: 224 71% 4%;
-    --foreground: 140 100% 97%;
+    --foreground: 210 20% 98%;
     --card: 224 71% 4%;
-    --card-foreground: 140 100% 97%;
+    --card-foreground: 210 20% 98%;
     --popover: 224 71% 4%;
-    --popover-foreground: 140 100% 97%;
+    --popover-foreground: 210 20% 98%;
     --primary: 145 63% 47%;
     --primary-foreground: 145 63% 97%;
-    --secondary: 224 71% 10%;
-    --secondary-foreground: 140 100% 97%;
+    --secondary: 217 91% 59%;
+    --secondary-foreground: 0 0% 100%;
     --muted: 224 71% 10%;
-    --muted-foreground: 140 100% 80%;
+    --muted-foreground: 210 20% 80%;
     --accent: 38 92% 50%;
     --accent-foreground: 38 92% 5%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     --border: 224 71% 15%;
     --input: 224 71% 15%;
-    --ring: 145 63% 47%;
+    --ring: 217 91% 59%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
@@ -96,14 +102,76 @@
     animation: scan 2s linear infinite;
   }
 
-  .low-stock-pulse {
-    animation: pulse-red 2s infinite;
+  .low-stock {
+    animation: pulse-green 2s infinite;
   }
 
   .express-mode {
     background: linear-gradient(90deg, #22c55e, #3b82f6, #22c55e);
     background-size: 200% 200%;
     animation: express-mode 2s ease infinite;
+  }
+
+  /* Bottom Action Bar for Mobile */
+  .kirana-quick-actions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid #e5e7eb;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0.5rem;
+    z-index: 1000;
+  }
+  .quick-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .quick-action-btn:active {
+    background: #f3f4f6;
+  }
+
+  /* Large touch targets for billing */
+  .billing-item {
+    min-height: 60px;
+    min-width: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    background: #f9fafb;
+    touch-action: manipulation;
+  }
+
+  .billing-item:active {
+    transform: scale(0.95);
+    background: #e5e7eb;
+  }
+
+  /* Offline indicator */
+  .offline-indicator {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #f59e0b;
+    color: white;
+    padding: 0.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    z-index: 1001;
+  }
+
+  /* Local storage sync animation */
+  .syncing {
+    animation: sync-pulse 1s infinite;
   }
 }
 
@@ -116,13 +184,13 @@
   }
 }
 
-@keyframes pulse-red {
+@keyframes pulse-green {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
   }
   50% {
-    box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
   }
 }
 
@@ -135,5 +203,15 @@
   }
   100% {
     background-position: 0% 50%;
+  }
+}
+
+@keyframes sync-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
   }
 }

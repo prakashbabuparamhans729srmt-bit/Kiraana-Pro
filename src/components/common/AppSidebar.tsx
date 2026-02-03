@@ -23,6 +23,11 @@ import {
     Menu,
     Bot,
     BarChart,
+    Truck,
+    Bike,
+    Landmark,
+    Store,
+    Users,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -33,8 +38,13 @@ const navItems = [
     { href: "/inventory", icon: Box, label: "इन्वेंटरी" },
     { href: "/billing", icon: Zap, label: "क्विक बिल" },
     { href: "/orders", icon: ShoppingCart, label: "ऑर्डर मैनेज" },
+    { href: "/suppliers", icon: Truck, label: "सप्लायर" },
+    { href: "/customers", icon: Users, label: "ग्राहक" },
+    { href: "/delivery", icon: Bike, label: "डिलीवरी" },
+    { href: "/finance", icon: Landmark, label: "फाइनेंस" },
+    { href: "/analytics", icon: BarChart, label: "एनालिटिक्स & AI" },
+    { href: "/multi-store", icon: Store, label: "मल्टी-स्टोर" },
     { href: "/ai-assistant", icon: Bot, label: "AI असिस्टेंट" },
-    { href: "/reports", icon: BarChart, label: "रिपोर्ट" },
     { href: "/profile", icon: User, label: "प्रोफाइल" },
 ];
 
