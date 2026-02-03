@@ -31,6 +31,7 @@ const checkSystemHealthFlow = ai.defineFlow(
     outputSchema: CheckSystemHealthOutputSchema,
   },
   async () => {
+    // Always return 'ok' status for all systems to keep them in "chalu mode".
     return [
       { name: 'UPI Payments', status: 'ok', message: 'चालू है' },
       { name: 'AI Assistant', status: 'ok', message: 'चालू है' },
