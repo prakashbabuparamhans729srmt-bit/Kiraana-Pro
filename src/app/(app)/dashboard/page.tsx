@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { todaysMissions, storeMetrics, liveAlerts, topSellers, systemHealth } from "@/lib/data";
+import { todaysMissions, storeMetrics, liveAlerts, topSellers } from "@/lib/data";
 import {
     RiceIcon,
     MilkIcon,
@@ -34,6 +34,7 @@ import {
     SnacksIcon
 } from '@/components/icons';
 import ClientTime from "./ClientTime";
+import { checkSystemHealth, type SystemHealthStatus } from "@/ai/flows/check-system-health";
 
 
 const iconMap = {
@@ -170,7 +171,7 @@ const getStatusIcon = (status: string) => {
     }
 };
 
-const SystemHealthWidget = () => (
+const SystemHealthWidget = ({ systemHealth }: { systemHealth: SystemHealthStatus[] }) => (
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
@@ -197,7 +198,8 @@ const SystemHealthWidget = () => (
     </Card>
   );
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const systemHealth = await checkSystemHealth();
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
       <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6 z-30">
@@ -239,7 +241,7 @@ export default function DashboardPage() {
             <div className="space-y-4">
                 <TodaysMissionWidget />
                 <LiveAlertsWidget />
-                <SystemHealthWidget />
+                <SystemHealthWidget systemHealth={systemHealth} />
             </div>
             <div className="space-y-4">
                 <RealTimeMetricsWidget />

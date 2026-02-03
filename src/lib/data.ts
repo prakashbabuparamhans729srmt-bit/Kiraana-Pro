@@ -53,11 +53,3 @@ export const navItems = [
     { href: "/orders", icon: "ShoppingCart", label: "ऑर्डर मैनेज" },
     { href: "/profile", icon: "User", label: "प्रोफाइल" },
 ];
-
-export const systemHealth = [
-    { name: "UPI Payments", status: "ok", message: "ऑनलाइन" },
-    { name: "AI Assistant", status: "ok", message: "तैयार" },
-    { name: "Inventory Sync", status: "warning", message: "5 मिनट पहले" },
-    { name: "Database", status: "ok", message: "कनेक्टेड" },
-    { name: "Alerts System", status: "ok", message: "एक्टिव" },
-  ];
