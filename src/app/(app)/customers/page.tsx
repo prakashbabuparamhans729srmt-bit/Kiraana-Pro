@@ -1,18 +1,108 @@
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Users } from "lucide-react";
+'use client';
+
+import React, { useState } from 'react';
+import { Users, Search, UserPlus } from 'lucide-react';
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import {
+  Table,
+  TableHeader,
+  TableRow,
+  TableHead,
+  TableBody,
+  TableCell,
+} from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { customers } from '@/lib/data';
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+
+const getSegmentBadge = (segment: string) => {
+  switch (segment) {
+    case 'VIP':
+      return <Badge className="bg-amber-500 text-white border-amber-400">{segment}</Badge>;
+    case 'Regular':
+      return <Badge variant="secondary" className="bg-blue-500/20 text-blue-700 border-blue-400">{segment}</Badge>;
+    case 'Occasional':
+      return <Badge variant="outline" className="border-border/80">{segment}</Badge>;
+    default:
+      return <Badge>{segment}</Badge>;
+  }
+};
 
 export default function CustomersPage() {
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const filteredCustomers = customers.filter(customer =>
+    customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    customer.phone.includes(searchTerm)
+  );
+
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background p-4 md:p-8">
-      <Card>
+    <div className="flex min-h-screen w-full flex-col bg-background p-4 md:p-8 text-foreground">
+      <Card className="bg-card/50 border-border/50">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Users />
-            ग्राहक
+          <CardTitle className="flex items-center gap-2 text-2xl">
+            <Users className="w-7 h-7" />
+            ग्राहक मैनेजमेंट
           </CardTitle>
+          <CardDescription>
+            अपने ग्राहकों को देखें, सेगमेंट करें और मैनेज करें।
+          </CardDescription>
         </CardHeader>
         <CardContent>
-          <p>यह पेज निर्माणाधीन है। (This page is under construction.)</p>
+          <div className="flex items-center gap-4 mb-6">
+            <div className="relative w-full sm:max-w-sm">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+              <Input
+                placeholder="ग्राहक का नाम या फ़ोन नंबर खोजें..."
+                className="pl-10 bg-background/70"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+            </div>
+            <Button className="ml-auto bg-primary/90 hover:bg-primary">
+              <UserPlus className="mr-2 h-4 w-4" /> नया ग्राहक
+            </Button>
+          </div>
+
+          <div className="border rounded-lg overflow-hidden border-border/50">
+            <Table>
+              <TableHeader className="bg-muted/50">
+                <TableRow>
+                  <TableHead>ग्राहक</TableHead>
+                  <TableHead>फ़ोन नंबर</TableHead>
+                  <TableHead>सेगमेंट</TableHead>
+                  <TableHead className="text-right">एक्शन्स</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {filteredCustomers.map((customer) => (
+                  <TableRow key={customer.id} className="hover:bg-muted/30">
+                    <TableCell className="font-medium">
+                      <div className="flex items-center gap-3">
+                        <Avatar>
+                          <AvatarImage src={customer.avatar} alt={customer.name} />
+                          <AvatarFallback>{customer.name.substring(0,2)}</AvatarFallback>
+                        </Avatar>
+                        {customer.name}
+                      </div>
+                    </TableCell>
+                    <TableCell>{customer.phone}</TableCell>
+                    <TableCell>{getSegmentBadge(customer.segment)}</TableCell>
+                    <TableCell className="text-right">
+                        <Button variant="ghost" size="sm">प्रोफाइल देखें</Button>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+            {filteredCustomers.length === 0 && (
+                <div className="text-center py-12 text-muted-foreground">
+                    <p>कोई ग्राहक नहीं मिला।</p>
+                </div>
+            )}
         </CardContent>
       </Card>
     </div>

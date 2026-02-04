@@ -12,12 +12,11 @@ export function UPIIcon(props: React.SVGProps<SVGSVGElement>) {
             strokeLinecap="round"
             strokeLinejoin="round"
         >
-            <path d="M8 11V8.5a2.5 2.5 0 1 1 5 0V11" />
-            <path d="M10.5 11h-3" />
-            <path d="M14 11V8h2.5" />
-            <path d="M14 11v3" />
-            <path d="M3.5 8.5v6" />
-            <path d="M3.5 11.5h3" />
+            <path d="M4 4h16v2.4A7.5 7.5 0 0 1 12.5 14H4" />
+            <path d="M4 14v6h16v-2.5" />
+            <path d="M11.5 4v10" />
+            <path d="m9 10 2.5 4 2.5-4" />
+            <path d="M18.5 10a2.5 2.5 0 1 1-5 0" />
         </svg>
     );
 }

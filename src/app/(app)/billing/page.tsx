@@ -1,20 +1,192 @@
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Zap } from "lucide-react";
+'use client';
+
+import React, { useState } from 'react';
+import { Zap, Search, Plus, Minus, X, UserPlus, Receipt, MessageSquare } from 'lucide-react';
+import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { inventoryItems, customers } from '@/lib/data';
+import { Separator } from '@/components/ui/separator';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import Image from 'next/image';
+import { UPIIcon } from '@/components/icons';
+
+type CartItem = {
+  id: number;
+  name: string;
+  price: number;
+  quantity: number;
+};
 
 export default function BillingPage() {
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCustomer, setSelectedCustomer] = useState(customers[0]);
+
+  const addToCart = (product: typeof inventoryItems[0]) => {
+    setCart(prevCart => {
+      const existingItem = prevCart.find(item => item.id === product.id);
+      if (existingItem) {
+        return prevCart.map(item =>
+          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+        );
+      }
+      return [...prevCart, { id: product.id, name: product.name, price: product.price, quantity: 1 }];
+    });
+  };
+
+  const updateQuantity = (id: number, delta: number) => {
+    setCart(prevCart =>
+      prevCart.map(item =>
+        item.id === id ? { ...item, quantity: Math.max(1, item.quantity + delta) } : item
+      ).filter(item => item.quantity > 0)
+    );
+  };
+
+  const removeFromCart = (id: number) => {
+    setCart(cart.filter(item => item.id !== id));
+  };
+  
+  const clearCart = () => {
+      setCart([]);
+  }
+
+  const filteredProducts = inventoryItems.filter(item =>
+    item.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const discount = selectedCustomer.segment === 'VIP' ? subtotal * 0.05 : 0;
+  const total = subtotal - discount;
+
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background p-4 md:p-8">
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Zap />
-            क्विक बिल
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p>यह पेज निर्माणाधीन है। (This page is under construction.)</p>
-        </CardContent>
-      </Card>
+    <div className="flex min-h-screen w-full flex-col bg-background p-4 md:p-8 text-foreground">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 h-full">
+        {/* Products Grid */}
+        <div className="lg:col-span-2">
+            <Card className="h-full flex flex-col bg-card/50 border-border/50">
+                <CardHeader>
+                    <CardTitle className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                            <Zap className="text-primary" />
+                            प्रोडक्ट्स
+                        </div>
+                        <div className="relative w-full max-w-xs">
+                          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                          <Input
+                            placeholder="प्रोडक्ट खोजें या स्कैन करें..."
+                            className="pl-10 bg-background/70"
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                          />
+                        </div>
+                    </CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                    <ScrollArea className="h-[60vh] pr-4">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                            {filteredProducts.map(product => (
+                                <button key={product.id} onClick={() => addToCart(product)} className="billing-item group flex flex-col p-2 gap-2 text-center transition-all duration-200 bg-card hover:bg-accent/50 hover:shadow-md hover:border-primary/50 border border-border/50 rounded-lg">
+                                    <Image data-ai-hint={`${product.category} item`} src={`https://picsum.photos/seed/${product.id + 200}/100/100`} alt={product.name} width={60} height={60} className="rounded-md mx-auto" />
+                                    <p className="text-xs font-semibold leading-tight">{product.name}</p>
+                                    <p className="text-xs font-bold text-primary">₹{product.price}</p>
+                                </button>
+                            ))}
+                        </div>
+                    </ScrollArea>
+                </CardContent>
+            </Card>
+        </div>
+
+        {/* Billing Section */}
+        <div className="lg:col-span-1">
+          <Card className="h-full flex flex-col bg-card/50 border-border/50 express-mode-border">
+            <CardHeader className="express-mode text-background">
+              <CardTitle className="flex items-center gap-2 text-2xl">
+                ⚡ एक्सप्रेस बिलिंग
+              </CardTitle>
+              <CardDescription className="text-background/80">
+                गोल: 30 सेकंड प्रति बिल
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="p-4 flex-grow">
+                <div className="bg-accent/10 p-3 rounded-lg mb-4 flex justify-between items-center">
+                    <div className="flex items-center gap-3">
+                        <Avatar>
+                            <AvatarImage src={selectedCustomer.avatar} />
+                            <AvatarFallback>{selectedCustomer.name.substring(0,2)}</AvatarFallback>
+                        </Avatar>
+                        <div>
+                            <p className="font-bold">{selectedCustomer.name}</p>
+                            <p className="text-xs text-muted-foreground">{selectedCustomer.phone}</p>
+                        </div>
+                        {selectedCustomer.segment === 'VIP' && <Badge className="bg-amber-500 text-white border-amber-500">VIP</Badge>}
+                    </div>
+                    <Button variant="ghost" size="icon"><UserPlus className="h-5 w-5"/></Button>
+                </div>
+
+              <ScrollArea className="h-[35vh] mb-4 pr-3">
+                {cart.length > 0 ? (
+                  <div className="space-y-3">
+                    {cart.map(item => (
+                      <div key={item.id} className="flex items-center justify-between bg-card/80 p-2 rounded-md">
+                        <div className="flex-grow">
+                          <p className="font-semibold text-sm">{item.name}</p>
+                          <p className="text-xs text-muted-foreground">₹{item.price.toFixed(2)}</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => updateQuantity(item.id, -1)}><Minus className="h-4 w-4"/></Button>
+                          <span className="font-bold w-4 text-center">{item.quantity}</span>
+                           <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => updateQuantity(item.id, 1)}><Plus className="h-4 w-4"/></Button>
+                        </div>
+                        <p className="w-20 text-right font-bold">₹{(item.price * item.quantity).toFixed(2)}</p>
+                        <Button variant="ghost" size="icon" className="h-6 w-6 ml-2 text-destructive" onClick={() => removeFromCart(item.id)}><X className="h-4 w-4"/></Button>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-center h-full text-muted-foreground">
+                    <p>कार्ट खाली है।</p>
+                  </div>
+                )}
+              </ScrollArea>
+              
+                <Separator className="my-4 border-border/50"/>
+
+                <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                        <span>सब-टोटल</span>
+                        <span>₹{subtotal.toFixed(2)}</span>
+                    </div>
+                    {discount > 0 && 
+                        <div className="flex justify-between text-green-500">
+                            <span>VIP डिस्काउंट (5%)</span>
+                            <span>-₹{discount.toFixed(2)}</span>
+                        </div>
+                    }
+                    <div className="flex justify-between text-lg font-bold">
+                        <span>कुल</span>
+                        <span>₹{total.toFixed(2)}</span>
+                    </div>
+                </div>
+            </CardContent>
+            <CardFooter className="flex-col gap-2 p-4">
+              <div className="grid grid-cols-4 gap-2 w-full">
+                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50"><UPIIcon className="h-6 w-6 mb-1"/>UPI</Button>
+                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50">💳 कार्ड</Button>
+                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50">🏦 नेट</Button>
+                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50">💰 कैश</Button>
+              </div>
+              <div className="grid grid-cols-3 gap-2 w-full">
+                  <Button className="bg-primary/90 hover:bg-primary"><Receipt className="mr-2 h-4 w-4"/> प्रिंट बिल</Button>
+                  <Button variant="secondary" className="bg-green-500/80 hover:bg-green-500/90 text-white"><MessageSquare className="mr-2 h-4 w-4"/>WhatsApp</Button>
+                  <Button variant="destructive" onClick={clearCart}>नया बिल</Button>
+              </div>
+            </CardFooter>
+          </Card>
+        </div>
+      </div>
     </div>
   );
 }

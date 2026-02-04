@@ -10,10 +10,10 @@ export const todaysMissions = [
 ];
 
 export const storeMetrics = [
-  { label: "ग्राहक", value: "5", icon: Users, change: "+2" },
+  { label: "ग्राहक", value: "5", icon: "Users", change: "+2" },
   { label: "बिक्री", value: "₹1.2K", icon: "DollarSign", change: "+15%" },
-  { label: "लो स्टॉक", value: "3", icon: Box, change: "-1" },
-  { label: "औसत टाइम", value: "2m", icon: AlarmClock, change: "-10s" },
+  { label: "लो स्टॉक", value: "3", icon: "Box", change: "-1" },
+  { label: "औसत टाइम", value: "2m", icon: "AlarmClock", change: "-10s" },
 ];
 
 export const liveAlerts = [
@@ -25,12 +25,12 @@ export const liveAlerts = [
   {
     message: "ब्रेड एक्सपायरी: कल",
     status: "critical",
-    icon: CalendarOff,
+    icon: "CalendarOff",
   },
   {
     message: "UPI मशीन: ऑनलाइन",
     status: "ok",
-    icon: PackageCheck,
+    icon: "PackageCheck",
   },
   {
     message: "AC टेम्प: 24°C (हाई)",
@@ -52,4 +52,25 @@ export const navItems = [
     { href: "/billing", icon: "Zap", label: "क्विक बिल" },
     { href: "/orders", icon: "ShoppingCart", label: "ऑर्डर मैनेज" },
     { href: "/profile", icon: "User", label: "प्रोफाइल" },
+];
+
+export const inventoryItems = [
+  { id: 1, name: 'चावल (Basmati)', category: 'Grocery', stock: 50, unit: 'kg', price: 120, status: 'In Stock' },
+  { id: 2, name: 'आटा (Chakki Fresh)', category: 'Grocery', stock: 100, unit: 'kg', price: 40, status: 'In Stock' },
+  { id: 3, name: 'अमूल दूध (Toned)', category: 'Dairy', stock: 8, unit: 'L', price: 55, status: 'Low Stock' },
+  { id: 4, name: 'ब्रेड (White)', category: 'Dairy', stock: 25, unit: 'packs', price: 40, status: 'In Stock' },
+  { id: 5, name: 'दाल (Toor)', category: 'Grocery', stock: 30, unit: 'kg', price: 150, status: 'In Stock' },
+  { id: 6, name: 'Coca-Cola', category: 'Beverages', stock: 40, unit: 'bottles', price: 40, status: 'In Stock' },
+  { id: 7, name: 'Lays Chips (Classic)', category: 'Snacks', stock: 50, unit: 'packs', price: 20, status: 'In Stock' },
+  { id: 8, name: 'पार्ले-जी', category: 'Snacks', stock: 12, unit: 'packs', price: 5, status: 'Low Stock' },
+  { id: 9, name: 'लाइफबॉय साबुन', category: 'Personal Care', stock: 35, unit: 'pcs', price: 28, status: 'In Stock' },
+  { id: 10, name: 'हल्दी पाउडर', category: 'Spices', stock: 15, unit: 'kg', price: 200, status: 'In Stock' },
+];
+
+export const customers = [
+  { id: 1, name: 'अमित शर्मा', phone: '+91 98765 43210', segment: 'VIP', avatar: 'https://picsum.photos/seed/101/40/40' },
+  { id: 2, name: 'राजेश कुमार', phone: '+91 91234 56789', segment: 'Regular', avatar: 'https://picsum.photos/seed/102/40/40' },
+  { id: 3, name: 'सुनीता देवी', phone: '+91 99887 76655', segment: 'Regular', avatar: 'https://picsum.photos/seed/103/40/40' },
+  { id: 4, name: 'विक्रम सिंह', phone: '+91 88776 65544', segment: 'Occasional', avatar: 'https://picsum.photos/seed/104/40/40' },
+  { id: 5, name: 'पूजा मेहता', phone: '+91 77665 54433', segment: 'VIP', avatar: 'https://picsum.photos/seed/105/40/40' },
 ];
