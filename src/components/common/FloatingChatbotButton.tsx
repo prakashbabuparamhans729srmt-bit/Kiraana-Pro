@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { Mic, Bot, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -37,7 +37,7 @@ const messages = [
   },
 ];
 
-export default function FloatingChatbotButton() {
+function FloatingChatbotButton() {
   const [open, setOpen] = useState(false);
   const { toast } = useToast();
   const userAvatar = PlaceHolderImages.find(img => img.id === 'chatbot-user-avatar');
@@ -137,3 +137,5 @@ export default function FloatingChatbotButton() {
     </Sheet>
   );
 }
+
+export default React.memo(FloatingChatbotButton);

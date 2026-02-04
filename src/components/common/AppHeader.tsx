@@ -1,5 +1,6 @@
 'use client';
 
+import React from "react";
 import Link from "next/link";
 import { Bell, Bot, BarChart, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,7 +9,7 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 import AppLogo from "./AppLogo";
 
 
-export default function AppHeader() {
+function AppHeader() {
   const { toast } = useToast();
 
   return (
@@ -52,3 +53,5 @@ export default function AppHeader() {
     </header>
   );
 }
+
+export default React.memo(AppHeader);
