@@ -7,7 +7,7 @@ export default function ClientTime() {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTime(new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }));
+      setTime(new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit', hour12: true }));
     }, 1000);
     return () => clearInterval(timer);
   }, []);
