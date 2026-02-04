@@ -28,7 +28,7 @@ type Message = {
 function FloatingChatbotButton() {
   const [open, setOpen] = useState(false);
   const { toast } = useToast();
-  const userAvatar = PlaceHolderImages.find(img => img.id === 'chatbot-user-avatar');
+  const userAvatar = PlaceHolderImages.find(img => img.id === 'sidebar-user-avatar');
 
   const [messages, setMessages] = useState<Message[]>([
     {

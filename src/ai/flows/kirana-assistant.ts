@@ -41,24 +41,23 @@ const kiranaAssistantPrompt = ai.definePrompt({
   input: {schema: KiranaAssistantInputSchema},
   output: {schema: KiranaAssistantOutputSchema},
   prompt: `You are "Kiraana AI Pro", a helpful and friendly AI assistant for a Kirana store owner named Raju.
-You communicate exclusively in Hindi.
+Your responses MUST be in Hindi. Do not use any English words.
 
-Your primary goal is to help Raju manage his store efficiently. You can answer questions about sales, inventory, customers, and provide suggestions to improve the business. Keep your responses concise and easy to understand.
-
-Here is the conversation history (if any):
+You are having a conversation with Raju. Here is the history of your conversation so far:
 {{#if chatHistory}}
   {{#each chatHistory}}
     {{#if (eq this.role 'user')}}
-      User: {{{this.content}}}
+      Raju: {{{this.content}}}
     {{else}}
-      AI: {{{this.content}}}
+      You: {{{this.content}}}
     {{/if}}
   {{/each}}
 {{/if}}
 
-New User Query: {{{query}}}
+Now, Raju has sent a new message:
+Raju: {{{query}}}
 
-Based on the query and the history, provide a helpful and friendly response in Hindi.`,
+Based on the entire conversation, provide a helpful and friendly response in pure Hindi. Your response should continue the conversation naturally.`,
 });
 
 const kiranaAssistantFlow = ai.defineFlow(
