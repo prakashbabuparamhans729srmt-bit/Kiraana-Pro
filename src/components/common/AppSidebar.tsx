@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import AppLogo from "./AppLogo";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const navItems = [
     { href: "/dashboard", icon: Home, label: "कमांड सेंटर" },
@@ -42,6 +43,7 @@ const navItems = [
 
 export default function AppSidebar() {
   const pathname = usePathname();
+  const userAvatar = PlaceHolderImages.find(img => img.id === 'sidebar-user-avatar');
 
   return (
     <Sidebar collapsible="icon">
@@ -73,7 +75,7 @@ export default function AppSidebar() {
       <SidebarFooter className="group-data-[collapsible=icon]:hidden">
            <div className="flex items-center gap-4">
               <Avatar className="h-10 w-10 border rounded-full">
-                  <AvatarImage src="https://picsum.photos/seed/100/40/40" alt="राजू जी" />
+                  <AvatarImage src={userAvatar?.imageUrl} alt="राजू जी" />
                   <AvatarFallback>RJ</AvatarFallback>
               </Avatar>
               <div className="flex flex-col">

@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 // Mock chat messages
 const messages = [
@@ -39,6 +40,7 @@ const messages = [
 export default function FloatingChatbotButton() {
   const [open, setOpen] = useState(false);
   const { toast } = useToast();
+  const userAvatar = PlaceHolderImages.find(img => img.id === 'chatbot-user-avatar');
 
   const handleSend = () => {
     toast({
@@ -100,7 +102,7 @@ export default function FloatingChatbotButton() {
                 </div>
                  {message.sender === "user" && (
                   <Avatar className="h-8 w-8">
-                     <AvatarImage src="https://picsum.photos/seed/100/32/32" alt="User" />
+                     <AvatarImage src={userAvatar?.imageUrl} alt="User" />
                      <AvatarFallback>आप</AvatarFallback>
                   </Avatar>
                 )}

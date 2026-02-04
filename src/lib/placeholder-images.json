@@ -1,3 +1,112 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "sidebar-user-avatar",
+      "description": "Avatar for the user in the sidebar",
+      "imageUrl": "https://images.unsplash.com/photo-1654110455429-cf322b40a906?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwcm9maWxlJTIwcGljdHVyZXxlbnwwfHx8fDE3NzAxODYwNTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "profile picture"
+    },
+    {
+      "id": "chatbot-user-avatar",
+      "description": "Avatar for the user in the chatbot",
+      "imageUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwcm9maWxlJTIwcGljdHVyZXxlbnwwfHx8fDE3NzAxODYwNTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "profile picture"
+    },
+    {
+      "id": "customer-1-avatar",
+      "description": "Avatar for customer Amit Sharma",
+      "imageUrl": "https://images.unsplash.com/photo-1564564244660-5d73c057f2d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtYW4lMjBmYWNlfGVufDB8fHx8MTc3MDA4MTk3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man face"
+    },
+    {
+      "id": "customer-2-avatar",
+      "description": "Avatar for customer Rajesh Kumar",
+      "imageUrl": "https://images.unsplash.com/photo-1624395213043-fa2e123b2656?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYW4lMjBmYWNlfGVufDB8fHx8MTc3MDA4MTk3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man face"
+    },
+    {
+      "id": "customer-3-avatar",
+      "description": "Avatar for customer Sunita Devi",
+      "imageUrl": "https://images.unsplash.com/photo-1579503841516-e0bd7fca5faa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMGZhY2V8ZW58MHx8fHwxNzcwMTUyNzkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman face"
+    },
+    {
+      "id": "customer-4-avatar",
+      "description": "Avatar for customer Vikram Singh",
+      "imageUrl": "https://images.unsplash.com/photo-1564564244660-5d73c057f2d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtYW4lMjBmYWNlfGVufDB8fHx8MTc3MDA4MTk3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man face"
+    },
+    {
+      "id": "customer-5-avatar",
+      "description": "Avatar for customer Pooja Mehta",
+      "imageUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3b21hbiUyMGZhY2V8ZW58MHx8fHwxNzcwMTUyNzkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman face"
+    },
+    {
+      "id": "product-1-image",
+      "description": "Image for product 1",
+      "imageUrl": "https://images.unsplash.com/photo-1651793371427-ad065df0d208?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyaWNlJTIwZ3JhaW58ZW58MHx8fHwxNzcwMTg4ODQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rice grain"
+    },
+    {
+      "id": "product-2-image",
+      "description": "Image for product 2",
+      "imageUrl": "https://images.unsplash.com/photo-1714842981153-ffeaf74e7a1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3aGVhdCUyMGZsb3VyfGVufDB8fHx8MTc3MDE4ODg0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wheat flour"
+    },
+    {
+      "id": "product-3-image",
+      "description": "Image for product 3",
+      "imageUrl": "https://images.unsplash.com/photo-1641320785764-17cd1ab58a42?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtaWxrJTIwY2FydG9ufGVufDB8fHx8MTc3MDE4MjA2OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "milk carton"
+    },
+    {
+      "id": "product-4-image",
+      "description": "Image for product 4",
+      "imageUrl": "https://images.unsplash.com/photo-1586765501508-cffc1fe200c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxicmVhZCUyMGxvYWZ8ZW58MHx8fHwxNzcwMTgxNTgyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bread loaf"
+    },
+    {
+      "id": "product-5-image",
+      "description": "Image for product 5",
+      "imageUrl": "https://images.unsplash.com/photo-1640965078800-7153f579c10a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxsZW50aWxzJTIwZGFsfGVufDB8fHx8MTc3MDE4ODg0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lentils dal"
+    },
+    {
+      "id": "product-6-image",
+      "description": "Image for product 6",
+      "imageUrl": "https://images.unsplash.com/photo-1643373976548-b6e76c05ef44?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzb2RhJTIwYm90dGxlfGVufDB8fHx8MTc3MDE2MTIwMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "soda bottle"
+    },
+    {
+      "id": "product-7-image",
+      "description": "Image for product 7",
+      "imageUrl": "https://images.unsplash.com/photo-1613919113640-25732ec5e61f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwb3RhdG8lMjBjaGlwc3xlbnwwfHx8fDE3NzAxNDQ2NzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "potato chips"
+    },
+    {
+      "id": "product-8-image",
+      "description": "Image for product 8",
+      "imageUrl": "https://images.unsplash.com/photo-1623587284536-842da2b009ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxiaXNjdWl0JTIwY29va2llfGVufDB8fHx8MTc3MDE4ODg0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "biscuit cookie"
+    },
+    {
+      "id": "product-9-image",
+      "description": "Image for product 9",
+      "imageUrl": "https://images.unsplash.com/photo-1650189608237-db034f45e552?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzb2FwJTIwYmFyfGVufDB8fHx8MTc3MDE4ODg0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "soap bar"
+    },
+    {
+      "id": "product-10-image",
+      "description": "Image for product 10",
+      "imageUrl": "https://images.unsplash.com/photo-1633881614907-8587c9b93c2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0dXJtZXJpYyUyMHBvd2RlcnxlbnwwfHx8fDE3NzAxMDM4NDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "turmeric powder"
+    },
+    {
+      "id": "product-11-image",
+      "description": "Image for product 11",
+      "imageUrl": "https://images.unsplash.com/photo-1641999163684-506ae493b8a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzYWx0JTIwc2hha2VyfGVufDB8fHx8MTc3MDE4ODg0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "salt shaker"
+    }
+  ]
 }

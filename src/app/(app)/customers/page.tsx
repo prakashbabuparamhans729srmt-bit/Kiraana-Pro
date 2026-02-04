@@ -17,13 +17,14 @@ import { Badge } from '@/components/ui/badge';
 import { customers } from '@/lib/data';
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useToast } from '@/hooks/use-toast';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const getSegmentBadge = (segment: string) => {
   switch (segment) {
     case 'VIP':
       return <Badge className="bg-accent text-accent-foreground border-accent">{segment}</Badge>;
     case 'Regular':
-      return <Badge variant="secondary">{segment}</Badge>;
+      return <Badge variant="secondary" className="bg-green-500/10 text-green-500 border-green-500/20">{segment}</Badge>;
     case 'Occasional':
       return <Badge variant="outline" className="border-border/80">{segment}</Badge>;
     default:
@@ -39,6 +40,11 @@ export default function CustomersPage() {
     customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     customer.phone.includes(searchTerm)
   );
+
+  const getCustomerImage = (avatarId: string | undefined) => {
+    if (!avatarId) return undefined;
+    return PlaceHolderImages.find(img => img.id === avatarId);
+  }
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
@@ -81,12 +87,14 @@ export default function CustomersPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filteredCustomers.map((customer) => (
+                {filteredCustomers.map((customer) => {
+                  const customerImage = getCustomerImage(customer.avatarId);
+                  return (
                   <TableRow key={customer.id} className="hover:bg-muted/30">
                     <TableCell className="font-medium">
                       <div className="flex items-center gap-3">
                         <Avatar className="rounded-full">
-                          <AvatarImage src={customer.avatar} alt={customer.name} />
+                          <AvatarImage src={customerImage?.imageUrl} alt={customer.name} />
                           <AvatarFallback>{customer.name.substring(0,2)}</AvatarFallback>
                         </Avatar>
                         {customer.name}
@@ -98,7 +106,7 @@ export default function CustomersPage() {
                         <Button variant="ghost" size="sm" onClick={() => toast({ title: "प्रोफाइल देखें", description: `Viewing profile for ${customer.name}`})}>प्रोफाइल देखें</Button>
                     </TableCell>
                   </TableRow>
-                ))}
+                )})}
               </TableBody>
             </Table>
           </div>

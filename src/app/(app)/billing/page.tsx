@@ -14,12 +14,14 @@ import { UPIIcon } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 type CartItem = {
   id: number;
   name: string;
   price: number;
   quantity: number;
+  imageId: string;
 };
 
 export default function BillingPage() {
@@ -27,8 +29,14 @@ export default function BillingPage() {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCustomer, setSelectedCustomer] = useState(customers[0]);
+  const selectedCustomerImage = PlaceHolderImages.find(img => img.id === selectedCustomer.avatarId);
 
-  const addToCart = (product: typeof inventoryItems[0]) => {
+  const getProductImage = (imageId: string | undefined) => {
+    if (!imageId) return undefined;
+    return PlaceHolderImages.find(img => img.id === imageId);
+  };
+
+  const addToCart = (product: (typeof inventoryItems)[0]) => {
     if (product.stock === 0) {
       toast({
         variant: "destructive",
@@ -44,7 +52,7 @@ export default function BillingPage() {
           item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
         );
       }
-      return [...prevCart, { id: product.id, name: product.name, price: product.price, quantity: 1 }];
+      return [...prevCart, { id: product.id, name: product.name, price: product.price, quantity: 1, imageId: product.imageId }];
     });
   };
 
@@ -100,7 +108,9 @@ export default function BillingPage() {
                 <CardContent className="flex-grow">
                     <ScrollArea className="h-[60vh] pr-4">
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                            {filteredProducts.map(product => (
+                            {filteredProducts.map(product => {
+                                const productImage = getProductImage(product.imageId);
+                                return (
                                 <button 
                                     key={product.id} 
                                     onClick={() => addToCart(product)} 
@@ -115,11 +125,17 @@ export default function BillingPage() {
                                             <Badge variant="destructive">आउट ऑफ स्टॉक</Badge>
                                         </div>
                                     )}
-                                    <Image data-ai-hint={`${product.category} item`} src={`https://picsum.photos/seed/${product.id + 200}/60/60`} alt={product.name} width={60} height={60} className="rounded-full mx-auto" />
+                                    <Image 
+                                        data-ai-hint={productImage?.imageHint || `${product.category} item`}
+                                        src={productImage?.imageUrl || `https://placehold.co/60x60`}
+                                        alt={product.name} 
+                                        width={60} 
+                                        height={60} 
+                                        className="rounded-full mx-auto" />
                                     <p className="text-xs font-semibold leading-tight">{product.name}</p>
                                     <p className="text-xs font-bold text-primary">₹{product.price}</p>
                                 </button>
-                            ))}
+                            )})}
                         </div>
                     </ScrollArea>
                 </CardContent>
@@ -141,7 +157,7 @@ export default function BillingPage() {
                 <div className="bg-accent/10 p-3 rounded-lg mb-4 flex justify-between items-center">
                     <div className="flex items-center gap-3">
                         <Avatar className="rounded-full">
-                            <AvatarImage src={selectedCustomer.avatar} />
+                            <AvatarImage src={selectedCustomerImage?.imageUrl} />
                             <AvatarFallback>{selectedCustomer.name.substring(0,2)}</AvatarFallback>
                         </Avatar>
                         <div>
