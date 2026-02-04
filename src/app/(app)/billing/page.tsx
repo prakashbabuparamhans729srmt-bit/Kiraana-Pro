@@ -14,7 +14,7 @@ import { UPIIcon } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 
 type CartItem = {
   id: number;
@@ -24,17 +24,17 @@ type CartItem = {
   imageId: string;
 };
 
+const getProductImage = (imageId: string | undefined): ImagePlaceholder | undefined => {
+    if (!imageId) return undefined;
+    return PlaceHolderImages.find(img => img.id === imageId);
+};
+
 export default function BillingPage() {
   const { toast } = useToast();
   const [cart, setCart] = useState<CartItem[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCustomer, setSelectedCustomer] = useState(customers[0]);
   const selectedCustomerImage = PlaceHolderImages.find(img => img.id === selectedCustomer.avatarId);
-
-  const getProductImage = (imageId: string | undefined) => {
-    if (!imageId) return undefined;
-    return PlaceHolderImages.find(img => img.id === imageId);
-  };
 
   const addToCart = (product: (typeof inventoryItems)[0]) => {
     if (product.stock === 0) {

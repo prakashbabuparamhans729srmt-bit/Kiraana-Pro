@@ -90,4 +90,4 @@ const SystemHealthWidget = () => {
   );
 }
 
-export default SystemHealthWidget;
+export default React.memo(SystemHealthWidget);

@@ -17,7 +17,7 @@ import { Badge } from '@/components/ui/badge';
 import { customers } from '@/lib/data';
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useToast } from '@/hooks/use-toast';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 
 const getSegmentBadge = (segment: string) => {
   switch (segment) {
@@ -32,19 +32,21 @@ const getSegmentBadge = (segment: string) => {
   }
 };
 
+const getCustomerImage = (avatarId: string | undefined): ImagePlaceholder | undefined => {
+    if (!avatarId) return undefined;
+    return PlaceHolderImages.find(img => img.id === avatarId);
+};
+
 export default function CustomersPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const { toast } = useToast();
 
   const filteredCustomers = customers.filter(customer =>
-    customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    customer.phone.includes(searchTerm)
+    customer.id !== 0 && (
+        customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        customer.phone.includes(searchTerm)
+    )
   );
-
-  const getCustomerImage = (avatarId: string | undefined) => {
-    if (!avatarId) return undefined;
-    return PlaceHolderImages.find(img => img.id === avatarId);
-  }
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
@@ -103,7 +105,7 @@ export default function CustomersPage() {
                     <TableCell>{customer.phone}</TableCell>
                     <TableCell>{getSegmentBadge(customer.segment)}</TableCell>
                     <TableCell className="text-right">
-                        <Button variant="ghost" size="sm" onClick={() => toast({ title: "प्रोफाइल देखें", description: `Viewing profile for ${customer.name}`})}>प्रोफाइल देखें</Button>
+                        <Button variant="ghost" size="sm" onClick={() => toast({ title: "प्रोफाइल देखें", description: `${customer.name} की प्रोफ़ाइल देखी जा रही है।`})}>प्रोफाइल देखें</Button>
                     </TableCell>
                   </TableRow>
                 )})}

@@ -56,6 +56,20 @@ const getIcon = (name: string) => {
     return Icon ? <Icon className="w-5 h-5" /> : <Box className="w-5 h-5"/>;
 };
 
+const getAlertIcon = (status: string, iconName: string) => {
+    const baseClasses = "w-6 h-6";
+    const Icon = getIcon(iconName);
+    switch (status) {
+        case "warning":
+            return React.cloneElement(Icon, { className: `${baseClasses} text-accent`});
+        case "critical":
+            return React.cloneElement(Icon, { className: `${baseClasses} text-red-500`});
+        case "ok":
+            return React.cloneElement(Icon, { className: `${baseClasses} text-green-500`});
+        default:
+            return React.cloneElement(Icon, { className: baseClasses });
+    }
+};
 
 const TodaysMissionWidget = () => (
   <Card>
@@ -100,21 +114,6 @@ const RealTimeMetricsWidget = () => (
         </CardContent>
     </Card>
 );
-
-const getAlertIcon = (status: string, iconName: string) => {
-    const baseClasses = "w-6 h-6";
-    const Icon = getIcon(iconName);
-    switch (status) {
-        case "warning":
-            return React.cloneElement(Icon, { className: `${baseClasses} text-accent`});
-        case "critical":
-            return React.cloneElement(Icon, { className: `${baseClasses} text-red-500`});
-        case "ok":
-            return React.cloneElement(Icon, { className: `${baseClasses} text-green-500`});
-        default:
-            return React.cloneElement(Icon, { className: baseClasses });
-    }
-};
 
 const LiveAlertsWidget = () => (
   <Card>

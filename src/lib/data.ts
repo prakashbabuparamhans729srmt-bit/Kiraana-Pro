@@ -55,20 +55,21 @@ export const navItems = [
 ];
 
 export const inventoryItems = [
-  { id: 1, name: 'चावल (Basmati)', category: 'Grocery', stock: 50, unit: 'kg', price: 120, status: 'In Stock', imageId: 'product-1-image' },
-  { id: 2, name: 'आटा (Chakki Fresh)', category: 'Grocery', stock: 100, unit: 'kg', price: 40, status: 'In Stock', imageId: 'product-2-image' },
-  { id: 3, name: 'अमूल दूध (Toned)', category: 'Dairy', stock: 8, unit: 'L', price: 55, status: 'In Stock', imageId: 'product-3-image' },
-  { id: 4, name: 'ब्रेड (White)', category: 'Dairy', stock: 25, unit: 'packs', price: 40, status: 'In Stock', imageId: 'product-4-image' },
-  { id: 5, name: 'दाल (Toor)', category: 'Grocery', stock: 30, unit: 'kg', price: 150, status: 'In Stock', imageId: 'product-5-image' },
-  { id: 6, name: 'Coca-Cola', category: 'Beverages', stock: 40, unit: 'bottles', price: 40, status: 'In Stock', imageId: 'product-6-image' },
-  { id: 7, name: 'Lays Chips (Classic)', category: 'Snacks', stock: 50, unit: 'packs', price: 20, status: 'In Stock', imageId: 'product-7-image' },
-  { id: 8, name: 'पार्ले-जी', category: 'Snacks', stock: 12, unit: 'packs', price: 5, status: 'In Stock', imageId: 'product-8-image' },
-  { id: 9, name: 'लाइफबॉय साबुन', category: 'Personal Care', stock: 35, unit: 'pcs', price: 28, status: 'In Stock', imageId: 'product-9-image' },
-  { id: 10, name: 'हल्दी पाउडर', category: 'Spices', stock: 15, unit: 'kg', price: 200, status: 'In Stock', imageId: 'product-10-image' },
-  { id: 11, name: 'नमक (Tata Salt)', category: 'Grocery', stock: 0, unit: 'kg', price: 20, status: 'Out of Stock', imageId: 'product-11-image' },
+  { id: 1, name: 'चावल (Basmati)', category: 'Grocery', stock: 50, unit: 'kg', price: 120, imageId: 'product-1-image' },
+  { id: 2, name: 'आटा (Chakki Fresh)', category: 'Grocery', stock: 100, unit: 'kg', price: 40, imageId: 'product-2-image' },
+  { id: 3, name: 'अमूल दूध (Toned)', category: 'Dairy', stock: 8, unit: 'L', price: 55, imageId: 'product-3-image' },
+  { id: 4, name: 'ब्रेड (White)', category: 'Dairy', stock: 25, unit: 'packs', price: 40, imageId: 'product-4-image' },
+  { id: 5, name: 'दाल (Toor)', category: 'Grocery', stock: 30, unit: 'kg', price: 150, imageId: 'product-5-image' },
+  { id: 6, name: 'Coca-Cola', category: 'Beverages', stock: 40, unit: 'bottles', price: 40, imageId: 'product-6-image' },
+  { id: 7, name: 'Lays Chips (Classic)', category: 'Snacks', stock: 50, unit: 'packs', price: 20, imageId: 'product-7-image' },
+  { id: 8, name: 'पार्ले-जी', category: 'Snacks', stock: 12, unit: 'packs', price: 5, imageId: 'product-8-image' },
+  { id: 9, name: 'लाइफबॉय साबुन', category: 'Personal Care', stock: 35, unit: 'pcs', price: 28, imageId: 'product-9-image' },
+  { id: 10, name: 'हल्दी पाउडर', category: 'Spices', stock: 15, unit: 'kg', price: 200, imageId: 'product-10-image' },
+  { id: 11, name: 'नमक (Tata Salt)', category: 'Grocery', stock: 0, unit: 'kg', price: 20, imageId: 'product-11-image' },
 ];
 
 export const customers = [
+  { id: 0, name: 'वॉक-इन ग्राहक', phone: '', segment: 'Regular', avatarId: ''},
   { id: 1, name: 'अमित शर्मा', phone: '+91 98765 43210', segment: 'VIP', avatarId: 'customer-1-avatar' },
   { id: 2, name: 'राजेश कुमार', phone: '+91 91234 56789', segment: 'Regular', avatarId: 'customer-2-avatar' },
   { id: 3, name: 'सुनीता देवी', phone: '+91 99887 76655', segment: 'Regular', avatarId: 'customer-3-avatar' },

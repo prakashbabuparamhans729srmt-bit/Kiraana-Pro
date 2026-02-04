@@ -1,11 +1,12 @@
 'use client';
 
+import React from "react";
 import Link from "next/link";
 import { Bell, Bot, BarChart, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 
-export default function DashboardHeader() {
+function DashboardHeader() {
   const { toast } = useToast();
 
   return (
@@ -40,3 +41,5 @@ export default function DashboardHeader() {
     </header>
   );
 }
+
+export default React.memo(DashboardHeader);

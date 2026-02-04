@@ -37,10 +37,10 @@ const getStatusBadge = (status: string) => {
   }
 };
 
-const getStockStatusText = (item: (typeof inventoryItems)[0]) => {
-  if (item.stock === 0) return 'Out of Stock';
-  if (item.stock < 10) return 'Low Stock';
-  return item.status;
+const getStockStatusText = (stock: number) => {
+  if (stock === 0) return 'Out of Stock';
+  if (stock < 10) return 'Low Stock';
+  return 'In Stock';
 };
 
 const categories = ["All", ...Array.from(new Set(inventoryItems.map(item => item.category)))];
@@ -121,7 +121,7 @@ export default function InventoryPage() {
                             <TableCell className="text-right">{item.stock} {item.unit}</TableCell>
                             <TableCell className="text-right">₹{item.price.toFixed(2)}</TableCell>
                             <TableCell className="text-center">
-                              {getStatusBadge(getStockStatusText(item))}
+                              {getStatusBadge(getStockStatusText(item.stock))}
                             </TableCell>
                         </TableRow>
                         ))}
