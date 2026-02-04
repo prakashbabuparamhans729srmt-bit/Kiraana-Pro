@@ -29,6 +29,8 @@
     --chart-4: 175 63% 38%;
     --chart-5: 175 53% 38%;
 
+    --radius: 0.75rem;
+
     --sidebar-background: 220 13% 10%;
     --sidebar-foreground: 210 20% 98%;
     --sidebar-primary: 175 93% 38%;
@@ -71,6 +73,8 @@
     --chart-3: 175 73% 38%;
     --chart-4: 175 63% 38%;
     --chart-5: 175 53% 38%;
+
+    --radius: 0.75rem;
 
     --sidebar-background: 220 13% 10%;
     --sidebar-foreground: 210 20% 98%;

@@ -144,7 +144,7 @@ const TopSellersWidget = () => (
         {topSellers.map((item, index) => (
           <li key={index} className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-               <div className="p-2 bg-secondary rounded-lg text-primary">{getIcon(item.icon)}</div>
+               <div className="p-2 bg-secondary rounded-full text-primary">{getIcon(item.icon)}</div>
                <div>
                 <p className="font-semibold">{item.name}</p>
                 <p className="text-sm text-muted-foreground">बिका: {item.sold}</p>
