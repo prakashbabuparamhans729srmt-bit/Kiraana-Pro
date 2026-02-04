@@ -11,6 +11,7 @@ import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import Image from 'next/image';
 import { UPIIcon } from '@/components/icons';
+import { Badge } from '@/components/ui/badge';
 
 type CartItem = {
   id: number;
@@ -121,7 +122,7 @@ export default function BillingPage() {
                             <p className="font-bold">{selectedCustomer.name}</p>
                             <p className="text-xs text-muted-foreground">{selectedCustomer.phone}</p>
                         </div>
-                        {selectedCustomer.segment === 'VIP' && <Badge className="bg-amber-500 text-white border-amber-500">VIP</Badge>}
+                        {selectedCustomer.segment === 'VIP' && <Badge className="bg-accent text-accent-foreground border-accent">VIP</Badge>}
                     </div>
                     <Button variant="ghost" size="icon"><UserPlus className="h-5 w-5"/></Button>
                 </div>

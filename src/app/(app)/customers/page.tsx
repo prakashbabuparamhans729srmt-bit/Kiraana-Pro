@@ -20,7 +20,7 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 const getSegmentBadge = (segment: string) => {
   switch (segment) {
     case 'VIP':
-      return <Badge className="bg-amber-500 text-white border-amber-400">{segment}</Badge>;
+      return <Badge className="bg-accent text-accent-foreground border-accent">{segment}</Badge>;
     case 'Regular':
       return <Badge variant="secondary" className="bg-blue-500/20 text-blue-700 border-blue-400">{segment}</Badge>;
     case 'Occasional':

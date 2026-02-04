@@ -28,7 +28,7 @@ const getStatusBadge = (status: string) => {
     case 'in stock':
       return <Badge variant="secondary" className="bg-green-500/20 text-green-700 border-green-400">{status}</Badge>;
     case 'low stock':
-      return <Badge variant="destructive" className="bg-amber-500/20 text-amber-700 border-amber-400 low-stock">{status}</Badge>;
+      return <Badge variant="outline" className="border-accent/80 text-accent low-stock">{status}</Badge>;
     case 'out of stock':
       return <Badge variant="destructive">{status}</Badge>;
     default:
