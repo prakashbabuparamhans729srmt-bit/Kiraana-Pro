@@ -34,7 +34,6 @@ import {
 } from '@/components/icons';
 import ClientTime from "./ClientTime";
 import SystemHealthWidget from "./SystemHealthWidget";
-import DashboardHeader from "./Header";
 
 
 const iconMap = {
@@ -161,8 +160,8 @@ const TopSellersWidget = () => (
 export default async function DashboardPage() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
-      <DashboardHeader />
-      <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
+      
+      <main className="flex flex-1 flex-col gap-4 md:gap-8">
         <div className="bg-card border rounded-lg p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
                 <ClientTime />

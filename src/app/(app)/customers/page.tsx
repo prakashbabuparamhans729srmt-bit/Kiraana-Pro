@@ -41,7 +41,7 @@ export default function CustomersPage() {
   );
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background p-4 md:p-8 text-foreground">
+    <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
       <Card className="bg-card/50 border-border/50">
         <CardHeader>
           <CardTitle className="flex items-center gap-4 text-2xl">
@@ -85,7 +85,7 @@ export default function CustomersPage() {
                   <TableRow key={customer.id} className="hover:bg-muted/30">
                     <TableCell className="font-medium">
                       <div className="flex items-center gap-3">
-                        <Avatar>
+                        <Avatar className="rounded-full">
                           <AvatarImage src={customer.avatar} alt={customer.name} />
                           <AvatarFallback>{customer.name.substring(0,2)}</AvatarFallback>
                         </Avatar>

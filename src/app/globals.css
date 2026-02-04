@@ -94,6 +94,27 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Autohide scrollbar */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--accent)) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 10px;
+    visibility: hidden;
+  }
+  *:hover::-webkit-scrollbar-thumb {
+      visibility: visible;
+      background-color: hsl(var(--accent));
+  }
 }
 
 @layer utilities {

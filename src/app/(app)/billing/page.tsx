@@ -64,7 +64,7 @@ export default function BillingPage() {
   const total = subtotal - discount;
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background p-4 md:p-8 text-foreground">
+    <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 h-full">
         {/* Products Grid */}
         <div className="lg:col-span-2">
@@ -128,7 +128,7 @@ export default function BillingPage() {
                         </div>
                         {selectedCustomer.segment === 'VIP' && <Badge className="bg-accent text-accent-foreground border-accent">VIP</Badge>}
                     </div>
-                    <Button variant="ghost" size="icon" onClick={() => toast({ title: "ग्राहक खोजें", description: "जल्द ही यह सुविधा उपलब्ध होगी।" })}><UserPlus className="h-5 w-5"/></Button>
+                    <Button variant="ghost" size="icon" className="rounded-full" onClick={() => toast({ title: "ग्राहक खोजें", description: "जल्द ही यह सुविधा उपलब्ध होगी।" })}><UserPlus className="h-5 w-5"/></Button>
                 </div>
 
               <ScrollArea className="h-[35vh] mb-4 pr-3">

@@ -3,7 +3,7 @@ import { User } from "lucide-react";
 
 export default function ProfilePage() {
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background p-4 md:p-8">
+    <div className="flex min-h-screen w-full flex-col bg-background">
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
