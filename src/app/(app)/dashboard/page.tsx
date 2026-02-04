@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import {
   Card,
   CardContent,
@@ -169,17 +170,23 @@ export default async function DashboardPage() {
             <Bell className="h-5 w-5" />
             <span className="sr-only">Toggle notifications</span>
           </Button>
-          <Button variant="ghost" size="icon">
-            <Bot className="h-5 w-5" />
-            <span className="sr-only">AI Assistant</span>
+          <Button asChild variant="ghost" size="icon">
+            <Link href="/ai-assistant">
+              <Bot className="h-5 w-5" />
+              <span className="sr-only">AI Assistant</span>
+            </Link>
           </Button>
-          <Button variant="ghost" size="icon">
-            <BarChart className="h-5 w-5" />
-            <span className="sr-only">Reports</span>
+          <Button asChild variant="ghost" size="icon">
+            <Link href="/analytics">
+              <BarChart className="h-5 w-5" />
+              <span className="sr-only">Reports</span>
+            </Link>
           </Button>
-          <Button variant="ghost" size="icon">
-            <User className="h-5 w-5" />
-            <span className="sr-only">Profile</span>
+          <Button asChild variant="ghost" size="icon">
+            <Link href="/profile">
+              <User className="h-5 w-5" />
+              <span className="sr-only">Profile</span>
+            </Link>
           </Button>
         </div>
       </header>
@@ -209,21 +216,29 @@ export default async function DashboardPage() {
 
         <Card>
             <CardContent className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-                 <Button variant="ghost" className="flex flex-col h-auto gap-1">
-                    <Zap className="w-6 h-6 text-primary"/>
-                    <span className="text-xs">क्विक बिल</span>
+                 <Button asChild variant="ghost" className="flex flex-col h-auto gap-1">
+                    <Link href="/billing">
+                      <Zap className="w-6 h-6 text-primary"/>
+                      <span className="text-xs">क्विक बिल</span>
+                    </Link>
                  </Button>
-                 <Button variant="ghost" className="flex flex-col h-auto gap-1">
-                    <Users className="w-6 h-6 text-primary"/>
-                    <span className="text-xs">UPI पेमेंट</span>
+                 <Button asChild variant="ghost" className="flex flex-col h-auto gap-1">
+                    <Link href="/billing">
+                      <Users className="w-6 h-6 text-primary"/>
+                      <span className="text-xs">UPI पेमेंट</span>
+                    </Link>
                  </Button>
-                 <Button variant="ghost" className="flex flex-col h-auto gap-1">
-                    <Bot className="w-6 h-6 text-primary"/>
-                    <span className="text-xs">AI असिस्टेंट</span>
+                 <Button asChild variant="ghost" className="flex flex-col h-auto gap-1">
+                    <Link href="/ai-assistant">
+                      <Bot className="w-6 h-6 text-primary"/>
+                      <span className="text-xs">AI असिस्टेंट</span>
+                    </Link>
                  </Button>
-                 <Button variant="ghost" className="flex flex-col h-auto gap-1">
-                    <BarChart className="w-6 h-6 text-primary"/>
-                    <span className="text-xs">रिपोर्ट</span>
+                 <Button asChild variant="ghost" className="flex flex-col h-auto gap-1">
+                    <Link href="/analytics">
+                      <BarChart className="w-6 h-6 text-primary"/>
+                      <span className="text-xs">रिपोर्ट</span>
+                    </Link>
                  </Button>
             </CardContent>
         </Card>
