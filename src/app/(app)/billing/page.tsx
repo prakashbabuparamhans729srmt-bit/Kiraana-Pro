@@ -13,6 +13,7 @@ import Image from 'next/image';
 import { UPIIcon } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 type CartItem = {
   id: number;
@@ -28,6 +29,14 @@ export default function BillingPage() {
   const [selectedCustomer, setSelectedCustomer] = useState(customers[0]);
 
   const addToCart = (product: typeof inventoryItems[0]) => {
+    if (product.stock === 0) {
+      toast({
+        variant: "destructive",
+        title: "आउट ऑफ स्टॉक",
+        description: `${product.name} अभी उपलब्ध नहीं है।`,
+      });
+      return;
+    }
     setCart(prevCart => {
       const existingItem = prevCart.find(item => item.id === product.id);
       if (existingItem) {
@@ -92,7 +101,20 @@ export default function BillingPage() {
                     <ScrollArea className="h-[60vh] pr-4">
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                             {filteredProducts.map(product => (
-                                <button key={product.id} onClick={() => addToCart(product)} className="billing-item group flex flex-col p-2 gap-2 text-center transition-all duration-200 bg-card hover:bg-accent/50 hover:shadow-md hover:border-primary/50 border border-border/50 rounded-lg">
+                                <button 
+                                    key={product.id} 
+                                    onClick={() => addToCart(product)} 
+                                    disabled={product.stock === 0}
+                                    className={cn(
+                                        "billing-item group relative flex flex-col p-2 gap-2 text-center transition-all duration-200 bg-card hover:bg-accent/50 hover:shadow-md hover:border-primary/50 border border-border/50 rounded-lg",
+                                        product.stock === 0 && "opacity-50 cursor-not-allowed"
+                                    )}
+                                >
+                                    {product.stock === 0 && (
+                                        <div className="absolute inset-0 bg-background/60 flex items-center justify-center rounded-lg z-10">
+                                            <Badge variant="destructive">आउट ऑफ स्टॉक</Badge>
+                                        </div>
+                                    )}
                                     <Image data-ai-hint={`${product.category} item`} src={`https://picsum.photos/seed/${product.id + 200}/60/60`} alt={product.name} width={60} height={60} className="rounded-full mx-auto" />
                                     <p className="text-xs font-semibold leading-tight">{product.name}</p>
                                     <p className="text-xs font-bold text-primary">₹{product.price}</p>
@@ -118,7 +140,7 @@ export default function BillingPage() {
             <CardContent className="p-4 flex-grow">
                 <div className="bg-accent/10 p-3 rounded-lg mb-4 flex justify-between items-center">
                     <div className="flex items-center gap-3">
-                        <Avatar>
+                        <Avatar className="rounded-full">
                             <AvatarImage src={selectedCustomer.avatar} />
                             <AvatarFallback>{selectedCustomer.name.substring(0,2)}</AvatarFallback>
                         </Avatar>
@@ -126,7 +148,7 @@ export default function BillingPage() {
                             <p className="font-bold">{selectedCustomer.name}</p>
                             <p className="text-xs text-muted-foreground">{selectedCustomer.phone}</p>
                         </div>
-                        {selectedCustomer.segment === 'VIP' && <Badge className="bg-accent text-accent-foreground border-accent">VIP</Badge>}
+                        {selectedCustomer.segment === 'VIP' && <Badge className="bg-amber-500 text-white border-amber-500">VIP</Badge>}
                     </div>
                     <Button variant="ghost" size="icon" className="rounded-full" onClick={() => toast({ title: "ग्राहक खोजें", description: "जल्द ही यह सुविधा उपलब्ध होगी।" })}><UserPlus className="h-5 w-5"/></Button>
                 </div>

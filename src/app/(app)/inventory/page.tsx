@@ -27,14 +27,20 @@ import { useToast } from '@/hooks/use-toast';
 const getStatusBadge = (status: string) => {
   switch (status.toLowerCase()) {
     case 'in stock':
-      return <Badge variant="secondary">{status}</Badge>;
+      return <Badge variant="secondary" className="bg-green-500/10 text-green-500 border-green-500/20">{status}</Badge>;
     case 'low stock':
-      return <Badge variant="outline" className="border-accent/80 text-accent low-stock">{status}</Badge>;
+      return <Badge variant="outline" className="border-amber-500/80 text-amber-500 low-stock bg-amber-500/10">{status}</Badge>;
     case 'out of stock':
       return <Badge variant="destructive">{status}</Badge>;
     default:
       return <Badge>{status}</Badge>;
   }
+};
+
+const getStockStatusText = (item: (typeof inventoryItems)[0]) => {
+  if (item.stock === 0) return 'Out of Stock';
+  if (item.stock < 10) return 'Low Stock';
+  return item.status;
 };
 
 const categories = ["All", ...Array.from(new Set(inventoryItems.map(item => item.category)))];
@@ -95,7 +101,7 @@ export default function InventoryPage() {
                 </TabsTrigger>
               ))}
             </TabsList>
-            <div className="mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+              <TabsContent value={activeTab}>
                 <div className="border rounded-lg overflow-hidden border-border/50">
                     <Table>
                     <TableHeader className="bg-muted/50">
@@ -115,7 +121,7 @@ export default function InventoryPage() {
                             <TableCell className="text-right">{item.stock} {item.unit}</TableCell>
                             <TableCell className="text-right">₹{item.price.toFixed(2)}</TableCell>
                             <TableCell className="text-center">
-                            {getStatusBadge(item.stock < 10 ? 'Low Stock' : item.status)}
+                              {getStatusBadge(getStockStatusText(item))}
                             </TableCell>
                         </TableRow>
                         ))}
@@ -127,7 +133,7 @@ export default function InventoryPage() {
                         <p>कोई प्रोडक्ट नहीं मिला।</p>
                     </div>
                 )}
-            </div>
+            </TabsContent>
           </Tabs>
         </CardContent>
       </Card>

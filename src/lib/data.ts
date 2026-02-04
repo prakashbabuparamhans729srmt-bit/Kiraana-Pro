@@ -57,14 +57,15 @@ export const navItems = [
 export const inventoryItems = [
   { id: 1, name: 'चावल (Basmati)', category: 'Grocery', stock: 50, unit: 'kg', price: 120, status: 'In Stock' },
   { id: 2, name: 'आटा (Chakki Fresh)', category: 'Grocery', stock: 100, unit: 'kg', price: 40, status: 'In Stock' },
-  { id: 3, name: 'अमूल दूध (Toned)', category: 'Dairy', stock: 8, unit: 'L', price: 55, status: 'Low Stock' },
+  { id: 3, name: 'अमूल दूध (Toned)', category: 'Dairy', stock: 8, unit: 'L', price: 55, status: 'In Stock' },
   { id: 4, name: 'ब्रेड (White)', category: 'Dairy', stock: 25, unit: 'packs', price: 40, status: 'In Stock' },
   { id: 5, name: 'दाल (Toor)', category: 'Grocery', stock: 30, unit: 'kg', price: 150, status: 'In Stock' },
   { id: 6, name: 'Coca-Cola', category: 'Beverages', stock: 40, unit: 'bottles', price: 40, status: 'In Stock' },
   { id: 7, name: 'Lays Chips (Classic)', category: 'Snacks', stock: 50, unit: 'packs', price: 20, status: 'In Stock' },
-  { id: 8, name: 'पार्ले-जी', category: 'Snacks', stock: 12, unit: 'packs', price: 5, status: 'Low Stock' },
+  { id: 8, name: 'पार्ले-जी', category: 'Snacks', stock: 12, unit: 'packs', price: 5, status: 'In Stock' },
   { id: 9, name: 'लाइफबॉय साबुन', category: 'Personal Care', stock: 35, unit: 'pcs', price: 28, status: 'In Stock' },
   { id: 10, name: 'हल्दी पाउडर', category: 'Spices', stock: 15, unit: 'kg', price: 200, status: 'In Stock' },
+  { id: 11, name: 'नमक (Tata Salt)', category: 'Grocery', stock: 0, unit: 'kg', price: 20, status: 'Out of Stock' },
 ];
 
 export const customers = [
