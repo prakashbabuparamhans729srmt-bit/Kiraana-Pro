@@ -44,8 +44,10 @@ export default function CustomersPage() {
     <div className="flex min-h-screen w-full flex-col bg-background p-4 md:p-8 text-foreground">
       <Card className="bg-card/50 border-border/50">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-2xl">
-            <Users className="w-7 h-7" />
+          <CardTitle className="flex items-center gap-4 text-2xl">
+             <div className="p-3 bg-primary/10 rounded-full flex items-center justify-center">
+                <Users className="w-7 h-7 text-primary" />
+            </div>
             ग्राहक मैनेजमेंट
           </CardTitle>
           <CardDescription>

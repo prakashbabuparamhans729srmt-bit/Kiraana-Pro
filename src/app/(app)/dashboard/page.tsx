@@ -92,8 +92,8 @@ const RealTimeMetricsWidget = () => (
         <CardContent className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
             {storeMetrics.map((metric, index) => (
             <div key={index} className="flex flex-col items-center p-4 bg-muted/50 rounded-lg">
-                <div className="text-primary">{getIcon(metric.icon)}</div>
-                <p className="text-2xl font-bold mt-2">{metric.value}</p>
+                <div className="p-3 bg-card rounded-full text-primary mb-2 flex items-center justify-center">{getIcon(metric.icon)}</div>
+                <p className="text-2xl font-bold">{metric.value}</p>
                 <p className="text-sm text-muted-foreground">{metric.label}</p>
             </div>
             ))}

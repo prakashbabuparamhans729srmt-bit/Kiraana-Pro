@@ -71,8 +71,10 @@ export default function BillingPage() {
             <Card className="h-full flex flex-col bg-card/50 border-border/50">
                 <CardHeader>
                     <CardTitle className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                            <Zap className="text-primary" />
+                        <div className="flex items-center gap-4">
+                           <div className="p-3 bg-primary/10 rounded-full flex items-center justify-center">
+                                <Zap className="text-primary" />
+                            </div>
                             प्रोडक्ट्स
                         </div>
                         <div className="relative w-full max-w-xs">
