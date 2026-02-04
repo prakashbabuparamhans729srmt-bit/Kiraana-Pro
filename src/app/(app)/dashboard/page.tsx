@@ -163,6 +163,8 @@ export default async function DashboardPage() {
     <div className="flex min-h-screen w-full flex-col bg-background">
       
       <main className="flex flex-1 flex-col gap-4 md:gap-8">
+        <h1 className="text-3xl font-bold tracking-tight">नमस्ते राजू जी! 🏪</h1>
+        
         <div className="bg-card border rounded-lg p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
                 <ClientTime />
