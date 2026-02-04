@@ -41,7 +41,7 @@ const navItems = [
     { href: "/profile", icon: User, label: "प्रोफाइल" },
 ];
 
-export default function AppSidebar() {
+const AppSidebar = () => {
   const pathname = usePathname();
   const userAvatar = PlaceHolderImages.find(img => img.id === 'sidebar-user-avatar');
 
@@ -87,3 +87,5 @@ export default function AppSidebar() {
     </Sidebar>
   );
 }
+
+export default React.memo(AppSidebar);
