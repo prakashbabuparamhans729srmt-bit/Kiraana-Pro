@@ -15,6 +15,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
 
 // Mock chat messages
 const messages = [
@@ -37,6 +38,22 @@ const messages = [
 
 export default function FloatingChatbotButton() {
   const [open, setOpen] = useState(false);
+  const { toast } = useToast();
+
+  const handleSend = () => {
+    toast({
+      title: "संदेश भेजा गया",
+      description: "AI असिस्टेंट जल्द ही जवाब देगा।",
+    });
+  };
+
+  const handleMic = () => {
+    toast({
+      title: "वॉयस इनपुट",
+      description: "यह सुविधा जल्द ही उपलब्ध होगी।",
+    });
+  };
+
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -92,7 +109,13 @@ export default function FloatingChatbotButton() {
           </div>
         </ScrollArea>
         <SheetFooter className="p-4 border-t bg-background">
-          <div className="flex w-full items-center gap-2">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleSend();
+            }}
+            className="flex w-full items-center gap-2"
+          >
             <Input
               type="text"
               placeholder="आपका सवाल..."
@@ -102,11 +125,11 @@ export default function FloatingChatbotButton() {
               <Send className="h-4 w-4" />
               <span className="sr-only">Send</span>
             </Button>
-            <Button type="button" variant="outline" size="icon">
+            <Button type="button" variant="outline" size="icon" onClick={handleMic}>
               <Mic className="h-4 w-4" />
               <span className="sr-only">Use Microphone</span>
             </Button>
-          </div>
+          </form>
         </SheetFooter>
       </SheetContent>
     </Sheet>

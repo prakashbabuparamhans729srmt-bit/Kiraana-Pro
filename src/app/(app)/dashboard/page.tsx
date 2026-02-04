@@ -8,10 +8,8 @@ import {
   CardDescription
 } from "@/components/ui/card";
 import {
-  Bell,
   Bot,
   BarChart,
-  User,
   Users,
   Box,
   AlarmClock,
@@ -36,6 +34,7 @@ import {
 } from '@/components/icons';
 import ClientTime from "./ClientTime";
 import SystemHealthWidget from "./SystemHealthWidget";
+import DashboardHeader from "./Header";
 
 
 const iconMap = {
@@ -162,35 +161,7 @@ const TopSellersWidget = () => (
 export default async function DashboardPage() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
-      <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6 z-30">
-        <div className="flex-1">
-            <h1 className="font-semibold text-xl">नमस्ते राजू जी! 🏪</h1>
-        </div>
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon">
-            <Bell className="h-5 w-5" />
-            <span className="sr-only">Toggle notifications</span>
-          </Button>
-          <Button asChild variant="ghost" size="icon">
-            <Link href="/ai-assistant">
-              <Bot className="h-5 w-5" />
-              <span className="sr-only">AI Assistant</span>
-            </Link>
-          </Button>
-          <Button asChild variant="ghost" size="icon">
-            <Link href="/analytics">
-              <BarChart className="h-5 w-5" />
-              <span className="sr-only">Reports</span>
-            </Link>
-          </Button>
-          <Button asChild variant="ghost" size="icon">
-            <Link href="/profile">
-              <User className="h-5 w-5" />
-              <span className="sr-only">Profile</span>
-            </Link>
-          </Button>
-        </div>
-      </header>
+      <DashboardHeader />
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
         <div className="bg-card border rounded-lg p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
