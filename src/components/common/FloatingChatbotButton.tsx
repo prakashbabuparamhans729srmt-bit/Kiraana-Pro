@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Mic, Bot, Send } from "lucide-react";
+import React, { useState, useRef, useEffect } from "react";
+import { Mic, Bot, Send, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -17,36 +17,86 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { kiranaAssistant } from "@/ai/flows/kirana-assistant";
 
-// Mock chat messages
-const messages = [
-  {
-    id: 1,
-    sender: "bot",
-    text: "नमस्ते! मैं आपका AI असिस्टेंट हूँ। मैं आपकी क्या मदद कर सकता हूँ?",
-  },
-  {
-    id: 2,
-    sender: "user",
-    text: "मुझे सबसे ज्यादा बिकने वाले प्रोडक्ट्स दिखाओ।",
-  },
-    {
-    id: 3,
-    sender: "bot",
-    text: "ज़रूर, आज के टॉप सेलर्स हैं: चावल, दूध, और ब्रेड।",
-  },
-];
+type Message = {
+  id: number;
+  sender: "bot" | "user";
+  text: string;
+};
 
 function FloatingChatbotButton() {
   const [open, setOpen] = useState(false);
   const { toast } = useToast();
   const userAvatar = PlaceHolderImages.find(img => img.id === 'chatbot-user-avatar');
 
-  const handleSend = () => {
-    toast({
-      title: "संदेश भेजा गया",
-      description: "AI असिस्टेंट जल्द ही जवाब देगा।",
-    });
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      id: 1,
+      sender: "bot",
+      text: "नमस्ते! मैं आपका AI असिस्टेंट हूँ। मैं आपकी क्या मदद कर सकता हूँ?",
+    },
+  ]);
+  const [inputValue, setInputValue] = useState("");
+  const [loading, setLoading] = useState(false);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  const scrollToBottom = () => {
+    if (scrollAreaRef.current) {
+        // The viewport is the first child of the scroll area
+        const viewport = scrollAreaRef.current.querySelector('div');
+        if (viewport) {
+            viewport.scrollTop = viewport.scrollHeight;
+        }
+    }
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  const handleSend = async () => {
+    if (!inputValue.trim() || loading) return;
+
+    const userMessage: Message = {
+      id: Date.now(),
+      sender: "user",
+      text: inputValue,
+    };
+    setMessages((prev) => [...prev, userMessage]);
+    setInputValue("");
+    setLoading(true);
+
+    try {
+      // Format chat history for the AI flow
+      const chatHistory = messages.slice(1).map(msg => ({
+        role: msg.sender === 'bot' ? 'model' as const : 'user' as const,
+        content: msg.text,
+      }));
+
+      const result = await kiranaAssistant({ query: userMessage.text, chatHistory });
+
+      if (result.response) {
+        const botMessage: Message = {
+          id: Date.now() + 1,
+          sender: "bot",
+          text: result.response,
+        };
+        setMessages((prev) => [...prev, botMessage]);
+      } else {
+        throw new Error("AI ने कोई जवाब नहीं दिया।");
+      }
+    } catch (error) {
+      console.error(error);
+      const errorMessage: Message = {
+        id: Date.now() + 1,
+        sender: "bot",
+        text: "माफ़ कीजिए, कुछ गड़बड़ हो गई। कृपया बाद में प्रयास करें।",
+      };
+      setMessages((prev) => [...prev, errorMessage]);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleMic = () => {
@@ -75,7 +125,7 @@ function FloatingChatbotButton() {
             AI असिस्टेंट
           </SheetTitle>
         </SheetHeader>
-        <ScrollArea className="flex-1 p-4">
+        <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
           <div className="space-y-4">
             {messages.map((message) => (
               <div
@@ -108,6 +158,16 @@ function FloatingChatbotButton() {
                 )}
               </div>
             ))}
+             {loading && (
+              <div className="flex items-end gap-2">
+                <Avatar className="h-8 w-8">
+                  <AvatarFallback>AI</AvatarFallback>
+                </Avatar>
+                <div className="bg-muted rounded-lg px-3 py-2 max-w-xs flex items-center">
+                  <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                </div>
+              </div>
+            )}
           </div>
         </ScrollArea>
         <SheetFooter className="p-4 border-t bg-background">
@@ -122,12 +182,15 @@ function FloatingChatbotButton() {
               type="text"
               placeholder="आपका सवाल..."
               className="flex-1"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              disabled={loading}
             />
-            <Button type="submit" size="icon">
-              <Send className="h-4 w-4" />
+            <Button type="submit" size="icon" disabled={loading}>
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               <span className="sr-only">Send</span>
             </Button>
-            <Button type="button" variant="outline" size="icon" onClick={handleMic}>
+            <Button type="button" variant="outline" size="icon" onClick={handleMic} disabled={loading}>
               <Mic className="h-4 w-4" />
               <span className="sr-only">Use Microphone</span>
             </Button>
