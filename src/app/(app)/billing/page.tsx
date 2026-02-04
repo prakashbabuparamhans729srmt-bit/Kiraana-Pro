@@ -39,33 +39,71 @@ export default function BillingPage() {
   const addToCart = (product: (typeof inventoryItems)[0]) => {
     if (product.stock === 0) {
       toast({
-        variant: "destructive",
-        title: "आउट ऑफ स्टॉक",
+        variant: 'destructive',
+        title: 'आउट ऑफ स्टॉक',
         description: `${product.name} अभी उपलब्ध नहीं है।`,
       });
       return;
     }
-    setCart(prevCart => {
-      const existingItem = prevCart.find(item => item.id === product.id);
+    setCart((prevCart) => {
+      const existingItem = prevCart.find((item) => item.id === product.id);
       if (existingItem) {
-        return prevCart.map(item =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+        if (existingItem.quantity >= product.stock) {
+          toast({
+            variant: 'destructive',
+            title: 'अपर्याप्त स्टॉक',
+            description: `${product.name} के केवल ${product.stock} यूनिट बचे हैं।`,
+          });
+          return prevCart;
+        }
+        return prevCart.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
         );
       }
-      return [...prevCart, { id: product.id, name: product.name, price: product.price, quantity: 1, imageId: product.imageId }];
+      return [
+        ...prevCart,
+        {
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          quantity: 1,
+          imageId: product.imageId,
+        },
+      ];
     });
   };
 
   const updateQuantity = (id: number, delta: number) => {
-    setCart(prevCart =>
-      prevCart.map(item =>
-        item.id === id ? { ...item, quantity: Math.max(1, item.quantity + delta) } : item
-      ).filter(item => item.quantity > 0)
-    );
+    setCart(prevCart => {
+      const cartWithUpdates = prevCart.map(item => {
+        if (item.id === id) {
+          const newQuantity = item.quantity + delta;
+          
+          if (delta > 0) {
+            const productInInventory = inventoryItems.find(p => p.id === id);
+            if (productInInventory && newQuantity > productInInventory.stock) {
+              toast({
+                variant: "destructive",
+                title: "अपर्याप्त स्टॉक",
+                description: `${productInInventory.name} के केवल ${productInInventory.stock} यूनिट बचे हैं।`,
+              });
+              return item; // Return original item
+            }
+          }
+          
+          return { ...item, quantity: newQuantity };
+        }
+        return item;
+      });
+      
+      return cartWithUpdates.filter(item => item.quantity > 0);
+    });
   };
 
   const removeFromCart = (id: number) => {
-    setCart(cart.filter(item => item.id !== id));
+    setCart(prevCart => prevCart.filter(item => item.id !== id));
   };
   
   const clearCart = () => {
