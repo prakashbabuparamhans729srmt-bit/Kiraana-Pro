@@ -91,7 +91,7 @@ export default function BillingPage() {
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                             {filteredProducts.map(product => (
                                 <button key={product.id} onClick={() => addToCart(product)} className="billing-item group flex flex-col p-2 gap-2 text-center transition-all duration-200 bg-card hover:bg-accent/50 hover:shadow-md hover:border-primary/50 border border-border/50 rounded-lg">
-                                    <Image data-ai-hint={`${product.category} item`} src={`https://picsum.photos/seed/${product.id + 200}/100/100`} alt={product.name} width={60} height={60} className="rounded-md mx-auto" />
+                                    <Image data-ai-hint={`${product.category} item`} src={`https://picsum.photos/seed/${product.id + 200}/100/100`} alt={product.name} width={60} height={60} className="rounded-full mx-auto" />
                                     <p className="text-xs font-semibold leading-tight">{product.name}</p>
                                     <p className="text-xs font-bold text-primary">₹{product.price}</p>
                                 </button>
@@ -133,18 +133,18 @@ export default function BillingPage() {
                 {cart.length > 0 ? (
                   <div className="space-y-3">
                     {cart.map(item => (
-                      <div key={item.id} className="flex items-center justify-between bg-card/80 p-2 rounded-md">
+                      <div key={item.id} className="flex items-center justify-between bg-card/80 p-2 rounded-lg">
                         <div className="flex-grow">
                           <p className="font-semibold text-sm">{item.name}</p>
                           <p className="text-xs text-muted-foreground">₹{item.price.toFixed(2)}</p>
                         </div>
                         <div className="flex items-center gap-2">
-                          <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => updateQuantity(item.id, -1)}><Minus className="h-4 w-4"/></Button>
+                          <Button variant="outline" size="icon" className="h-6 w-6 rounded-full" onClick={() => updateQuantity(item.id, -1)}><Minus className="h-4 w-4"/></Button>
                           <span className="font-bold w-4 text-center">{item.quantity}</span>
-                           <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => updateQuantity(item.id, 1)}><Plus className="h-4 w-4"/></Button>
+                           <Button variant="outline" size="icon" className="h-6 w-6 rounded-full" onClick={() => updateQuantity(item.id, 1)}><Plus className="h-4 w-4"/></Button>
                         </div>
                         <p className="w-20 text-right font-bold">₹{(item.price * item.quantity).toFixed(2)}</p>
-                        <Button variant="ghost" size="icon" className="h-6 w-6 ml-2 text-destructive" onClick={() => removeFromCart(item.id)}><X className="h-4 w-4"/></Button>
+                        <Button variant="ghost" size="icon" className="h-6 w-6 ml-2 text-destructive rounded-full" onClick={() => removeFromCart(item.id)}><X className="h-4 w-4"/></Button>
                       </div>
                     ))}
                   </div>
@@ -176,10 +176,10 @@ export default function BillingPage() {
             </CardContent>
             <CardFooter className="flex-col gap-2 p-4">
               <div className="grid grid-cols-4 gap-2 w-full">
-                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50" onClick={() => toast({ title: "UPI पेमेंट", description: "UPI पेमेंट प्रक्रिया शुरू की जा रही है..."})}><UPIIcon className="h-6 w-6 mb-1"/>UPI</Button>
-                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50" onClick={() => toast({ title: "कार्ड पेमेंट", description: "कार्ड पेमेंट प्रक्रिया शुरू की जा रही है..."})}>💳 कार्ड</Button>
-                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50" onClick={() => toast({ title: "नेट बैंकिंग", description: "नेट बैंकिंग प्रक्रिया शुरू की जा रही है..."})}>🏦 नेट</Button>
-                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50" onClick={() => toast({ title: "कैश पेमेंट", description: "कैश पेमेंट प्रक्रिया शुरू की जा रही है..."})}>💰 कैश</Button>
+                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50 rounded-full" onClick={() => toast({ title: "UPI पेमेंट", description: "UPI पेमेंट प्रक्रिया शुरू की जा रही है..."})}><UPIIcon className="h-6 w-6 mb-1"/>UPI</Button>
+                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50 rounded-full" onClick={() => toast({ title: "कार्ड पेमेंट", description: "कार्ड पेमेंट प्रक्रिया शुरू की जा रही है..."})}>💳 कार्ड</Button>
+                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50 rounded-full" onClick={() => toast({ title: "नेट बैंकिंग", description: "नेट बैंकिंग प्रक्रिया शुरू की जा रही है..."})}>🏦 नेट</Button>
+                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50 rounded-full" onClick={() => toast({ title: "कैश पेमेंट", description: "कैश पेमेंट प्रक्रिया शुरू की जा रही है..."})}>💰 कैश</Button>
               </div>
               <div className="grid grid-cols-3 gap-2 w-full">
                   <Button className="bg-primary/90 hover:bg-primary" onClick={() => toast({ title: "बिल प्रिंट करें", description: "बिल प्रिंट किया जा रहा है..."})}><Receipt className="mr-2 h-4 w-4"/> प्रिंट बिल</Button>
