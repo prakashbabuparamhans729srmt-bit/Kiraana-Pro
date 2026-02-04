@@ -93,7 +93,7 @@ export default function BillingPage() {
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                             {filteredProducts.map(product => (
                                 <button key={product.id} onClick={() => addToCart(product)} className="billing-item group flex flex-col p-2 gap-2 text-center transition-all duration-200 bg-card hover:bg-accent/50 hover:shadow-md hover:border-primary/50 border border-border/50 rounded-lg">
-                                    <Image data-ai-hint={`${product.category} item`} src={`https://picsum.photos/seed/${product.id + 200}/100/100`} alt={product.name} width={60} height={60} className="rounded-full mx-auto" />
+                                    <Image data-ai-hint={`${product.category} item`} src={`https://picsum.photos/seed/${product.id + 200}/60/60`} alt={product.name} width={60} height={60} className="rounded-full mx-auto" />
                                     <p className="text-xs font-semibold leading-tight">{product.name}</p>
                                     <p className="text-xs font-bold text-primary">₹{product.price}</p>
                                 </button>

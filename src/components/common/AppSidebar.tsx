@@ -73,7 +73,7 @@ export default function AppSidebar() {
       <SidebarFooter className="group-data-[collapsible=icon]:hidden">
            <div className="flex items-center gap-4">
               <Avatar className="h-10 w-10 border rounded-full">
-                  <AvatarImage src="https://picsum.photos/seed/100/100/100" alt="राजू जी" />
+                  <AvatarImage src="https://picsum.photos/seed/100/40/40" alt="राजू जी" />
                   <AvatarFallback>RJ</AvatarFallback>
               </Avatar>
               <div className="flex flex-col">

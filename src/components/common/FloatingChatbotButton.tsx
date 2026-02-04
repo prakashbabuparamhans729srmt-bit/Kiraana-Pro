@@ -100,7 +100,7 @@ export default function FloatingChatbotButton() {
                 </div>
                  {message.sender === "user" && (
                   <Avatar className="h-8 w-8">
-                     <AvatarImage src="https://picsum.photos/seed/100/100/100" alt="User" />
+                     <AvatarImage src="https://picsum.photos/seed/100/32/32" alt="User" />
                      <AvatarFallback>आप</AvatarFallback>
                   </Avatar>
                 )}
