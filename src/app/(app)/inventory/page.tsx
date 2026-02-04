@@ -96,7 +96,7 @@ export default function InventoryPage() {
               ))}
             </TabsList>
             
-            <TabsContent value={activaTab}>
+            <TabsContent value={activeTab}>
                 <div className="border rounded-lg overflow-hidden border-border/50">
                     <Table>
                     <TableHeader className="bg-muted/50">
