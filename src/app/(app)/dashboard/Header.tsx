@@ -9,7 +9,7 @@ export default function DashboardHeader() {
   const { toast } = useToast();
 
   return (
-    <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6 z-30">
+    <header className="flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6">
       <div className="flex-1">
           <h1 className="font-semibold text-xl">नमस्ते राजू जी! 🏪</h1>
       </div>

@@ -8,7 +8,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <div className="min-h-screen">
         <AppSidebar />
-        <main className="lg:pl-72 transition-all duration-300">
+        <main className="lg:pl-72 pt-14 lg:pt-0 transition-all duration-300">
             {children}
         </main>
         <FloatingChatbotButton />
