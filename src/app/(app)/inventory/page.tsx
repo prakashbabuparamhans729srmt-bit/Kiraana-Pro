@@ -95,8 +95,7 @@ export default function InventoryPage() {
                 </TabsTrigger>
               ))}
             </TabsList>
-            
-            <TabsContent value={activeTab}>
+            <div className="mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                 <div className="border rounded-lg overflow-hidden border-border/50">
                     <Table>
                     <TableHeader className="bg-muted/50">
@@ -128,7 +127,7 @@ export default function InventoryPage() {
                         <p>कोई प्रोडक्ट नहीं मिला।</p>
                     </div>
                 )}
-            </TabsContent>
+            </div>
           </Tabs>
         </CardContent>
       </Card>
