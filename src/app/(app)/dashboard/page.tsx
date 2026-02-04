@@ -34,6 +34,7 @@ import {
 } from '@/components/icons';
 import ClientTime from "./ClientTime";
 import SystemHealthWidget from "./SystemHealthWidget";
+import ClientDate from "./ClientDate";
 
 
 const iconMap = {
@@ -91,7 +92,7 @@ const RealTimeMetricsWidget = () => (
         <CardContent className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
             {storeMetrics.map((metric, index) => (
             <div key={index} className="flex flex-col items-center p-4 bg-muted/50 rounded-lg">
-                <div className="p-3 bg-card rounded-full text-primary mb-2 flex items-center justify-center">{getIcon(metric.icon)}</div>
+                <div className="p-3 bg-primary/10 rounded-full text-primary mb-2 flex items-center justify-center">{getIcon(metric.icon)}</div>
                 <p className="text-2xl font-bold">{metric.value}</p>
                 <p className="text-sm text-muted-foreground">{metric.label}</p>
             </div>
@@ -143,7 +144,7 @@ const TopSellersWidget = () => (
         {topSellers.map((item, index) => (
           <li key={index} className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-               <div className="p-2 bg-secondary rounded-full text-primary">{getIcon(item.icon)}</div>
+               <div className="p-2 bg-primary/10 rounded-full text-primary">{getIcon(item.icon)}</div>
                <div>
                 <p className="font-semibold">{item.name}</p>
                 <p className="text-sm text-muted-foreground">बिका: {item.sold}</p>
@@ -165,7 +166,7 @@ export default async function DashboardPage() {
         <div className="bg-card border rounded-lg p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
                 <ClientTime />
-                <p className="text-muted-foreground">शनिवार, 15 अक्टूबर 2023</p>
+                <ClientDate />
             </div>
             <div className="flex items-center gap-2 text-accent-foreground font-semibold bg-accent/10 px-3 py-2 rounded-full">
                 <Sun className="h-5 w-5 text-accent" />
