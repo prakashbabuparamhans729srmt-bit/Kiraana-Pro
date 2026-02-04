@@ -22,6 +22,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { inventoryItems } from '@/lib/data';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { useToast } from '@/hooks/use-toast';
 
 const getStatusBadge = (status: string) => {
   switch (status.toLowerCase()) {
@@ -41,6 +42,7 @@ const categories = ["All", ...Array.from(new Set(inventoryItems.map(item => item
 export default function InventoryPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('All');
+  const { toast } = useToast();
 
   const filteredItems = inventoryItems.filter(item =>
     item.name.toLowerCase().includes(searchTerm.toLowerCase()) &&
@@ -71,13 +73,13 @@ export default function InventoryPage() {
               />
             </div>
             <div className="flex items-center gap-2 ml-auto">
-                <Button variant="outline" className="bg-transparent hover:bg-accent hover:text-accent-foreground">
+                <Button variant="outline" className="bg-transparent hover:bg-accent hover:text-accent-foreground" onClick={() => toast({ title: "इम्पोर्ट", description: "जल्द ही यह सुविधा उपलब्ध होगी।" })}>
                     <Upload className="mr-2 h-4 w-4" /> इम्पोर्ट
                 </Button>
-                <Button variant="outline" className="bg-transparent hover:bg-accent hover:text-accent-foreground">
+                <Button variant="outline" className="bg-transparent hover:bg-accent hover:text-accent-foreground" onClick={() => toast({ title: "एक्सपोर्ट", description: "जल्द ही यह सुविधा उपलब्ध होगी।" })}>
                     <Download className="mr-2 h-4 w-4" /> एक्सपोर्ट
                 </Button>
-                <Button className="bg-primary/90 hover:bg-primary">
+                <Button className="bg-primary/90 hover:bg-primary" onClick={() => toast({ title: "नया प्रोडक्ट", description: "जल्द ही यह सुविधा उपलब्ध होगी।" })}>
                     <PlusCircle className="mr-2 h-4 w-4" /> नया प्रोडक्ट
                 </Button>
             </div>

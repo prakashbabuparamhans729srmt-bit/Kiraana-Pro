@@ -16,6 +16,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { customers } from '@/lib/data';
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { useToast } from '@/hooks/use-toast';
 
 const getSegmentBadge = (segment: string) => {
   switch (segment) {
@@ -32,6 +33,7 @@ const getSegmentBadge = (segment: string) => {
 
 export default function CustomersPage() {
   const [searchTerm, setSearchTerm] = useState('');
+  const { toast } = useToast();
 
   const filteredCustomers = customers.filter(customer =>
     customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -61,7 +63,7 @@ export default function CustomersPage() {
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
-            <Button className="ml-auto bg-primary/90 hover:bg-primary">
+            <Button className="ml-auto bg-primary/90 hover:bg-primary" onClick={() => toast({ title: "नया ग्राहक", description: "जल्द ही यह सुविधा उपलब्ध होगी।" })}>
               <UserPlus className="mr-2 h-4 w-4" /> नया ग्राहक
             </Button>
           </div>
@@ -91,7 +93,7 @@ export default function CustomersPage() {
                     <TableCell>{customer.phone}</TableCell>
                     <TableCell>{getSegmentBadge(customer.segment)}</TableCell>
                     <TableCell className="text-right">
-                        <Button variant="ghost" size="sm">प्रोफाइल देखें</Button>
+                        <Button variant="ghost" size="sm" onClick={() => toast({ title: "प्रोफाइल देखें", description: `Viewing profile for ${customer.name}`})}>प्रोफाइल देखें</Button>
                     </TableCell>
                   </TableRow>
                 ))}

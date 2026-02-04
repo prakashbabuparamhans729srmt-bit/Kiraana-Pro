@@ -12,6 +12,7 @@ import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import Image from 'next/image';
 import { UPIIcon } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
+import { useToast } from '@/hooks/use-toast';
 
 type CartItem = {
   id: number;
@@ -21,6 +22,7 @@ type CartItem = {
 };
 
 export default function BillingPage() {
+  const { toast } = useToast();
   const [cart, setCart] = useState<CartItem[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCustomer, setSelectedCustomer] = useState(customers[0]);
@@ -124,7 +126,7 @@ export default function BillingPage() {
                         </div>
                         {selectedCustomer.segment === 'VIP' && <Badge className="bg-accent text-accent-foreground border-accent">VIP</Badge>}
                     </div>
-                    <Button variant="ghost" size="icon"><UserPlus className="h-5 w-5"/></Button>
+                    <Button variant="ghost" size="icon" onClick={() => toast({ title: "ग्राहक खोजें", description: "जल्द ही यह सुविधा उपलब्ध होगी।" })}><UserPlus className="h-5 w-5"/></Button>
                 </div>
 
               <ScrollArea className="h-[35vh] mb-4 pr-3">
@@ -174,14 +176,14 @@ export default function BillingPage() {
             </CardContent>
             <CardFooter className="flex-col gap-2 p-4">
               <div className="grid grid-cols-4 gap-2 w-full">
-                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50"><UPIIcon className="h-6 w-6 mb-1"/>UPI</Button>
-                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50">💳 कार्ड</Button>
-                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50">🏦 नेट</Button>
-                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50">💰 कैश</Button>
+                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50" onClick={() => toast({ title: "UPI पेमेंट", description: "UPI पेमेंट प्रक्रिया शुरू की जा रही है..."})}><UPIIcon className="h-6 w-6 mb-1"/>UPI</Button>
+                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50" onClick={() => toast({ title: "कार्ड पेमेंट", description: "कार्ड पेमेंट प्रक्रिया शुरू की जा रही है..."})}>💳 कार्ड</Button>
+                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50" onClick={() => toast({ title: "नेट बैंकिंग", description: "नेट बैंकिंग प्रक्रिया शुरू की जा रही है..."})}>🏦 नेट</Button>
+                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50" onClick={() => toast({ title: "कैश पेमेंट", description: "कैश पेमेंट प्रक्रिया शुरू की जा रही है..."})}>💰 कैश</Button>
               </div>
               <div className="grid grid-cols-3 gap-2 w-full">
-                  <Button className="bg-primary/90 hover:bg-primary"><Receipt className="mr-2 h-4 w-4"/> प्रिंट बिल</Button>
-                  <Button variant="secondary" className="bg-green-500/80 hover:bg-green-500/90 text-white"><MessageSquare className="mr-2 h-4 w-4"/>WhatsApp</Button>
+                  <Button className="bg-primary/90 hover:bg-primary" onClick={() => toast({ title: "बिल प्रिंट करें", description: "बिल प्रिंट किया जा रहा है..."})}><Receipt className="mr-2 h-4 w-4"/> प्रिंट बिल</Button>
+                  <Button variant="secondary" className="bg-green-500/80 hover:bg-green-500/90 text-white" onClick={() => toast({ title: "WhatsApp पर भेजें", description: "बिल WhatsApp पर भेजा जा रहा है..."})}><MessageSquare className="mr-2 h-4 w-4"/>WhatsApp</Button>
                   <Button variant="destructive" onClick={clearCart}>नया बिल</Button>
               </div>
             </CardFooter>

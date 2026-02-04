@@ -31,7 +31,8 @@ import {
     RiceIcon,
     MilkIcon,
     BreadIcon,
-    SnacksIcon
+    SnacksIcon,
+    UPIIcon
 } from '@/components/icons';
 import ClientTime from "./ClientTime";
 import SystemHealthWidget from "./SystemHealthWidget";
@@ -224,7 +225,7 @@ export default async function DashboardPage() {
                  </Button>
                  <Button asChild variant="ghost" className="flex flex-col h-auto gap-1">
                     <Link href="/billing">
-                      <Users className="w-6 h-6 text-primary"/>
+                      <UPIIcon className="w-6 h-6 text-primary"/>
                       <span className="text-xs">UPI पेमेंट</span>
                     </Link>
                  </Button>
