@@ -27,7 +27,7 @@ import { useToast } from '@/hooks/use-toast';
 const getStatusBadge = (status: string) => {
   switch (status.toLowerCase()) {
     case 'in stock':
-      return <Badge variant="secondary" className="bg-green-500/20 text-green-700 border-green-400">{status}</Badge>;
+      return <Badge variant="secondary">{status}</Badge>;
     case 'low stock':
       return <Badge variant="outline" className="border-accent/80 text-accent low-stock">{status}</Badge>;
     case 'out of stock':
@@ -96,7 +96,7 @@ export default function InventoryPage() {
               ))}
             </TabsList>
             
-            <TabsContent value={activeTab}>
+            <TabsContent value={activaTab}>
                 <div className="border rounded-lg overflow-hidden border-border/50">
                     <Table>
                     <TableHeader className="bg-muted/50">
