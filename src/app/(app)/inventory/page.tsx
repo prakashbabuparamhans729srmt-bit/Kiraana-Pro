@@ -14,7 +14,6 @@ import {
   Egg,
   GlassWater,
   Cookie,
-  HeartHand,
   Flame,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
@@ -32,6 +31,7 @@ import { Badge } from '@/components/ui/badge';
 import { inventoryItems } from '@/lib/data';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useToast } from '@/hooks/use-toast';
+import { PersonalCareIcon } from '@/components/icons';
 
 const getStatusBadge = (status: string) => {
   switch (status.toLowerCase()) {
@@ -59,7 +59,7 @@ const categoryIcons: { [key: string]: React.ElementType } = {
   "Dairy": Egg,
   "Beverages": GlassWater,
   "Snacks": Cookie,
-  "Personal Care": HeartHand,
+  "Personal Care": PersonalCareIcon,
   "Spices": Flame,
 };
 
