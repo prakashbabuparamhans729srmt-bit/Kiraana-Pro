@@ -1,18 +1,44 @@
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Truck } from "lucide-react";
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
+import { Truck, PlusCircle } from "lucide-react";
 
 export default function SuppliersPage() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Truck />
-            सप्लायर
-          </CardTitle>
+        <CardHeader className="flex flex-row items-center justify-between">
+          <div>
+            <CardTitle className="flex items-center gap-2 text-2xl">
+              <Truck />
+              सप्लायर मैनेजमेंट
+            </CardTitle>
+            <CardDescription>अपने सप्लायर्स की सूची और जानकारी मैनेज करें।</CardDescription>
+          </div>
+          <Button>
+            <PlusCircle className="mr-2 h-4 w-4" /> नया सप्लायर
+          </Button>
         </CardHeader>
         <CardContent>
-          <p>यह पेज निर्माणाधीन है। (This page is under construction.)</p>
+           <div className="border rounded-lg">
+             <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>सप्लायर का नाम</TableHead>
+                  <TableHead>कैटेगरी</TableHead>
+                  <TableHead>फ़ोन नंबर</TableHead>
+                  <TableHead>आखिरी ऑर्डर</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                 <TableRow>
+                    <TableCell colSpan={4} className="text-center h-24 text-muted-foreground">
+                        अभी कोई सप्लायर नहीं है।
+                    </TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </div>
         </CardContent>
       </Card>
     </div>

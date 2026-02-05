@@ -25,6 +25,7 @@ const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
   const [isListening, setIsListening] = useState(false);
   const [interimTranscript, setInterimTranscript] = useState('');
   const recognitionRef = useRef<any>(null);
+  const silenceTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     const SpeechRecognition =
@@ -35,25 +36,36 @@ const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
     }
 
     const recognition = new SpeechRecognition();
-    recognition.continuous = false; // We want one final result
+    recognition.continuous = false;
     recognition.interimResults = true;
     recognition.lang = 'hi-IN';
 
     recognition.onstart = () => {
       setIsListening(true);
       setInterimTranscript('बोलना शुरू करें...');
+      if (silenceTimeoutRef.current) clearTimeout(silenceTimeoutRef.current);
+      // Auto-close if no speech detected after 3 seconds
+      silenceTimeoutRef.current = setTimeout(() => {
+        if (recognitionRef.current) {
+          recognitionRef.current.stop();
+        }
+      }, 3000);
     };
 
     recognition.onend = () => {
       setIsListening(false);
       onOpenChange(false);
+      if (silenceTimeoutRef.current) clearTimeout(silenceTimeoutRef.current);
     };
 
     recognition.onerror = (event: any) => {
       console.error('Speech recognition error', event.error);
-      setIsListening(false);
-      onOpenChange(false);
+      if (silenceTimeoutRef.current) clearTimeout(silenceTimeoutRef.current);
     };
+    
+    recognition.onspeechstart = () => {
+        if (silenceTimeoutRef.current) clearTimeout(silenceTimeoutRef.current);
+    }
 
     recognition.onresult = (event: any) => {
       let finalTranscript = '';
@@ -70,8 +82,10 @@ const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
       setInterimTranscript(finalTranscript || interim);
 
       if (finalTranscript) {
-        onTranscript(finalTranscript);
-        onOpenChange(false); // Close modal on final result
+        onTranscript(finalTranscript.trim());
+        if (recognitionRef.current) {
+          recognitionRef.current.stop();
+        }
       }
     };
 
@@ -81,13 +95,18 @@ const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
       if (recognitionRef.current) {
         recognitionRef.current.stop();
       }
+      if (silenceTimeoutRef.current) {
+        clearTimeout(silenceTimeoutRef.current);
+      }
     };
-  }, [onTranscript, onOpenChange]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onTranscript]);
 
   useEffect(() => {
     if (open) {
       if (recognitionRef.current && !isListening) {
         try {
+          setInterimTranscript('');
           recognitionRef.current.start();
         } catch (e) {
           console.error('Speech recognition start error:', e);
@@ -98,6 +117,7 @@ const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
         recognitionRef.current.stop();
       }
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   return (
