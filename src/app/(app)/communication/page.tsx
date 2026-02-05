@@ -1,11 +1,12 @@
 'use client'
 
+import { useState, useRef, useEffect } from "react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Bot, MessageSquare, Send, User } from "lucide-react";
+import { MessageSquare, Send } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +14,7 @@ const customer3Avatar = PlaceHolderImages.find(img => img.id === 'customer-3-ava
 const customer5Avatar = PlaceHolderImages.find(img => img.id === 'customer-5-avatar');
 const userAvatar = PlaceHolderImages.find(img => img.id === 'sidebar-user-avatar');
 
-const contacts = [
+const initialContacts = [
     {
         name: "सुनीता देवी",
         avatar: customer3Avatar?.imageUrl,
@@ -28,14 +29,51 @@ const contacts = [
         time: "1 घंटा पहले",
         unread: 0,
     },
-]
+];
 
-const messages = [
+const initialMessages = [
     { sender: "customer", text: "नमस्ते, क्या 5 किलो आटा उपलब्ध है?"},
     { sender: "user", text: "हाँ सुनीता जी, उपलब्ध है। क्या मैं आपके लिए एक ऑर्डर बना दूँ?"},
-]
+];
+
+type Message = {
+    sender: 'user' | 'customer';
+    text: string;
+}
 
 export default function CommunicationPage() {
+    const [messages, setMessages] = useState<Message[]>(initialMessages);
+    const [inputValue, setInputValue] = useState('');
+    const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+    const scrollToBottom = () => {
+        if (scrollAreaRef.current) {
+            const viewport = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
+            if (viewport) {
+                viewport.scrollTop = viewport.scrollHeight;
+            }
+        }
+    };
+
+    useEffect(() => {
+        if(messages.length > 2){
+            setTimeout(() => scrollToBottom(), 100);
+        }
+    }, [messages]);
+
+    const handleSendMessage = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (inputValue.trim()) {
+            setMessages([...messages, { sender: 'user', text: inputValue }]);
+            setInputValue('');
+            
+            // Simulate a bot reply
+            setTimeout(() => {
+                 setMessages(prev => [...prev, { sender: 'customer', text: "ठीक है, धन्यवाद!"}]);
+            }, 1000);
+        }
+    }
+
   return (
      <div className="flex flex-col">
         <Card className="mb-8">
@@ -60,7 +98,7 @@ export default function CommunicationPage() {
                 <CardContent className="flex-grow p-0">
                     <ScrollArea className="h-full">
                         <div className="space-y-2">
-                           {contacts.map((contact, index) => (
+                           {initialContacts.map((contact, index) => (
                                <button key={index} className={cn("flex items-center gap-3 p-4 w-full text-left hover:bg-muted", index === 0 && "bg-muted")}>
                                    <Avatar>
                                        <AvatarImage src={contact.avatar} />
@@ -85,7 +123,7 @@ export default function CommunicationPage() {
                     <CardTitle>सुनीता देवी</CardTitle>
                 </CardHeader>
                 <CardContent className="flex-grow">
-                    <ScrollArea className="h-[calc(100vh-28rem)]">
+                    <ScrollArea className="h-[calc(100vh-28rem)]" ref={scrollAreaRef}>
                          <div className="space-y-4 pr-4">
                             {messages.map((message, index) => (
                                 <div key={index} className={cn("flex items-end gap-2", message.sender === 'user' ? 'justify-end' : '')}>
@@ -110,9 +148,9 @@ export default function CommunicationPage() {
                     </ScrollArea>
                 </CardContent>
                 <CardFooter>
-                    <form className="flex w-full items-center gap-2">
-                        <Input type="text" placeholder="अपना जवाब लिखें..." />
-                        <Button type="submit" size="icon">
+                    <form className="flex w-full items-center gap-2" onSubmit={handleSendMessage}>
+                        <Input type="text" placeholder="अपना जवाब लिखें..." value={inputValue} onChange={(e) => setInputValue(e.target.value)} />
+                        <Button type="submit" size="icon" disabled={!inputValue.trim()}>
                             <Send className="h-4 w-4" />
                         </Button>
                     </form>

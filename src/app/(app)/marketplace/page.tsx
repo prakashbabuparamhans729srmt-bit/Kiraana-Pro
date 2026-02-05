@@ -1,12 +1,13 @@
 'use client'
 
+import { useState } from "react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Store, Link, BarChart, Settings, Power, PowerOff } from "lucide-react";
+import { Store, BarChart, Settings, Power, PowerOff } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 
-const integrations = [
+const initialIntegrations = [
     {
         name: "Swiggy Instamart",
         logo: "/integrations/swiggy.png",
@@ -54,6 +55,14 @@ const getLogoPlaceholder = (name: string) => {
 }
 
 export default function MarketplacePage() {
+  const [integrations, setIntegrations] = useState(initialIntegrations);
+
+  const handleToggle = (name: string, checked: boolean) => {
+    setIntegrations(integrations.map(integ => 
+        integ.name === name ? { ...integ, live: checked } : integ
+    ));
+  }
+
   return (
     <div>
         <Card className="mb-8">
@@ -79,7 +88,11 @@ export default function MarketplacePage() {
                              <CardTitle>{integration.name}</CardTitle>
                             <CardDescription>{integration.description}</CardDescription>
                         </div>
-                        <Switch checked={integration.live} aria-label={`Toggle ${integration.name}`} />
+                        <Switch 
+                            checked={integration.live} 
+                            onCheckedChange={(checked) => handleToggle(integration.name, checked)}
+                            aria-label={`Toggle ${integration.name}`} 
+                        />
                     </CardHeader>
                     <CardContent className="flex-grow space-y-4">
                         <div className="flex justify-between items-center text-sm p-3 bg-muted/50 rounded-lg">
