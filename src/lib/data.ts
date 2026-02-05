@@ -32,11 +32,10 @@ export const dashboardMetrics = {
 };
 
 export const todaysAlerts = [
-  { type: 'warning', message: '5 प्रोडक्ट्स लो स्टॉक (दूध, ब्रेड, अंडे)' },
-  { type: 'ok', message: '3 नए ऑर्डर प्राप्त' },
-  { type: 'info', message: '2 ऑर्डर शिप करने बाकी' },
-  { type: 'info', message: 'टॉप सेलिंग: चावल (15kg आज)' },
-  { type: 'danger', message: '₹2,500 पेमेंट पेंडिंग' },
+  { type: 'warning', message: 'दूध स्टॉक: 5L बचा' },
+  { type: 'warning', message: 'ब्रेड एक्सपायरी: कल' },
+  { type: 'ok', message: 'UPI मशीन: ऑनलाइन' },
+  { type: 'warning', message: 'AC टेम्प: 24°C (हाई)' },
 ];
 
 export const realTimeSalesData = [
@@ -84,4 +83,26 @@ export const topSellers = [
     { name: 'दूध', sold: '20L', revenue: '₹1000', icon: 'Milk' },
     { name: 'ब्रेड', sold: '10 पैक', revenue: '₹300', icon: 'Bread' },
     { name: 'बिस्कुट', sold: '25 पैक', revenue: '₹500', icon: 'Snacks' },
+];
+
+export const todaysMission = [
+    { time: '8 बजे तक', task: 'दूध डिलीवरी' },
+    { time: '10 AM', task: 'नया स्टॉक आना' },
+    { time: '12 PM', task: 'लंच टाइम रश' },
+    { time: '6 PM', task: 'इवनिंग पीक' },
+    { time: '8 PM', task: 'डेली क्लोजिंग' },
+];
+
+export const realTimeMetrics = {
+    customers: { value: 5, label: 'ग्राहक' },
+    sales: { value: '₹1.2K', label: 'बिक्री' },
+    lowStock: { value: 3, label: 'लो स्टॉक', change: 'decrease' },
+    avgTime: { value: '2m', label: 'औसत टाइम' }
+};
+
+export const todaysTopSellers = [
+    { rank: 1, name: 'चावल', sales: '15kg (₹1200)' },
+    { rank: 2, name: 'दूध', sales: '20L (₹1000)' },
+    { rank: 3, name: 'ब्रेड', sales: '10 पैक (₹300)' },
+    { rank: 4, name: 'बिस्कुट', sales: '25 पैक (₹500)' },
 ];
