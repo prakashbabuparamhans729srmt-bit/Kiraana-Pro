@@ -14,15 +14,17 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import AppLogo from '@/components/common/AppLogo';
-import { MapPin, Loader2 } from 'lucide-react';
+import { MapPin, Loader2, PenSquare } from 'lucide-react';
+import { Input } from '@/components/ui/input';
 
 export default function OnboardingPage() {
-  const [location, setLocation] = useState('मुंबई, महाराष्ट्र');
+  const [detectedLocation, setDetectedLocation] = useState('मुंबई, महाराष्ट्र');
   const [isDetecting, setIsDetecting] = useState(false);
+  const [manualLocation, setManualLocation] = useState('');
 
   const handleDetectLocation = () => {
     setIsDetecting(true);
-    setLocation('पता लगाया जा रहा है...');
+    setDetectedLocation('पता लगाया जा रहा है...');
 
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -31,7 +33,7 @@ export default function OnboardingPage() {
           // with a reverse geocoding API to get the city and state.
           // For this prototype, we'll just simulate a successful detection.
           setTimeout(() => {
-            setLocation('दिल्ली, भारत');
+            setDetectedLocation('दिल्ली, भारत');
             setIsDetecting(false);
           }, 1500); // Simulate network delay
         },
@@ -41,12 +43,12 @@ export default function OnboardingPage() {
           if (error.code === error.PERMISSION_DENIED) {
             errorMessage = 'आपने लोकेशन की अनुमति नहीं दी।';
           }
-          setLocation(errorMessage);
+          setDetectedLocation(errorMessage);
           setIsDetecting(false);
         }
       );
     } else {
-      setLocation('यह ब्राउज़र लोकेशन सपोर्ट नहीं करता।');
+      setDetectedLocation('यह ब्राउज़र लोकेशन सपोर्ट नहीं करता।');
       setIsDetecting(false);
     }
   };
@@ -114,9 +116,26 @@ export default function OnboardingPage() {
               )}
               <div>
                 <p className="font-semibold">🗺️ ऑटो-डिटेक्ट</p>
-                <p className="text-muted-foreground">{location}</p>
+                <p className="text-muted-foreground">{detectedLocation}</p>
               </div>
             </Button>
+            
+            <div className="relative flex items-center">
+              <div className="flex-grow border-t border-border"></div>
+              <span className="flex-shrink mx-4 text-xs text-muted-foreground">या</span>
+              <div className="flex-grow border-t border-border"></div>
+            </div>
+
+            <div className="relative">
+              <PenSquare className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+              <Input 
+                type="text" 
+                placeholder="मैन्युअल रूप से शहर दर्ज करें..." 
+                className="pl-10"
+                value={manualLocation}
+                onChange={(e) => setManualLocation(e.target.value)}
+              />
+            </div>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4">
