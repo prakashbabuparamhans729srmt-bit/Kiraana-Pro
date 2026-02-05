@@ -1,47 +1,60 @@
-export const todaysMissions = [
-  { time: "8 बजे तक", task: "दूध डिलीवरी", completed: true },
-  { time: "10 AM", task: "नया स्टॉक आना", completed: true },
-  { time: "12 PM", task: "लंच टाइम रश", completed: false },
-  { time: "6 PM", task: "इवनिंग पीक", completed: false },
-  { time: "8 PM", task: "डेली क्लोजिंग", completed: false },
+export const dashboardMetrics = {
+  sales: {
+    value: '₹18,250',
+    change: '+15% कल से',
+    changeType: 'increase' as 'increase' | 'decrease',
+  },
+  traffic: {
+    value: '142',
+    change: '+8% कल से',
+    changeType: 'increase' as 'increase' | 'decrease',
+  },
+  rating: {
+    value: '4.8/5',
+    change: '95% पॉजिटिव',
+    changeType: 'increase' as 'increase' | 'decrease',
+  },
+  orders: {
+    value: '45',
+    change: '+12% पिछले सप्ताह',
+    changeType: 'increase' as 'increase' | 'decrease',
+  },
+  revenue: {
+    value: '₹1,24,500',
+    change: '+18% पिछले माह',
+    changeType: 'increase' as 'increase' | 'decrease',
+  },
+  profit: {
+    value: '24.5%',
+    change: '+2.3% कल से',
+    changeType: 'increase' as 'increase' | 'decrease',
+  },
+};
+
+export const todaysAlerts = [
+  { type: 'warning', message: '5 प्रोडक्ट्स लो स्टॉक (दूध, ब्रेड, अंडे)' },
+  { type: 'ok', message: '3 नए ऑर्डर प्राप्त' },
+  { type: 'info', message: '2 ऑर्डर शिप करने बाकी' },
+  { type: 'info', message: 'टॉप सेलिंग: चावल (15kg आज)' },
+  { type: 'danger', message: '₹2,500 पेमेंट पेंडिंग' },
 ];
 
-export const storeMetrics = [
-  { label: "ग्राहक", value: "5", icon: "Users", change: "+2" },
-  { label: "बिक्री", value: "₹1.2K", icon: "DollarSign", change: "+15%" },
-  { label: "लो स्टॉक", value: "3", icon: "Box", change: "-1" },
-  { label: "औसत टाइम", value: "2m", icon: "AlarmClock", change: "-10s" },
+export const realTimeSalesData = [
+  { time: '8AM', sales: 2000 },
+  { time: '9AM', sales: 1800 },
+  { time: '10AM', sales: 2800 },
+  { time: '11AM', sales: 2200 },
+  { time: '12PM', sales: 3000 },
+  { time: '1PM', sales: 2400 },
+  { time: '2PM', sales: 2600 },
+  { time: '3PM', sales: 2100 },
+  { time: '4PM', sales: 2900 },
+  { time: '5PM', sales: 2500 },
+  { time: '6PM', sales: 3200 },
+  { time: '7PM', sales: 3100 },
+  { time: '8PM', sales: 2850 },
 ];
 
-export const liveAlerts = [
-  {
-    message: "दूध स्टॉक: 5L बचा",
-    status: "warning",
-    icon: "Milk",
-  },
-  {
-    message: "ब्रेड एक्सपायरी: कल",
-    status: "critical",
-    icon: "CalendarOff",
-  },
-  {
-    message: "UPI मशीन: ऑनलाइन",
-    status: "ok",
-    icon: "PackageCheck",
-  },
-  {
-    message: "AC टेम्प: 24°C (हाई)",
-    status: "warning",
-    icon: "Thermometer",
-  },
-];
-
-export const topSellers = [
-    { name: 'चावल', sold: '15kg', revenue: '₹1200', icon: 'Rice' },
-    { name: 'दूध', sold: '20L', revenue: '₹1000', icon: 'Milk' },
-    { name: 'ब्रेड', sold: '10 पैक', revenue: '₹300', icon: 'Bread' },
-    { name: 'बिस्कुट', sold: '25 पैक', revenue: '₹500', icon: 'Snacks' },
-];
 
 export const inventoryItems = [
   { id: 1, name: 'चावल (Basmati)', category: 'Grocery', stock: 50, unit: 'kg', price: 120, imageId: 'product-1-image' },
@@ -64,4 +77,11 @@ export const customers = [
   { id: 3, name: 'सुनीता देवी', phone: '+91 99887 76655', segment: 'Regular', avatarId: 'customer-3-avatar' },
   { id: 4, name: 'विक्रम सिंह', phone: '+91 88776 65544', segment: 'Occasional', avatarId: 'customer-4-avatar' },
   { id: 5, name: 'पूजा मेहता', phone: '+91 77665 54433', segment: 'VIP', avatarId: 'customer-5-avatar' },
+];
+
+export const topSellers = [
+    { name: 'चावल', sold: '15kg', revenue: '₹1200', icon: 'Rice' },
+    { name: 'दूध', sold: '20L', revenue: '₹1000', icon: 'Milk' },
+    { name: 'ब्रेड', sold: '10 पैक', revenue: '₹300', icon: 'Bread' },
+    { name: 'बिस्कुट', sold: '25 पैक', revenue: '₹500', icon: 'Snacks' },
 ];

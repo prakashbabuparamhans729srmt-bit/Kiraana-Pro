@@ -11,34 +11,27 @@ import {
 import {
     Home,
     Box,
-    Zap,
     ShoppingCart,
     User,
     Bot,
     BarChart,
-    Truck,
-    Bike,
-    Landmark,
     Store,
     Users,
+    Settings,
 } from "lucide-react";
 import AppLogo from "./AppLogo";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const navItems = [
-    { href: "/dashboard", icon: Home, label: "कमांड सेंटर" },
-    { href: "/inventory", icon: Box, label: "इन्वेंटरी" },
-    { href: "/billing", icon: Zap, label: "क्विक बिल" },
-    { href: "/orders", icon: ShoppingCart, label: "ऑर्डर मैनेज" },
-    { href: "/suppliers", icon: Truck, label: "सप्लायर" },
+    { href: "/dashboard", icon: Home, label: "डैशबोर्ड" },
+    { href: "/orders", icon: ShoppingCart, label: "ऑर्डर मैनेजमेंट" },
+    { href: "/inventory", icon: Box, label: "प्रोडक्ट मैनेजमेंट" },
+    { href: "/analytics", icon: BarChart, label: "एनालिटिक्स" },
+    { href: "/communication", icon: Bot, label: "कम्युनिकेशन" },
+    { href: "/marketplace", icon: Store, label: "मार्केटप्लेस" },
     { href: "/customers", icon: Users, label: "ग्राहक" },
-    { href: "/delivery", icon: Bike, label: "डिलीवरी" },
-    { href: "/finance", icon: Landmark, label: "फाइनेंस" },
-    { href: "/analytics", icon: BarChart, label: "एनालिटिक्स & AI" },
-    { href: "/multi-store", icon: Store, label: "मल्टी-स्टोर" },
-    { href: "/ai-assistant", icon: Bot, label: "AI असिस्टेंट" },
-    { href: "/profile", icon: User, label: "प्रोफाइल" },
+    { href: "/profile", icon: Settings, label: "सेटिंग्स" },
 ];
 
 const AppSidebar = () => {
@@ -59,7 +52,7 @@ const AppSidebar = () => {
                   <SidebarMenuItem key={item.href}>
                      <SidebarMenuButton
                        asChild
-                       isActive={pathname === item.href}
+                       isActive={pathname.startsWith(item.href)}
                        tooltip={item.label}
                        className="justify-start"
                      >

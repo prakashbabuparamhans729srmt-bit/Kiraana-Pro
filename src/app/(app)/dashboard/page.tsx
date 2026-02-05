@@ -1,221 +1,201 @@
-import React from "react";
-import Link from "next/link";
+'use client';
+import React from 'react';
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-  CardDescription
-} from "@/components/ui/card";
+  CardDescription,
+} from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
 import {
-  Bot,
   BarChart,
-  Users,
-  Box,
-  AlarmClock,
-  CheckCircle,
-  XCircle,
-  Sun,
   DollarSign,
-  PackageCheck,
-  CalendarOff,
-  Zap,
-  Thermometer,
-} from "lucide-react";
-
-import { Button } from "@/components/ui/button";
-import { todaysMissions, storeMetrics, liveAlerts, topSellers } from "@/lib/data";
+  Package,
+  AlertTriangle,
+  CheckCircle,
+  Info,
+  Users,
+  Star,
+  TrendingUp,
+  ArrowUp,
+  ArrowDown,
+} from 'lucide-react';
 import {
-    RiceIcon,
-    MilkIcon,
-    BreadIcon,
-    SnacksIcon,
-    UPIIcon
-} from '@/components/icons';
-import ClientTime from "./ClientTime";
-import SystemHealthWidget from "./SystemHealthWidget";
-import ClientDate from "./ClientDate";
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  LineChart,
+} from 'recharts';
+import { dashboardMetrics, todaysAlerts, realTimeSalesData } from '@/lib/data';
+import ClientDate from './ClientDate';
+import { cn } from '@/lib/utils';
 
-
-const iconMap = {
-    Users: Users,
-    DollarSign: DollarSign,
-    Box: Box,
-    AlarmClock: AlarmClock,
-    Milk: MilkIcon,
-    CalendarOff: CalendarOff,
-    PackageCheck: PackageCheck,
-    Thermometer: Thermometer,
-    Rice: RiceIcon,
-    Bread: BreadIcon,
-    Snacks: SnacksIcon,
-};
-
-const getIcon = (name: string) => {
-    const Icon = iconMap[name as keyof typeof iconMap];
-    return Icon ? <Icon className="w-6 h-6" /> : <Box className="w-6 h-6"/>;
-};
-
-const getAlertIcon = (status: string, iconName: string) => {
-    const baseClasses = "w-6 h-6";
-    const Icon = getIcon(iconName);
-    switch (status) {
-        case "warning":
-            return React.cloneElement(Icon, { className: `${baseClasses} text-accent`});
-        case "critical":
-            return React.cloneElement(Icon, { className: `${baseClasses} text-red-500`});
-        case "ok":
-            return React.cloneElement(Icon, { className: `${baseClasses} text-green-500`});
-        default:
-            return React.cloneElement(Icon, { className: baseClasses });
-    }
-};
-
-const TodaysMissionWidget = () => (
-  <Card>
-    <CardHeader>
-      <CardTitle className="flex items-center gap-2">🎯 टुडे'स मिशन</CardTitle>
+const MetricCard = ({
+  title,
+  value,
+  change,
+  changeType,
+  icon: Icon,
+}: {
+  title: string;
+  value: string;
+  change: string;
+  changeType: 'increase' | 'decrease';
+  icon: React.ElementType;
+}) => (
+  <Card className="flex-1">
+    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+      <CardTitle className="text-sm font-medium">{title}</CardTitle>
+      <Icon className="h-4 w-4 text-muted-foreground" />
     </CardHeader>
     <CardContent>
-      <ul className="space-y-4">
-        {todaysMissions.map((mission, index) => (
-          <li key={index} className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              {mission.completed ? (
-                <CheckCircle className="w-5 h-5 text-primary" />
-              ) : (
-                <XCircle className="w-5 h-5 text-muted-foreground" />
-              )}
-              <div>
-                <p className={`font-medium ${mission.completed ? "line-through text-muted-foreground" : ""}`}>{mission.task}</p>
-                <p className="text-sm text-muted-foreground">{mission.time}</p>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <div className="text-2xl font-bold">{value}</div>
+      <p
+        className={cn(
+          'text-xs text-muted-foreground flex items-center',
+          changeType === 'increase' ? 'text-green-500' : 'text-red-500'
+        )}
+      >
+        {changeType === 'increase' ? (
+          <ArrowUp className="h-3 w-3 mr-1" />
+        ) : (
+          <ArrowDown className="h-3 w-3 mr-1" />
+        )}
+        {change}
+      </p>
     </CardContent>
   </Card>
 );
 
-const RealTimeMetricsWidget = () => (
-    <Card>
-        <CardHeader>
-            <CardTitle>📊 रियल-टाइम स्टोर मेट्रिक्स</CardTitle>
-        </CardHeader>
-        <CardContent className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-            {storeMetrics.map((metric, index) => (
-            <div key={index} className="flex flex-col items-center p-4 bg-muted/50 rounded-lg">
-                <div className="p-3 bg-primary/10 rounded-full text-primary mb-2 flex items-center justify-center">{getIcon(metric.icon)}</div>
-                <p className="text-2xl font-bold">{metric.value}</p>
-                <p className="text-sm text-muted-foreground">{metric.label}</p>
-            </div>
-            ))}
-        </CardContent>
-    </Card>
-);
+const getAlertIcon = (type: string) => {
+  switch (type) {
+    case 'warning':
+      return <AlertTriangle className="w-5 h-5 text-amber-500" />;
+    case 'ok':
+      return <CheckCircle className="w-5 h-5 text-green-500" />;
+    case 'danger':
+      return <AlertTriangle className="w-5 h-5 text-red-500" />;
+    default:
+      return <Info className="w-5 h-5 text-blue-500" />;
+  }
+};
 
-const LiveAlertsWidget = () => (
-  <Card>
-    <CardHeader>
-      <CardTitle>🚨 लाइव अलर्ट्स</CardTitle>
-    </CardHeader>
-    <CardContent>
-      <ul className="space-y-3">
-        {liveAlerts.map((alert, index) => (
-          <li key={index} className={`flex items-center gap-4 p-3 rounded-lg ${alert.status === 'critical' ? 'bg-red-500/10' : alert.status === 'warning' ? 'bg-accent/10' : ''}`}>
-             {getAlertIcon(alert.status, alert.icon)}
-            <p className="font-medium">{alert.message}</p>
-          </li>
-        ))}
-      </ul>
-    </CardContent>
-  </Card>
-);
+export default function DashboardPage() {
+  const [time, setTime] = React.useState('');
 
-const TopSellersWidget = () => (
-  <Card>
-    <CardHeader>
-      <CardTitle>🎪 टुडे'स टॉप सेलर्स</CardTitle>
-    </CardHeader>
-    <CardContent>
-      <ul className="space-y-4">
-        {topSellers.map((item, index) => (
-          <li key={index} className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-               <div className="p-2 bg-primary/10 rounded-full text-primary">{getIcon(item.icon)}</div>
-               <div>
-                <p className="font-semibold">{item.name}</p>
-                <p className="text-sm text-muted-foreground">बिका: {item.sold}</p>
-              </div>
-            </div>
-            <p className="font-semibold text-primary">{item.revenue}</p>
-          </li>
-        ))}
-      </ul>
-    </CardContent>
-  </Card>
-);
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setTime(
+        new Date().toLocaleTimeString('hi-IN', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        })
+      );
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
-export default async function DashboardPage() {
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background">
-      
-      <main className="flex flex-1 flex-col gap-4 md:gap-8">
-        <h1 className="text-3xl font-bold tracking-tight">नमस्ते राजू जी! 🏪</h1>
-        
-        <div className="bg-card border rounded-lg p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div>
-                <ClientTime />
-                <ClientDate />
-            </div>
-            <div className="flex items-center gap-2 text-accent-foreground font-semibold bg-accent/10 px-3 py-2 rounded-full">
-                <Sun className="h-5 w-5 text-accent" />
-                <span>धूप, ग्राहक आने का गोल्डन टाइम</span>
-            </div>
+    <div className="flex min-h-screen w-full flex-col bg-background gap-6">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight">
+          नमस्ते, राजेश ग्रोसरी! 👋
+        </h1>
+        <div className="flex items-center text-muted-foreground text-sm gap-2">
+          <ClientDate />•<span>{time || '...'}</span>•
+          <span>स्टोर: राजेश सुपर मार्ट, दिल्ली</span>
         </div>
+      </div>
 
-        <div className="grid gap-4 md:gap-8 lg:grid-cols-2">
-            <div className="space-y-4">
-                <TodaysMissionWidget />
-                <LiveAlertsWidget />
-                <SystemHealthWidget />
-            </div>
-            <div className="space-y-4">
-                <RealTimeMetricsWidget />
-                <TopSellersWidget />
-            </div>
-        </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>🎯 आज का लक्ष्य: ₹25,000</CardTitle>
+          <CardDescription>प्रगति: 72%</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Progress value={72} />
+        </CardContent>
+      </Card>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <MetricCard
+          title="सेल्स"
+          icon={DollarSign}
+          {...dashboardMetrics.sales}
+        />
+        <MetricCard
+          title="ट्रैफिक"
+          icon={Users}
+          {...dashboardMetrics.traffic}
+        />
+        <MetricCard title="रेटिंग" icon={Star} {...dashboardMetrics.rating} />
+        <MetricCard
+          title="ऑर्डर"
+          icon={Package}
+          {...dashboardMetrics.orders}
+        />
+        <MetricCard
+          title="रेवेन्यू"
+          icon={TrendingUp}
+          {...dashboardMetrics.revenue}
+        />
+        <MetricCard
+          title="प्रॉफिट"
+          icon={BarChart}
+          {...dashboardMetrics.profit}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>🚨 आज के अलर्ट्स:</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-3">
+              {todaysAlerts.map((alert, index) => (
+                <li key={index} className="flex items-center gap-3">
+                  {getAlertIcon(alert.type)}
+                  <span className="font-medium">{alert.message}</span>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
 
         <Card>
-            <CardContent className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-                 <Button asChild variant="ghost" className="flex flex-col h-auto gap-1">
-                    <Link href="/billing">
-                      <Zap className="w-6 h-6 text-primary"/>
-                      <span className="text-xs">क्विक बिल</span>
-                    </Link>
-                 </Button>
-                 <Button asChild variant="ghost" className="flex flex-col h-auto gap-1">
-                    <Link href="/billing">
-                      <UPIIcon className="w-6 h-6 text-primary"/>
-                      <span className="text-xs">UPI पेमेंट</span>
-                    </Link>
-                 </Button>
-                 <Button asChild variant="ghost" className="flex flex-col h-auto gap-1">
-                    <Link href="/ai-assistant">
-                      <Bot className="w-6 h-6 text-primary"/>
-                      <span className="text-xs">AI असिस्टेंट</span>
-                    </Link>
-                 </Button>
-                 <Button asChild variant="ghost" className="flex flex-col h-auto gap-1">
-                    <Link href="/analytics">
-                      <BarChart className="w-6 h-6 text-primary"/>
-                      <span className="text-xs">रिपोर्ट</span>
-                    </Link>
-                 </Button>
-            </CardContent>
+          <CardHeader>
+            <CardTitle>📊 रियल-टाइम सेल्स ग्राफ (आज):</CardTitle>
+            <CardDescription>पीक: 6-8 PM (₹3,200)</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={250}>
+              <LineChart data={realTimeSalesData}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="time" />
+                <YAxis />
+                <Tooltip />
+                <Legend />
+                <Line
+                  type="monotone"
+                  dataKey="sales"
+                  name="बिक्री (₹)"
+                  stroke="hsl(var(--primary))"
+                  strokeWidth={2}
+                  dot={{ r: 4 }}
+                  activeDot={{ r: 8 }}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </CardContent>
         </Card>
-      </main>
+      </div>
     </div>
   );
 }
