@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Zap, Search, Plus, Minus, X, UserPlus, Receipt, MessageSquare } from 'lucide-react';
+import { Zap, Search, Plus, Minus, X, UserPlus, Receipt, MessageSquare, CreditCard, Landmark, Wallet } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -300,9 +300,9 @@ export default function BillingPage() {
             <CardFooter className="flex-col gap-2 p-4">
               <div className="grid grid-cols-4 gap-2 w-full">
                 <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50 rounded-full" onClick={() => toast({ title: "UPI पेमेंट", description: "UPI पेमेंट प्रक्रिया शुरू की जा रही है..."})}><UPIIcon className="h-6 w-6 mb-1"/>UPI</Button>
-                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50 rounded-full" onClick={() => toast({ title: "कार्ड पेमेंट", description: "कार्ड पेमेंट प्रक्रिया शुरू की जा रही है..."})}>💳 कार्ड</Button>
-                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50 rounded-full" onClick={() => toast({ title: "नेट बैंकिंग", description: "नेट बैंकिंग प्रक्रिया शुरू की जा रही है..."})}>🏦 नेट</Button>
-                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50 rounded-full" onClick={() => toast({ title: "कैश पेमेंट", description: "कैश पेमेंट प्रक्रिया शुरू की जा रही है..."})}>💰 कैश</Button>
+                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50 rounded-full" onClick={() => toast({ title: "कार्ड पेमेंट", description: "कार्ड पेमेंट प्रक्रिया शुरू की जा रही है..."})}><CreditCard className="h-6 w-6 mb-1"/>कार्ड</Button>
+                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50 rounded-full" onClick={() => toast({ title: "नेट बैंकिंग", description: "नेट बैंकिंग प्रक्रिया शुरू की जा रही है..."})}><Landmark className="h-6 w-6 mb-1"/>नेट</Button>
+                <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50 rounded-full" onClick={() => toast({ title: "कैश पेमेंट", description: "कैश पेमेंट प्रक्रिया शुरू की जा रही है..."})}><Wallet className="h-6 w-6 mb-1"/>कैश</Button>
               </div>
               <div className="grid grid-cols-3 gap-2 w-full">
                   <Button className="bg-primary/90 hover:bg-primary" onClick={() => toast({ title: "बिल प्रिंट करें", description: "बिल प्रिंट किया जा रहा है..."})}><Receipt className="mr-2 h-4 w-4"/> प्रिंट बिल</Button>
