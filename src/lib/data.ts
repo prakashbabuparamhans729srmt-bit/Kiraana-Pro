@@ -162,6 +162,14 @@ export const customers = [
   },
 ];
 
+export const suppliers = [
+  { id: 1, name: 'अमूल डेयरी', category: 'Dairy', phone: '+91 98765 11111', lastOrder: '2024-07-15' },
+  { id: 2, name: 'हिंदुस्तान यूनिलीवर', category: 'Personal Care', phone: '+91 98765 22222', lastOrder: '2024-07-10' },
+  { id: 3, name: 'आईटीसी लिमिटेड', category: 'Snacks, Grocery', phone: '+91 98765 33333', lastOrder: '2024-07-12' },
+  { id: 4, name: 'स्थानीय सब्जी मंडी', category: 'Grocery', phone: '+91 98765 44444', lastOrder: '2024-07-16' },
+];
+
+
 export const topSellers = [
   { name: 'चावल', sold: 15, revenue: 1200 },
   { name: 'दूध', sold: 20, revenue: 1000 },

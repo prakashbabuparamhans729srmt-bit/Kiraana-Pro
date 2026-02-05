@@ -16,7 +16,13 @@ import {
   Cookie,
   Flame,
 } from 'lucide-react';
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+  CardDescription,
+} from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {
@@ -28,19 +34,59 @@ import {
   TableCell,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { inventoryItems } from '@/lib/data';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { inventoryItems as initialInventory } from '@/lib/data';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { PersonalCareIcon } from '@/components/icons';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+
+type InventoryItem = typeof initialInventory[0];
 
 const getStatusBadge = (status: string) => {
   switch (status.toLowerCase()) {
     case 'in stock':
-      return <Badge variant="secondary" className="bg-green-500/10 text-green-500 border-green-500/20"><CheckCircle className="mr-1 h-3 w-3" />{status}</Badge>;
+      return (
+        <Badge
+          variant="secondary"
+          className="bg-green-500/10 text-green-500 border-green-500/20"
+        >
+          <CheckCircle className="mr-1 h-3 w-3" />
+          {status}
+        </Badge>
+      );
     case 'low stock':
-      return <Badge variant="outline" className="border-amber-500/80 text-amber-500 low-stock bg-amber-500/10"><AlertTriangle className="mr-1 h-3 w-3" />{status}</Badge>;
+      return (
+        <Badge
+          variant="outline"
+          className="border-amber-500/80 text-amber-500 low-stock bg-amber-500/10"
+        >
+          <AlertTriangle className="mr-1 h-3 w-3" />
+          {status}
+        </Badge>
+      );
     case 'out of stock':
-      return <Badge variant="destructive"><XCircle className="mr-1 h-3 w-3" />{status}</Badge>;
+      return (
+        <Badge variant="destructive">
+          <XCircle className="mr-1 h-3 w-3" />
+          {status}
+        </Badge>
+      );
     default:
       return <Badge>{status}</Badge>;
   }
@@ -52,26 +98,73 @@ const getStockStatusText = (stock: number) => {
   return 'In Stock';
 };
 
-const categories = ["All", ...Array.from(new Set(inventoryItems.map(item => item.category)))];
+const categories = [
+  'All',
+  ...Array.from(new Set(initialInventory.map(item => item.category))),
+];
 
 const categoryIcons: { [key: string]: React.ElementType } = {
-  "Grocery": Carrot,
-  "Dairy": Egg,
-  "Beverages": GlassWater,
-  "Snacks": Cookie,
-  "Personal Care": PersonalCareIcon,
-  "Spices": Flame,
+  Grocery: Carrot,
+  Dairy: Egg,
+  Beverages: GlassWater,
+  Snacks: Cookie,
+  'Personal Care': PersonalCareIcon,
+  Spices: Flame,
 };
 
-
 export default function InventoryPage() {
+  const [inventory, setInventory] = useState<InventoryItem[]>(initialInventory);
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('All');
   const { toast } = useToast();
+  const [open, setOpen] = useState(false);
+  const [newProduct, setNewProduct] = useState({
+    name: '',
+    category: 'Grocery',
+    stock: 0,
+    unit: 'kg',
+    price: 0,
+  });
 
-  const filteredItems = inventoryItems.filter(item =>
-    item.name.toLowerCase().includes(searchTerm.toLowerCase()) &&
-    (activeTab === 'All' || item.category === activeTab)
+  const handleAddProduct = () => {
+    if (!newProduct.name || !newProduct.category || newProduct.price <= 0) {
+      toast({
+        variant: 'destructive',
+        title: 'अधूरी जानकारी',
+        description: 'कृपया सभी फ़ील्ड सही-सही भरें।',
+      });
+      return;
+    }
+
+    const newProductData: InventoryItem = {
+      id: inventory.length + 1,
+      name: newProduct.name,
+      category: newProduct.category,
+      stock: newProduct.stock,
+      unit: newProduct.unit,
+      price: newProduct.price,
+      imageId: `product-${inventory.length + 1}-image`,
+    };
+
+    setInventory([...inventory, newProductData]);
+    setNewProduct({
+      name: '',
+      category: 'Grocery',
+      stock: 0,
+      unit: 'kg',
+      price: 0,
+    });
+    setOpen(false);
+    toast({
+      title: 'प्रोडक्ट जोड़ा गया!',
+      description: `${newProduct.name} को आपकी इन्वेंटरी में जोड़ दिया गया है।`,
+    });
+  };
+
+  const filteredItems = inventory.filter(
+    item =>
+      item.name.toLowerCase().includes(searchTerm.toLowerCase()) &&
+      (activeTab === 'All' || item.category === activeTab)
   );
 
   return (
@@ -96,66 +189,201 @@ export default function InventoryPage() {
                 placeholder="प्रोडक्ट खोजें..."
                 className="pl-10 bg-background/70"
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={e => setSearchTerm(e.target.value)}
               />
             </div>
             <div className="flex items-center gap-2 ml-auto">
-                <Button variant="outline" className="bg-transparent hover:bg-accent hover:text-accent-foreground" onClick={() => toast({ title: "इम्पोर्ट", description: "जल्द ही यह सुविधा उपलब्ध होगी।" })}>
-                    <Upload className="mr-2 h-4 w-4" /> इम्पोर्ट
-                </Button>
-                <Button variant="outline" className="bg-transparent hover:bg-accent hover:text-accent-foreground" onClick={() => toast({ title: "एक्सपोर्ट", description: "जल्द ही यह सुविधा उपलब्ध होगी।" })}>
-                    <Download className="mr-2 h-4 w-4" /> एक्सपोर्ट
-                </Button>
-                <Button className="bg-primary/90 hover:bg-primary" onClick={() => toast({ title: "नया प्रोडक्ट", description: "जल्द ही यह सुविधा उपलब्ध होगी।" })}>
+              <Button
+                variant="outline"
+                className="bg-transparent hover:bg-accent hover:text-accent-foreground"
+                onClick={() =>
+                  toast({
+                    title: 'इम्पोर्ट',
+                    description: 'जल्द ही यह सुविधा उपलब्ध होगी।',
+                  })
+                }
+              >
+                <Upload className="mr-2 h-4 w-4" /> इम्पोर्ट
+              </Button>
+              <Button
+                variant="outline"
+                className="bg-transparent hover:bg-accent hover:text-accent-foreground"
+                onClick={() =>
+                  toast({
+                    title: 'एक्सपोर्ट',
+                    description: 'जल्द ही यह सुविधा उपलब्ध होगी।',
+                  })
+                }
+              >
+                <Download className="mr-2 h-4 w-4" /> एक्सपोर्ट
+              </Button>
+              <Dialog open={open} onOpenChange={setOpen}>
+                <DialogTrigger asChild>
+                  <Button className="bg-primary/90 hover:bg-primary">
                     <PlusCircle className="mr-2 h-4 w-4" /> नया प्रोडक्ट
-                </Button>
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>नया प्रोडक्ट जोड़ें</DialogTitle>
+                    <DialogDescription>
+                      नए प्रोडक्ट की जानकारी यहाँ भरें।
+                    </DialogDescription>
+                  </DialogHeader>
+                  <div className="grid gap-4 py-4">
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="name" className="text-right">
+                        नाम
+                      </Label>
+                      <Input
+                        id="name"
+                        value={newProduct.name}
+                        onChange={e =>
+                          setNewProduct({ ...newProduct, name: e.target.value })
+                        }
+                        className="col-span-3"
+                      />
+                    </div>
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="category" className="text-right">
+                        कैटेगरी
+                      </Label>
+                      <Select
+                        value={newProduct.category}
+                        onValueChange={(value: string) =>
+                          setNewProduct({ ...newProduct, category: value })
+                        }
+                      >
+                        <SelectTrigger className="col-span-3">
+                          <SelectValue placeholder="कैटेगरी चुनें" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {categories
+                            .filter(c => c !== 'All')
+                            .map(c => (
+                              <SelectItem key={c} value={c}>
+                                {c}
+                              </SelectItem>
+                            ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="stock" className="text-right">
+                        स्टॉक
+                      </Label>
+                      <Input
+                        id="stock"
+                        type="number"
+                        value={newProduct.stock}
+                        onChange={e =>
+                          setNewProduct({
+                            ...newProduct,
+                            stock: parseInt(e.target.value) || 0,
+                          })
+                        }
+                        className="col-span-3"
+                      />
+                    </div>
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="unit" className="text-right">
+                        यूनिट
+                      </Label>
+                      <Input
+                        id="unit"
+                        value={newProduct.unit}
+                        onChange={e =>
+                          setNewProduct({ ...newProduct, unit: e.target.value })
+                        }
+                        className="col-span-3"
+                      />
+                    </div>
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="price" className="text-right">
+                        कीमत
+                      </Label>
+                      <Input
+                        id="price"
+                        type="number"
+                        value={newProduct.price}
+                        onChange={e =>
+                          setNewProduct({
+                            ...newProduct,
+                            price: parseFloat(e.target.value) || 0,
+                          })
+                        }
+                        className="col-span-3"
+                      />
+                    </div>
+                  </div>
+                  <DialogFooter>
+                    <Button onClick={handleAddProduct}>प्रोडक्ट जोड़ें</Button>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
             </div>
           </div>
 
-          <Tabs defaultValue="All" onValueChange={setActiveTab} className="w-full">
+          <Tabs
+            defaultValue="All"
+            onValueChange={setActiveTab}
+            className="w-full"
+          >
             <TabsList className="mb-4 bg-card">
               {categories.map(category => {
                 const Icon = categoryIcons[category];
                 return (
-                  <TabsTrigger key={category} value={category} className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground">
+                  <TabsTrigger
+                    key={category}
+                    value={category}
+                    className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground"
+                  >
                     {Icon && <Icon className="mr-2 h-4 w-4" />}
                     {category}
                   </TabsTrigger>
-                )
+                );
               })}
             </TabsList>
-              <TabsContent value={activeTab}>
-                <div className="border rounded-lg overflow-hidden border-border/50">
-                    <Table>
-                    <TableHeader className="bg-muted/50">
-                        <TableRow>
-                        <TableHead>प्रोडक्ट का नाम</TableHead>
-                        <TableHead>कैटेगरी</TableHead>
-                        <TableHead className="text-right">स्टॉक</TableHead>
-                        <TableHead className="text-right">कीमत (per unit)</TableHead>
-                        <TableHead className="text-center">स्टेटस</TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {filteredItems.map((item) => (
-                        <TableRow key={item.id} className="hover:bg-muted/30">
-                            <TableCell className="font-medium">{item.name}</TableCell>
-                            <TableCell>{item.category}</TableCell>
-                            <TableCell className="text-right">{item.stock} {item.unit}</TableCell>
-                            <TableCell className="text-right">₹{item.price.toFixed(2)}</TableCell>
-                            <TableCell className="text-center">
-                              {getStatusBadge(getStockStatusText(item.stock))}
-                            </TableCell>
-                        </TableRow>
-                        ))}
-                    </TableBody>
-                    </Table>
+            <TabsContent value={activeTab}>
+              <div className="border rounded-lg overflow-hidden border-border/50">
+                <Table>
+                  <TableHeader className="bg-muted/50">
+                    <TableRow>
+                      <TableHead>प्रोडक्ट का नाम</TableHead>
+                      <TableHead>कैटेगरी</TableHead>
+                      <TableHead className="text-right">स्टॉक</TableHead>
+                      <TableHead className="text-right">
+                        कीमत (per unit)
+                      </TableHead>
+                      <TableHead className="text-center">स्टेटस</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {filteredItems.map(item => (
+                      <TableRow key={item.id} className="hover:bg-muted/30">
+                        <TableCell className="font-medium">
+                          {item.name}
+                        </TableCell>
+                        <TableCell>{item.category}</TableCell>
+                        <TableCell className="text-right">
+                          {item.stock} {item.unit}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          ₹{item.price.toFixed(2)}
+                        </TableCell>
+                        <TableCell className="text-center">
+                          {getStatusBadge(getStockStatusText(item.stock))}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+              {filteredItems.length === 0 && (
+                <div className="text-center py-12 text-muted-foreground">
+                  <p>कोई प्रोडक्ट नहीं मिला।</p>
                 </div>
-                {filteredItems.length === 0 && (
-                    <div className="text-center py-12 text-muted-foreground">
-                        <p>कोई प्रोडक्ट नहीं मिला।</p>
-                    </div>
-                )}
+              )}
             </TabsContent>
           </Tabs>
         </CardContent>
