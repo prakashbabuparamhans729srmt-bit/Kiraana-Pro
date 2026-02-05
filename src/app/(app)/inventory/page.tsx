@@ -10,6 +10,12 @@ import {
   CheckCircle,
   AlertTriangle,
   XCircle,
+  Carrot,
+  Egg,
+  GlassWater,
+  Cookie,
+  HeartHand,
+  Flame,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -47,6 +53,16 @@ const getStockStatusText = (stock: number) => {
 };
 
 const categories = ["All", ...Array.from(new Set(inventoryItems.map(item => item.category)))];
+
+const categoryIcons: { [key: string]: React.ElementType } = {
+  "Grocery": Carrot,
+  "Dairy": Egg,
+  "Beverages": GlassWater,
+  "Snacks": Cookie,
+  "Personal Care": HeartHand,
+  "Spices": Flame,
+};
+
 
 export default function InventoryPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -98,11 +114,15 @@ export default function InventoryPage() {
 
           <Tabs defaultValue="All" onValueChange={setActiveTab} className="w-full">
             <TabsList className="mb-4 bg-card">
-              {categories.map(category => (
-                <TabsTrigger key={category} value={category} className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground">
-                  {category}
-                </TabsTrigger>
-              ))}
+              {categories.map(category => {
+                const Icon = categoryIcons[category];
+                return (
+                  <TabsTrigger key={category} value={category} className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground">
+                    {Icon && <Icon className="mr-2 h-4 w-4" />}
+                    {category}
+                  </TabsTrigger>
+                )
+              })}
             </TabsList>
               <TabsContent value={activeTab}>
                 <div className="border rounded-lg overflow-hidden border-border/50">
