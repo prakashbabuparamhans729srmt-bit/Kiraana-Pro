@@ -40,5 +40,18 @@ git push -u origin main
 ```
 
 ---
+### **समस्या: अगर आपका GitHub और Firebase Studio अकाउंट अलग है**
 
-That's it! After running these two steps, your code should be safely on GitHub. If you check your GitHub repository in your browser, you should see all your files there.
+अगर आपको `git push` करते समय `Permission to ... denied` या `authentication failed` जैसी कोई गड़बड़ी दिख रही है, तो इसका कारण यह हो सकता है कि आपका Firebase Studio जिस GitHub अकाउंट से जुड़ा है, वह उस अकाउंट से अलग है जिसमें आपका `Kiraana-Pro` रिपॉजिटरी है (`prakashbabuparamhans729srmt-bit`).
+
+**समाधान:**
+
+आपको अपने `prakashbabuparamhans729srmt-bit` वाले GitHub अकाउंट से, अपने Firebase Studio वाले GitHub अकाउंट को **Collaborator (सहयोगी)** के रूप में जोड़ना होगा।
+
+1.  **GitHub पर जाएं:** अपने `prakashbabuparamhans729srmt-bit` अकाउंट से [Kiraana-Pro repository](https://github.com/prakashbabuparamhans729srmt-bit/Kiraana-Pro) पर जाएं।
+2.  **सेटिंग्स पर जाएं:** रिपॉजिटरी के अंदर, `Settings` टैब पर क्लिक करें।
+3.  **Collaborators जोड़ें:** साइडबार में `Collaborators` पर क्लिक करें। फिर, `Add people` बटन पर क्लिक करें।
+4.  **आमंत्रण भेजें:** यहां अपने उस GitHub यूज़रनेम को टाइप करें जो आपके Firebase Studio से जुड़ा हुआ है, और उसे रिपॉजिटरी में जोड़ने के लिए आमंत्रण भेजें।
+5.  **आमंत्रण स्वीकार करें:** अब, अपने Firebase Studio वाले GitHub अकाउंट के ईमेल इनबॉक्स को जांचें। आपको एक आमंत्रण ईमेल प्राप्त होगा। उस आमंत्रण को स्वीकार करें।
+
+एक बार जब आप आमंत्रण स्वीकार कर लेंगे, तो आपका Firebase Studio अकाउंट इस रिपॉजिटरी में कोड पुश करने के लिए अधिकृत हो जाएगा। इसके बाद, आप ऊपर दिए गए "Step 2" के कमांड का उपयोग करके आसानी से अपना कोड पुश कर सकते हैं।
