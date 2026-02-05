@@ -17,14 +17,9 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { kiranaAssistant } from '@/ai/flows/kirana-assistant';
+import { useChat } from '@/hooks/use-chat';
 import VoiceSearchModal from './VoiceSearchModal';
 
-type Message = {
-  id: number;
-  sender: 'bot' | 'user';
-  text: string;
-};
 
 function FloatingChatbotButton() {
   const [open, setOpen] = useState(false);
@@ -34,15 +29,7 @@ function FloatingChatbotButton() {
   );
   const botAvatar = PlaceHolderImages.find(img => img.id === 'bot-avatar');
 
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: 1,
-      sender: 'bot',
-      text: 'नमस्ते! मैं आपका AI असिस्टेंट हूँ। मैं आपकी क्या मदद कर सकता हूँ?',
-    },
-  ]);
-  const [inputValue, setInputValue] = useState('');
-  const [loading, setLoading] = useState(false);
+  const { messages, inputValue, loading, setInputValue, sendMessage } = useChat();
   const [isVoiceModalOpen, setIsVoiceModalOpen] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
@@ -60,52 +47,6 @@ function FloatingChatbotButton() {
       setTimeout(() => scrollToBottom(), 100);
     }
   }, [messages, open]);
-
-  const sendMessage = async (text: string) => {
-    if (!text.trim() || loading) return;
-
-    const userMessage: Message = {
-      id: Date.now(),
-      sender: 'user',
-      text: text,
-    };
-    setMessages(prev => [...prev, userMessage]);
-    setInputValue('');
-    setLoading(true);
-
-    try {
-      const chatHistory = [...messages, userMessage].slice(1).map(msg => ({
-        role: msg.sender === 'bot' ? ('model' as const) : ('user' as const),
-        content: msg.text,
-      }));
-
-      const result = await kiranaAssistant({
-        query: userMessage.text,
-        chatHistory,
-      });
-
-      if (result.response) {
-        const botMessage: Message = {
-          id: Date.now() + 1,
-          sender: 'bot',
-          text: result.response,
-        };
-        setMessages(prev => [...prev, botMessage]);
-      } else {
-        throw new Error('AI ने कोई जवाब नहीं दिया।');
-      }
-    } catch (error) {
-      console.error(error);
-      const errorMessage: Message = {
-        id: Date.now() + 1,
-        sender: 'bot',
-        text: 'माफ़ कीजिए, कुछ गड़बड़ हो गई। कृपया बाद में प्रयास करें।',
-      };
-      setMessages(prev => [...prev, errorMessage]);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleSendFromInput = () => {
     sendMessage(inputValue);
