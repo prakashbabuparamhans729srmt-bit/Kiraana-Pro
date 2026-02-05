@@ -53,7 +53,7 @@ const iconMap = {
 
 const getIcon = (name: string) => {
     const Icon = iconMap[name as keyof typeof iconMap];
-    return Icon ? <Icon className="w-5 h-5" /> : <Box className="w-5 h-5"/>;
+    return Icon ? <Icon className="w-6 h-6" /> : <Box className="w-6 h-6"/>;
 };
 
 const getAlertIcon = (status: string, iconName: string) => {
