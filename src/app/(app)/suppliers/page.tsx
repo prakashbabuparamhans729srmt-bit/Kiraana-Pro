@@ -30,13 +30,12 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { suppliers as initialSuppliers } from '@/lib/data';
-
-type Supplier = typeof initialSuppliers[0];
+import { useAppContext } from '@/lib/app-provider';
 
 export default function SuppliersPage() {
+  const { suppliers, addSupplier } = useAppContext();
   const { toast } = useToast();
-  const [suppliers, setSuppliers] = useState<Supplier[]>(initialSuppliers);
+
   const [open, setOpen] = useState(false);
   const [newSupplier, setNewSupplier] = useState({
     name: '',
@@ -53,20 +52,9 @@ export default function SuppliersPage() {
       });
       return;
     }
-    const newSupplierData: Supplier = {
-      id: suppliers.length + 1,
-      name: newSupplier.name,
-      category: newSupplier.category,
-      phone: newSupplier.phone,
-      lastOrder: new Date().toISOString().split('T')[0],
-    };
-    setSuppliers([...suppliers, newSupplierData]);
+    addSupplier(newSupplier);
     setNewSupplier({ name: '', category: '', phone: '' });
     setOpen(false);
-    toast({
-      title: 'सप्लायर जोड़ा गया!',
-      description: `${newSupplier.name} को आपकी सूची में जोड़ दिया गया है।`,
-    });
   };
 
   return (

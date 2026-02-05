@@ -20,7 +20,6 @@ import {
   TableCell,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { customers as initialCustomers } from '@/lib/data';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { useToast } from '@/hooks/use-toast';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
@@ -41,8 +40,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-
-type Customer = typeof initialCustomers[0];
+import { useAppContext } from '@/lib/app-provider';
 
 const getSegmentBadge = (segment: string) => {
   switch (segment) {
@@ -80,9 +78,10 @@ const getCustomerImage = (
 };
 
 export default function CustomersPage() {
-  const [searchTerm, setSearchTerm] = useState('');
+  const { customers, addCustomer } = useAppContext();
   const { toast } = useToast();
-  const [customers, setCustomers] = useState<Customer[]>(initialCustomers.filter(c => c.id !== 0));
+  
+  const [searchTerm, setSearchTerm] = useState('');
   const [open, setOpen] = useState(false);
   const [newCustomer, setNewCustomer] = useState({
     name: '',
@@ -99,26 +98,16 @@ export default function CustomersPage() {
       });
       return;
     }
-    const newCustomerData: Customer = {
-      id: customers.length + 2, // +2 because walk-in is 0, first real is 1
-      name: newCustomer.name,
-      phone: newCustomer.phone,
-      segment: newCustomer.segment,
-      avatarId: `customer-${customers.length + 2}-avatar`,
-    };
-    setCustomers([...customers, newCustomerData]);
+    addCustomer(newCustomer);
     setNewCustomer({ name: '', phone: '', segment: 'Regular' });
     setOpen(false);
-    toast({
-      title: 'ग्राहक जोड़ा गया!',
-      description: `${newCustomer.name} को आपकी सूची में जोड़ दिया गया है।`,
-    });
   };
 
   const filteredCustomers = customers.filter(
     customer =>
-      customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      customer.phone.includes(searchTerm)
+      customer.id !== 0 && // Don't show walk-in customer in the list
+      (customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      customer.phone.includes(searchTerm))
   );
 
   return (

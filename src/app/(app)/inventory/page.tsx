@@ -34,7 +34,6 @@ import {
   TableCell,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { inventoryItems as initialInventory } from '@/lib/data';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { PersonalCareIcon } from '@/components/icons';
@@ -55,8 +54,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-
-type InventoryItem = typeof initialInventory[0];
+import { useAppContext } from '@/lib/app-provider';
 
 const getStatusBadge = (status: string) => {
   switch (status.toLowerCase()) {
@@ -98,11 +96,6 @@ const getStockStatusText = (stock: number) => {
   return 'In Stock';
 };
 
-const categories = [
-  'All',
-  ...Array.from(new Set(initialInventory.map(item => item.category))),
-];
-
 const categoryIcons: { [key: string]: React.ElementType } = {
   Grocery: Carrot,
   Dairy: Egg,
@@ -113,10 +106,11 @@ const categoryIcons: { [key: string]: React.ElementType } = {
 };
 
 export default function InventoryPage() {
-  const [inventory, setInventory] = useState<InventoryItem[]>(initialInventory);
+  const { inventory, addProduct } = useAppContext();
+  const { toast } = useToast();
+  
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('All');
-  const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const [newProduct, setNewProduct] = useState({
     name: '',
@@ -125,6 +119,8 @@ export default function InventoryPage() {
     unit: 'kg',
     price: 0,
   });
+
+  const categories = ['All', ...Array.from(new Set(inventory.map(item => item.category)))];
 
   const handleAddProduct = () => {
     if (!newProduct.name || !newProduct.category || newProduct.price <= 0) {
@@ -136,17 +132,8 @@ export default function InventoryPage() {
       return;
     }
 
-    const newProductData: InventoryItem = {
-      id: inventory.length + 1,
-      name: newProduct.name,
-      category: newProduct.category,
-      stock: newProduct.stock,
-      unit: newProduct.unit,
-      price: newProduct.price,
-      imageId: `product-${inventory.length + 1}-image`,
-    };
+    addProduct(newProduct);
 
-    setInventory([...inventory, newProductData]);
     setNewProduct({
       name: '',
       category: 'Grocery',
@@ -155,10 +142,6 @@ export default function InventoryPage() {
       price: 0,
     });
     setOpen(false);
-    toast({
-      title: 'प्रोडक्ट जोड़ा गया!',
-      description: `${newProduct.name} को आपकी इन्वेंटरी में जोड़ दिया गया है।`,
-    });
   };
 
   const filteredItems = inventory.filter(
@@ -259,12 +242,13 @@ export default function InventoryPage() {
                         </SelectTrigger>
                         <SelectContent>
                           {categories
-                            .filter(c => c !== 'All')
+                            .filter(c => c !== 'All' && c !== 'Personal Care')
                             .map(c => (
                               <SelectItem key={c} value={c}>
                                 {c}
                               </SelectItem>
                             ))}
+                            <SelectItem value="Personal Care">Personal Care</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>

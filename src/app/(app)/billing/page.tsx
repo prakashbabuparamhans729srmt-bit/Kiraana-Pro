@@ -6,7 +6,6 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter }
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { inventoryItems, customers } from '@/lib/data';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import Image from 'next/image';
@@ -15,39 +14,44 @@ import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
-
-type CartItem = {
-  id: number;
-  name: string;
-  price: number;
-  quantity: number;
-  imageId: string;
-};
+import { useAppContext, type OrderItem } from '@/lib/app-provider';
 
 const getProductImage = (imageId: string | undefined): ImagePlaceholder | undefined => {
     if (!imageId) return undefined;
     return PlaceHolderImages.find(img => img.id === imageId);
 };
 
-const quickAddItems = [
-  { name: 'चावल', icon: RiceIcon, productId: 1 },
-  { name: 'दूध', icon: MilkIcon, productId: 3 },
-  { name: 'ब्रेड', icon: BreadIcon, productId: 4 },
-  { name: 'कोक', icon: BeverageIcon, productId: 6 },
-  { name: 'चिप्स', icon: SnacksIcon, productId: 7 },
-  { name: 'साबुन', icon: PersonalCareIcon, productId: 9 },
-  { name: 'हल्दी', icon: SpicesIcon, productId: 10 },
-];
+const quickAddProductIds = [1, 3, 4, 6, 7, 9, 10];
+
 
 export default function BillingPage() {
   const { toast } = useToast();
-  const [cart, setCart] = useState<CartItem[]>([]);
+  const { inventory, customers, addOrder, updateInventoryStock, getProductById } = useAppContext();
+  
+  const [cart, setCart] = useState<OrderItem[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCustomer, setSelectedCustomer] = useState(customers[0]);
   const selectedCustomerImage = PlaceHolderImages.find(img => img.id === selectedCustomer.avatarId);
 
-  const addToCart = (product: (typeof inventoryItems)[0]) => {
-    if (product.stock === 0) {
+  const quickAddItems = quickAddProductIds.map(id => getProductById(id)).filter(Boolean);
+
+  const getIconForProduct = (productId: number) => {
+    const product = getProductById(productId);
+    if (!product) return Zap;
+    switch (product.category) {
+        case 'Grocery': return RiceIcon;
+        case 'Dairy': return MilkIcon;
+        case 'Beverages': return BeverageIcon;
+        case 'Snacks': return SnacksIcon;
+        case 'Personal Care': return PersonalCareIcon;
+        case 'Spices': return SpicesIcon;
+        default: return Zap;
+    }
+  }
+
+  const addToCart = (product: { id: number; name: string; price: number; imageId: string; }) => {
+    const productInInventory = getProductById(product.id);
+    if (!productInInventory || productInInventory.stock === 0) {
       toast({
         variant: 'destructive',
         title: 'आउट ऑफ स्टॉक',
@@ -55,14 +59,15 @@ export default function BillingPage() {
       });
       return;
     }
+
     setCart((prevCart) => {
       const existingItem = prevCart.find((item) => item.id === product.id);
       if (existingItem) {
-        if (existingItem.quantity >= product.stock) {
+        if (existingItem.quantity >= productInInventory.stock) {
           toast({
             variant: 'destructive',
             title: 'अपर्याप्त स्टॉक',
-            description: `${product.name} के केवल ${product.stock} यूनिट बचे हैं।`,
+            description: `${product.name} के केवल ${productInInventory.stock} यूनिट बचे हैं।`,
           });
           return prevCart;
         }
@@ -92,14 +97,14 @@ export default function BillingPage() {
           const newQuantity = item.quantity + delta;
           
           if (delta > 0) {
-            const productInInventory = inventoryItems.find(p => p.id === id);
+            const productInInventory = getProductById(id);
             if (productInInventory && newQuantity > productInInventory.stock) {
               toast({
                 variant: "destructive",
                 title: "अपर्याप्त स्टॉक",
                 description: `${productInInventory.name} के केवल ${productInInventory.stock} यूनिट बचे हैं।`,
               });
-              return item; // Return original item
+              return item;
             }
           }
           
@@ -118,9 +123,39 @@ export default function BillingPage() {
   
   const clearCart = () => {
       setCart([]);
+      setSelectedCustomer(customers[0]); // Reset to walk-in customer
   }
 
-  const filteredProducts = inventoryItems.filter(item =>
+  const handleFinalizeOrder = () => {
+    if (cart.length === 0) {
+        toast({
+            variant: 'destructive',
+            title: 'कार्ट खाली है',
+            description: 'ऑर्डर बनाने के लिए कृपया कार्ट में आइटम जोड़ें।',
+        });
+        return;
+    }
+
+    addOrder({
+        customer: selectedCustomer,
+        items: cart,
+        subtotal,
+        discount,
+        total,
+    });
+
+    cart.forEach(item => {
+        updateInventoryStock(item.id, item.quantity);
+    });
+    
+    clearCart();
+    toast({
+        title: 'बिल बन गया!',
+        description: 'ऑर्डर सफलतापूर्वक बन गया है और इन्वेंटरी अपडेट हो गई है।',
+    });
+  }
+
+  const filteredProducts = inventory.filter(item =>
     item.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
@@ -221,16 +256,17 @@ export default function BillingPage() {
                   <h3 className="font-semibold text-sm mb-2">📦 आइटम्स (क्विक एड):</h3>
                   <div className="flex flex-wrap gap-2">
                     {quickAddItems.map(item => {
-                        const product = inventoryItems.find(p => p.id === item.productId);
+                        if (!item) return null;
+                        const Icon = getIconForProduct(item.id);
                         return (
                         <Button
-                            key={item.productId}
+                            key={item.id}
                             variant="outline"
-                            onClick={() => product && addToCart(product)}
-                            disabled={!product || product.stock === 0}
+                            onClick={() => item && addToCart(item)}
+                            disabled={!item || item.stock === 0}
                             className="h-auto flex flex-col p-2 gap-1 bg-card hover:bg-accent/50 rounded-lg border-border/50"
                         >
-                            <item.icon className="w-7 h-7 text-primary" />
+                            <Icon className="w-7 h-7 text-primary" />
                             <span className="text-xs font-semibold">{item.name}</span>
                         </Button>
                     )})}
@@ -305,7 +341,7 @@ export default function BillingPage() {
                 <Button variant="outline" className="flex-col h-16 bg-card hover:bg-accent/50 rounded-full" onClick={() => toast({ title: "कैश पेमेंट", description: "कैश पेमेंट प्रक्रिया शुरू की जा रही है..."})}><Wallet className="h-6 w-6 mb-1"/>कैश</Button>
               </div>
               <div className="grid grid-cols-3 gap-2 w-full">
-                  <Button className="bg-primary/90 hover:bg-primary" onClick={() => toast({ title: "बिल प्रिंट करें", description: "बिल प्रिंट किया जा रहा है..."})}><Receipt className="mr-2 h-4 w-4"/> प्रिंट बिल</Button>
+                  <Button className="bg-primary/90 hover:bg-primary" onClick={handleFinalizeOrder}><Receipt className="mr-2 h-4 w-4"/> प्रिंट बिल</Button>
                   <Button variant="secondary" className="bg-green-500/80 hover:bg-green-500/90 text-white" onClick={() => toast({ title: "WhatsApp पर भेजें", description: "बिल WhatsApp पर भेजा जा रहा है..."})}><MessageSquare className="mr-2 h-4 w-4"/>WhatsApp</Button>
                   <Button variant="destructive" onClick={clearCart}>नया बिल</Button>
               </div>

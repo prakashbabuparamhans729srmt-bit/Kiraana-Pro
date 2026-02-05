@@ -1,9 +1,17 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
 import { ShoppingCart, PlusCircle } from "lucide-react";
+import { Badge } from '@/components/ui/badge';
+import { useAppContext } from '@/lib/app-provider';
 
 export default function OrdersPage() {
+  const { orders } = useAppContext();
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
       <Card>
@@ -17,8 +25,10 @@ export default function OrdersPage() {
             </CardTitle>
             <CardDescription>आने वाले और पूरे हो चुके ऑर्डर देखें।</CardDescription>
           </div>
-          <Button>
-            <PlusCircle className="mr-2 h-4 w-4" /> नया ऑर्डर
+          <Button asChild>
+            <Link href="/billing">
+              <PlusCircle className="mr-2 h-4 w-4" /> नया ऑर्डर
+            </Link>
           </Button>
         </CardHeader>
         <CardContent>
@@ -34,11 +44,25 @@ export default function OrdersPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                <TableRow>
+                {orders.length > 0 ? (
+                  orders.map(order => (
+                    <TableRow key={order.id}>
+                      <TableCell className="font-mono">{order.id}</TableCell>
+                      <TableCell>{order.customer.name}</TableCell>
+                      <TableCell>{new Date(order.date).toLocaleDateString('hi-IN')}</TableCell>
+                      <TableCell>
+                        <Badge variant={order.status === 'Completed' ? 'secondary' : 'default'} className={order.status === 'Completed' ? "bg-green-500/10 text-green-500 border-green-500/20" : ""}>{order.status}</Badge>
+                      </TableCell>
+                      <TableCell className="text-right font-bold">₹{order.total.toFixed(2)}</TableCell>
+                    </TableRow>
+                  ))
+                ) : (
+                  <TableRow>
                     <TableCell colSpan={5} className="text-center h-24 text-muted-foreground">
                         अभी कोई ऑर्डर नहीं है।
                     </TableCell>
-                </TableRow>
+                  </TableRow>
+                )}
               </TableBody>
             </Table>
           </div>
