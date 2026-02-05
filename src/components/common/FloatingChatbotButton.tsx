@@ -47,7 +47,7 @@ function FloatingChatbotButton() {
 
   const scrollToBottom = () => {
     if (scrollAreaRef.current) {
-      const viewport = scrollAreaRef.current.querySelector('div');
+      const viewport = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
       if (viewport) {
         viewport.scrollTop = viewport.scrollHeight;
       }
@@ -159,7 +159,7 @@ function FloatingChatbotButton() {
                 >
                   {message.sender === 'bot' && (
                     <Avatar className="h-8 w-8">
-                      <AvatarFallback>AI</AvatarFallback>
+                       <AvatarFallback>AI</AvatarFallback>
                     </Avatar>
                   )}
                   <div
