@@ -30,13 +30,14 @@ import {
 } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import {
-  dailyCashFlow,
+  dailyCashFlow as staticCashFlow,
   paymentMethodBreakdown,
-  collectionTarget,
+  collectionTarget as staticCollectionTarget,
   cashCrunchAlert,
 } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { useAppContext } from '@/lib/app-provider';
 
 const paymentIcons: { [key: string]: React.ElementType } = {
   Wallet,
@@ -46,6 +47,45 @@ const paymentIcons: { [key: string]: React.ElementType } = {
 };
 
 export default function FinancePage() {
+  const { orders } = useAppContext();
+
+  const {
+    dailyCashFlow,
+    collectionTarget,
+    todaysTransactions,
+  } = React.useMemo(() => {
+    const today = new Date();
+    const todaysOrders = orders.filter(order => {
+        const orderDate = new Date(order.date);
+        return orderDate.getDate() === today.getDate() &&
+               orderDate.getMonth() === today.getMonth() &&
+               orderDate.getFullYear() === today.getFullYear();
+    });
+
+    const todaysTotalIncome = todaysOrders.reduce((sum, order) => sum + order.total, 0);
+
+    const dynamicCashFlow = {
+      ...staticCashFlow,
+      totalIncome: todaysTotalIncome,
+      net: todaysTotalIncome - staticCashFlow.totalExpense,
+    };
+    
+    const dynamicCollectionTarget = {
+        ...staticCollectionTarget,
+        achieved: todaysTotalIncome,
+        percentage: Math.min((todaysTotalIncome / staticCollectionTarget.target) * 100, 100),
+        shortfall: Math.max(0, staticCollectionTarget.target - todaysTotalIncome),
+    };
+
+
+    return {
+      dailyCashFlow: dynamicCashFlow,
+      collectionTarget: dynamicCollectionTarget,
+      todaysTransactions: todaysOrders,
+    };
+  }, [orders]);
+
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-background gap-8">
       <Card>
@@ -84,7 +124,7 @@ export default function FinancePage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {dailyCashFlow.periods.map(period => (
+                {staticCashFlow.periods.map(period => (
                   <TableRow key={period.name}>
                     <TableCell className="font-medium">{period.name}</TableCell>
                     <TableCell className="text-right font-mono">
@@ -188,7 +228,7 @@ export default function FinancePage() {
                   className="h-3"
                 />
                 <p className="text-right text-sm font-bold mt-1">
-                  {collectionTarget.percentage}%
+                  {collectionTarget.percentage.toFixed(0)}%
                 </p>
               </div>
               <Alert variant="default" className="bg-muted/50">
@@ -231,21 +271,32 @@ export default function FinancePage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>तारीख</TableHead>
+                  <TableHead>समय</TableHead>
                   <TableHead>विवरण</TableHead>
                   <TableHead>कैटेगरी</TableHead>
                   <TableHead className="text-right">राशि</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
+                {todaysTransactions.length > 0 ? (
+                  todaysTransactions.map(tx => (
+                     <TableRow key={tx.id}>
+                        <TableCell>{new Date(tx.date).toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit'})}</TableCell>
+                        <TableCell>ग्राहक: {tx.customer.name} (ID: ...{tx.id.slice(-4)})</TableCell>
+                        <TableCell>बिक्री</TableCell>
+                        <TableCell className="text-right font-mono text-green-500">+₹{tx.total.toLocaleString()}</TableCell>
+                    </TableRow>
+                  ))
+                ) : (
                 <TableRow>
                   <TableCell
                     colSpan={4}
                     className="text-center h-24 text-muted-foreground"
                   >
-                    अभी कोई लेनदेन नहीं है।
+                    आज कोई लेनदेन नहीं हुआ है।
                   </TableCell>
                 </TableRow>
+                )}
               </TableBody>
             </Table>
           </div>
