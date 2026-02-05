@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/dialog';
 import { MicLargeIcon } from '@/components/icons/MicLargeIcon';
 import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
 
 interface VoiceSearchModalProps {
   open: boolean;
@@ -27,6 +28,7 @@ const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
   onOpenChange,
   onTranscript,
 }) => {
+  const { toast } = useToast();
   const [isListening, setIsListening] = useState(false);
   const [interimTranscript, setInterimTranscript] = useState('');
   const recognitionRef = useRef<any>(null);
@@ -64,7 +66,15 @@ const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
     };
 
     recognition.onerror = (event: any) => {
-      console.error('Speech recognition error', event.error);
+      if (event.error === 'not-allowed') {
+        toast({
+          variant: 'destructive',
+          title: 'माइक्रोफ़ोन की अनुमति नहीं है',
+          description: 'इस सुविधा का उपयोग करने के लिए कृपया माइक्रोफ़ोन एक्सेस की अनुमति दें।',
+        });
+      } else {
+        console.error('Speech recognition error', event.error);
+      }
       if (silenceTimeoutRef.current) clearTimeout(silenceTimeoutRef.current);
     };
     
@@ -105,7 +115,7 @@ const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
       }
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [onTranscript]);
+  }, [onTranscript, toast]);
 
   useEffect(() => {
     if (open) {
