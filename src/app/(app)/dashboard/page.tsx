@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import {
   Card,
   CardContent,
@@ -25,26 +26,21 @@ import {
   LineChart,
 } from 'lucide-react';
 import {
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-  LineChart as RechartsLineChart,
-} from 'recharts';
-import {
   todaysMission,
   realTimeMetrics,
   todaysAlerts,
   todaysTopSellers,
-  realTimeSalesData,
 } from '@/lib/data';
 import ClientDate from './ClientDate';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { Progress } from '@/components/ui/progress';
+import { Skeleton } from '@/components/ui/skeleton';
+
+const RealTimeSalesChart = dynamic(() => import('./RealTimeSalesChart'), {
+  ssr: false,
+  loading: () => <Skeleton className="h-[250px] w-full" />,
+});
 
 const getAlertIcon = (type: string) => {
   switch (type) {
@@ -246,29 +242,7 @@ export default function DashboardPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={250}>
-              <RechartsLineChart data={realTimeSalesData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="time" />
-                <YAxis />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: 'hsl(var(--background))',
-                    borderColor: 'hsl(var(--border))',
-                  }}
-                />
-                <Legend />
-                <Line
-                  type="monotone"
-                  dataKey="sales"
-                  name="बिक्री (₹)"
-                  stroke="hsl(var(--primary))"
-                  strokeWidth={2}
-                  dot={{ r: 4 }}
-                  activeDot={{ r: 8 }}
-                />
-              </RechartsLineChart>
-            </ResponsiveContainer>
+            <RealTimeSalesChart />
           </CardContent>
         </Card>
       </div>

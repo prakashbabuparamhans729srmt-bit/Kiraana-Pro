@@ -223,13 +223,6 @@ export const paymentMethodBreakdown = [
   { name: 'नेट बैंकिंग', value: 500, percentage: 4, icon: 'Server' },
 ];
 
-export const cashPosition = {
-  opening: 15000,
-  closing: 25200,
-  deposit: 10000,
-  pettyCash: 5000,
-};
-
 export const collectionTarget = {
   target: 15000,
   achieved: 12500,

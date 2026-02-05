@@ -24,7 +24,7 @@ const getSegmentBadge = (segment: string) => {
     case 'VIP':
       return <Badge className="bg-accent text-accent-foreground border-accent">{segment}</Badge>;
     case 'Regular':
-      return <Badge variant="secondary" className="bg-green-500/10 text-green-500 border-green-500/20">{segment}</Badge>;
+      return <Badge variant="secondary" className="bg-green-500/10 text-green-400 border-green-500/20">{segment}</Badge>;
     case 'Occasional':
       return <Badge variant="outline" className="border-border/80">{segment}</Badge>;
     default:
