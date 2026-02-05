@@ -30,10 +30,9 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const primaryNavItems = [
     { href: "/dashboard", icon: Home, label: "कमांड सेंटर" },
-    { href: "/inventory", icon: Box, label: "इन्वेंटरी" },
     { href: "/billing", icon: Zap, label: "क्विक बिल" },
+    { href: "/inventory", icon: Box, label: "इन्वेंटरी" },
     { href: "/orders", icon: ShoppingCart, label: "ऑर्डर मैनेज" },
-    { href: "/profile", icon: Settings, label: "प्रोफाइल" },
 ];
 
 const secondaryNavItems = [
@@ -45,29 +44,12 @@ const secondaryNavItems = [
     { href: "/delivery", icon: Bike, label: "डिलीवरी"},
     { href: "/finance", icon: Landmark, label: "फाइनेंस"},
     { href: "/multi-store", icon: GitFork, label: "मल्टी-स्टोर"},
-    { href: "/settings", icon: Settings, label: "सेटिंग्स" },
+    { href: "/profile", icon: Settings, label: "सेटिंग्स" },
 ];
 
 const AppSidebar = () => {
   const pathname = usePathname();
   const userAvatar = PlaceHolderImages.find(img => img.id === 'sidebar-user-avatar');
-
-  // A temporary solution to keep all pages accessible
-  const allNavItems = [
-    { href: "/dashboard", icon: Home, label: "कमांड सेंटर" },
-    { href: "/billing", icon: Zap, label: "बिलिंग" },
-    { href: "/orders", icon: ShoppingCart, label: "ऑर्डर" },
-    { href: "/inventory", icon: Box, label: "इन्वेंटरी" },
-    { href: "/customers", icon: Users, label: "ग्राहक" },
-    { href: "/suppliers", icon: Truck, label: "सप्लायर्स" },
-    { href: "/delivery", icon: Bike, label: "डिलीवरी" },
-    { href: "/analytics", icon: BarChart, label: "एनालिटिक्स" },
-    { href: "/finance", icon: Landmark, label: "फाइनेंस" },
-    { href: "/communication", icon: Bot, label: "कम्युनिकेशन" },
-    { href: "/marketplace", icon: Store, label: "मार्केटप्लेस" },
-    { href: "/multi-store", icon: GitFork, label: "मल्टी-स्टोर" },
-    { href: "/profile", icon: Settings, label: "सेटिंग्स" },
-  ]
 
   return (
     <Sidebar collapsible="icon">
@@ -79,58 +61,21 @@ const AppSidebar = () => {
       </SidebarHeader>
       <SidebarContent>
           <SidebarMenu>
-              <SidebarMenuItem>
-                  <SidebarMenuButton
-                   asChild
-                   isActive={pathname === "/dashboard"}
-                   tooltip={primaryNavItems[0].label}
-                   className="justify-start"
-                 >
-                   <Link href={primaryNavItems[0].href}>
-                     <primaryNavItems[0].icon />
-                     <span className="group-data-[collapsible=icon]:hidden">{primaryNavItems[0].label}</span>
-                   </Link>
-                 </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                   <SidebarMenuButton
-                     asChild
-                     isActive={pathname.startsWith(primaryNavItems[2].href)}
-                     tooltip={primaryNavItems[2].label}
-                     className="justify-start"
-                   >
-                     <Link href={primaryNavItems[2].href}>
-                       <primaryNavItems[2].icon />
-                       <span className="group-data-[collapsible=icon]:hidden">{primaryNavItems[2].label}</span>
-                     </Link>
-                   </SidebarMenuButton>
-              </SidebarMenuItem>
-               <SidebarMenuItem>
-                   <SidebarMenuButton
-                     asChild
-                     isActive={pathname.startsWith(primaryNavItems[1].href)}
-                     tooltip={primaryNavItems[1].label}
-                     className="justify-start"
-                   >
-                     <Link href={primaryNavItems[1].href}>
-                       <primaryNavItems[1].icon />
-                       <span className="group-data-[collapsible=icon]:hidden">{primaryNavItems[1].label}</span>
-                     </Link>
-                   </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                   <SidebarMenuButton
-                     asChild
-                     isActive={pathname.startsWith(primaryNavItems[3].href)}
-                     tooltip={primaryNavItems[3].label}
-                     className="justify-start"
-                   >
-                     <Link href={primaryNavItems[3].href}>
-                       <primaryNavItems[3].icon />
-                       <span className="group-data-[collapsible=icon]:hidden">{primaryNavItems[3].label}</span>
-                     </Link>
-                   </SidebarMenuButton>
-              </SidebarMenuItem>
+              {primaryNavItems.map((item, index) => (
+                  <SidebarMenuItem key={item.href}>
+                     <SidebarMenuButton
+                       asChild
+                       isActive={index === 0 ? pathname === item.href : pathname.startsWith(item.href)}
+                       tooltip={item.label}
+                       className="justify-start"
+                     >
+                       <Link href={item.href}>
+                         <item.icon />
+                         <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
+                       </Link>
+                     </SidebarMenuButton>
+                  </SidebarMenuItem>
+              ))}
               <SidebarSeparator/>
               {secondaryNavItems.map((item) => (
                   <SidebarMenuItem key={item.href}>
