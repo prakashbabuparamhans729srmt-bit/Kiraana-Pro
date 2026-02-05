@@ -44,6 +44,7 @@ import {
 import ClientDate from './ClientDate';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import { Progress } from '@/components/ui/progress';
 
 const getAlertIcon = (type: string) => {
   switch (type) {
@@ -116,6 +117,21 @@ export default function DashboardPage() {
           </span>
         </div>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center justify-between flex-wrap gap-2 text-xl">
+            <span className="flex items-center gap-2">🎯 आज का लक्ष्य</span>
+            <span className="text-base font-normal text-muted-foreground">₹18,250 / ₹25,000</span>
+          </CardTitle>
+          <CardDescription>
+            आज आप अपने लक्ष्य का 73% पूरा कर चुके हैं।
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Progress value={73} className="h-3" />
+        </CardContent>
+      </Card>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Today's Mission */}
