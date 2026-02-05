@@ -30,17 +30,13 @@ import {
   Store,
   Target,
 } from 'lucide-react';
-import {
-  todaysMission,
-  realTimeMetrics,
-  todaysAlerts,
-  todaysTopSellers,
-} from '@/lib/data';
+import { todaysMission } from '@/lib/data';
 import ClientDate from './ClientDate';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { Progress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useAppContext } from '@/lib/app-provider';
 
 const RealTimeSalesChart = dynamic(() => import('./RealTimeSalesChart'), {
   ssr: false,
@@ -109,6 +105,7 @@ const RealTimeMetricCard = ({
 export default function DashboardPage() {
   const { toast } = useToast();
   const [time, setTime] = React.useState('');
+  const { inventory, orders } = useAppContext();
 
   React.useEffect(() => {
     const timer = setInterval(() => {
@@ -122,6 +119,84 @@ export default function DashboardPage() {
     }, 1000);
     return () => clearInterval(timer);
   }, []);
+
+  const {
+    totalSalesToday,
+    totalTransactionsToday,
+    lowStockItems,
+    todaysTopSellers,
+    goalProgress,
+    todaysAlerts,
+  } = React.useMemo(() => {
+    const today = new Date();
+    const todaysOrders = orders.filter(order => {
+        const orderDate = new Date(order.date);
+        return orderDate.getDate() === today.getDate() &&
+               orderDate.getMonth() === today.getMonth() &&
+               orderDate.getFullYear() === today.getFullYear();
+    });
+
+    const totalSalesToday = todaysOrders.reduce((sum, order) => sum + order.total, 0);
+    const totalTransactionsToday = todaysOrders.length;
+    
+    const salesMap = new Map<string, { name: string; sales: number; revenue: number; unit: string }>();
+    todaysOrders.forEach(order => {
+        order.items.forEach(item => {
+            const productInfo = inventory.find(p => p.id === item.id);
+            const unit = productInfo?.unit || 'यूनिट';
+
+            const existing = salesMap.get(item.name);
+            if (existing) {
+                existing.sales += item.quantity;
+                existing.revenue += item.quantity * item.price;
+            } else {
+                salesMap.set(item.name, {
+                    name: item.name,
+                    sales: item.quantity,
+                    revenue: item.quantity * item.price,
+                    unit: unit
+                });
+            }
+        });
+    });
+
+    const topSellers = Array.from(salesMap.values())
+        .sort((a, b) => b.revenue - a.revenue)
+        .slice(0, 4)
+        .map((item, index) => ({
+            rank: index + 1,
+            name: item.name,
+            sales: `${item.sales}${item.unit} (₹${item.revenue.toFixed(0)})`
+        }));
+    
+    const dailyGoal = 25000;
+    const progress = Math.min((totalSalesToday / dailyGoal) * 100, 100);
+    
+    const lowStock = inventory.filter(item => item.stock > 0 && item.stock < 10);
+    
+    const alerts = [];
+    if (lowStock.length > 0) {
+        alerts.push(...lowStock.slice(0, 2).map(item => ({
+            type: 'warning',
+            message: `${item.name} स्टॉक: ${item.stock} ${item.unit} बचा`
+        })));
+    }
+    alerts.push({ type: 'ok', message: 'UPI मशीन: ऑनलाइन' });
+    if (alerts.length < 3 && lowStock.length === 0) {
+        alerts.push({ type: 'info', message: 'सब कुछ ठीक चल रहा है।' });
+    }
+
+    return {
+      totalSalesToday,
+      totalTransactionsToday,
+      lowStockItems: lowStock,
+      todaysTopSellers: topSellers,
+      goalProgress: progress,
+      todaysAlerts: alerts.slice(0, 4),
+    };
+  }, [orders, inventory]);
+
+  const dailyGoal = 25000;
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-background gap-6">
@@ -144,14 +219,14 @@ export default function DashboardPage() {
         <CardHeader>
           <CardTitle className="flex items-center justify-between flex-wrap gap-2 text-xl">
             <span className="flex items-center gap-2">🎯 आज का लक्ष्य</span>
-            <span className="text-base font-normal text-muted-foreground">₹18,250 / ₹25,000</span>
+            <span className="text-base font-normal text-muted-foreground">₹{totalSalesToday.toLocaleString('en-IN', { maximumFractionDigits: 0 })} / ₹{dailyGoal.toLocaleString('en-IN')}</span>
           </CardTitle>
           <CardDescription>
-            आज आप अपने लक्ष्य का 73% पूरा कर चुके हैं।
+            आज आप अपने लक्ष्य का {goalProgress.toFixed(0)}% पूरा कर चुके हैं।
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Progress value={73} className="h-3" />
+          <Progress value={goalProgress} className="h-3" />
         </CardContent>
       </Card>
 
@@ -190,24 +265,24 @@ export default function DashboardPage() {
             <CardContent className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <RealTimeMetricCard
                 icon={Users}
-                value={realTimeMetrics.customers.value}
-                label={realTimeMetrics.customers.label}
+                value={totalTransactionsToday}
+                label="आज के बिल"
               />
               <RealTimeMetricCard
                 icon={Wallet}
-                value={realTimeMetrics.sales.value}
-                label={realTimeMetrics.sales.label}
+                value={`₹${totalSalesToday.toLocaleString('en-IN', { maximumFractionDigits: 0 })}`}
+                label="आज की बिक्री"
               />
               <RealTimeMetricCard
                 icon={PackageX}
-                value={realTimeMetrics.lowStock.value}
-                label={realTimeMetrics.lowStock.label}
-                change="decrease"
+                value={lowStockItems.length}
+                label="लो स्टॉक"
+                change={lowStockItems.length > 0 ? "decrease" : undefined}
               />
               <RealTimeMetricCard
                 icon={Timer}
-                value={realTimeMetrics.avgTime.value}
-                label={realTimeMetrics.avgTime.label}
+                value="<2m"
+                label="औसत टाइम"
               />
             </CardContent>
           </Card>
@@ -242,22 +317,26 @@ export default function DashboardPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <ul className="space-y-3">
-              {todaysTopSellers.map(item => (
-                <li
-                  key={item.rank}
-                  className="flex items-center justify-between gap-4 text-sm"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="font-bold text-primary w-4">
-                      {item.rank}.
-                    </span>
-                    <span className="font-semibold">{item.name}</span>
-                  </div>
-                  <span className="text-muted-foreground">{item.sales}</span>
-                </li>
-              ))}
-            </ul>
+            {todaysTopSellers.length > 0 ? (
+                <ul className="space-y-3">
+                {todaysTopSellers.map(item => (
+                    <li
+                    key={item.rank}
+                    className="flex items-center justify-between gap-4 text-sm"
+                    >
+                    <div className="flex items-center gap-3">
+                        <span className="font-bold text-primary w-4">
+                        {item.rank}.
+                        </span>
+                        <span className="font-semibold">{item.name}</span>
+                    </div>
+                    <span className="text-muted-foreground">{item.sales}</span>
+                    </li>
+                ))}
+                </ul>
+            ) : (
+                <p className="text-muted-foreground text-sm text-center py-8">आज अभी तक कोई बिक्री नहीं हुई है।</p>
+            )}
           </CardContent>
         </Card>
         {/* Real-time Sales Graph */}
