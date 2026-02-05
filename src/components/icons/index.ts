@@ -9,3 +9,4 @@ export * from './SpicesIcon';
 export * from './CounterIcon';
 export * from './EntranceIcon';
 export * from './UPIIcon';
+export * from './MicLargeIcon';
