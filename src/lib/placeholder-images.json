@@ -13,6 +13,12 @@
       "imageHint": "profile picture"
     },
     {
+      "id": "bot-avatar",
+      "description": "Avatar for the AI assistant bot",
+      "imageUrl": "https://images.unsplash.com/photo-1589254065909-b7086229d092?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxcm9ib3QlMjBmYWNlfGVufDB8fHx8MTc3MDI4NDg3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "robot face"
+    },
+    {
       "id": "customer-1-avatar",
       "description": "Avatar for customer Amit Sharma",
       "imageUrl": "https://images.unsplash.com/photo-1564564244660-5d73c057f2d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtYW4lMjBmYWNlfGVufDB8fHx8MTc3MDA4MTk3OHww&ixlib=rb-4.1.0&q=80&w=1080",

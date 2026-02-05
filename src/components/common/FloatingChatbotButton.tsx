@@ -32,6 +32,7 @@ function FloatingChatbotButton() {
   const userAvatar = PlaceHolderImages.find(
     img => img.id === 'sidebar-user-avatar'
   );
+  const botAvatar = PlaceHolderImages.find(img => img.id === 'bot-avatar');
 
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -162,6 +163,7 @@ function FloatingChatbotButton() {
                 >
                   {message.sender === 'bot' && (
                     <Avatar className="h-8 w-8">
+                       <AvatarImage src={botAvatar?.imageUrl} alt="AI" />
                        <AvatarFallback>AI</AvatarFallback>
                     </Avatar>
                   )}
@@ -186,6 +188,7 @@ function FloatingChatbotButton() {
               {loading && (
                 <div className="flex items-end gap-2">
                   <Avatar className="h-8 w-8">
+                    <AvatarImage src={botAvatar?.imageUrl} alt="AI" />
                     <AvatarFallback>AI</AvatarFallback>
                   </Avatar>
                   <div className="bg-muted rounded-lg px-3 py-2 max-w-xs flex items-center">

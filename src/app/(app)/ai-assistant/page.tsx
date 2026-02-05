@@ -24,6 +24,7 @@ export default function AiAssistantPage() {
   const userAvatar = PlaceHolderImages.find(
     img => img.id === 'sidebar-user-avatar'
   );
+  const botAvatar = PlaceHolderImages.find(img => img.id === 'bot-avatar');
 
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -146,6 +147,7 @@ export default function AiAssistantPage() {
                     >
                         {message.sender === 'bot' && (
                         <Avatar className="h-8 w-8">
+                            <AvatarImage src={botAvatar?.imageUrl} alt="AI" />
                             <AvatarFallback>AI</AvatarFallback>
                         </Avatar>
                         )}
@@ -170,7 +172,8 @@ export default function AiAssistantPage() {
                     {loading && (
                     <div className="flex items-end gap-2">
                         <Avatar className="h-8 w-8">
-                        <AvatarFallback>AI</AvatarFallback>
+                            <AvatarImage src={botAvatar?.imageUrl} alt="AI" />
+                            <AvatarFallback>AI</AvatarFallback>
                         </Avatar>
                         <div className="bg-muted rounded-lg px-3 py-2 max-w-xs flex items-center">
                         <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
