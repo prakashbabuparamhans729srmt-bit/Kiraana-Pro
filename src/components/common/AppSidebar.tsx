@@ -12,13 +12,16 @@ import {
     Home,
     Box,
     ShoppingCart,
-    User,
+    Users,
     Bot,
     BarChart,
     Store,
-    Users,
     Settings,
     Zap,
+    Truck,
+    Bike,
+    Landmark,
+    GitFork,
 } from "lucide-react";
 import AppLogo from "./AppLogo";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarSeparator } from "@/components/ui/sidebar";
@@ -30,7 +33,7 @@ const primaryNavItems = [
     { href: "/inventory", icon: Box, label: "इन्वेंटरी" },
     { href: "/billing", icon: Zap, label: "क्विक बिल" },
     { href: "/orders", icon: ShoppingCart, label: "ऑर्डर मैनेज" },
-    { href: "/profile", icon: User, label: "प्रोफाइल" },
+    { href: "/profile", icon: Settings, label: "प्रोफाइल" },
 ];
 
 const secondaryNavItems = [
@@ -38,10 +41,10 @@ const secondaryNavItems = [
     { href: "/customers", icon: Users, label: "ग्राहक" },
     { href: "/marketplace", icon: Store, label: "मार्केटप्लेस" },
     { href: "/communication", icon: Bot, label: "कम्युनिकेशन" },
-    { href: "/suppliers", icon: User, label: "सप्लायर्स"},
-    { href: "/delivery", icon: User, label: "डिलीवरी"},
-    { href: "/finance", icon: User, label: "फाइनेंस"},
-    { href: "/multi-store", icon: User, label: "मल्टी-स्टोर"},
+    { href: "/suppliers", icon: Truck, label: "सप्लायर्स"},
+    { href: "/delivery", icon: Bike, label: "डिलीवरी"},
+    { href: "/finance", icon: Landmark, label: "फाइनेंस"},
+    { href: "/multi-store", icon: GitFork, label: "मल्टी-स्टोर"},
     { href: "/settings", icon: Settings, label: "सेटिंग्स" },
 ];
 
@@ -56,13 +59,13 @@ const AppSidebar = () => {
     { href: "/orders", icon: ShoppingCart, label: "ऑर्डर" },
     { href: "/inventory", icon: Box, label: "इन्वेंटरी" },
     { href: "/customers", icon: Users, label: "ग्राहक" },
-    { href: "/suppliers", icon: Users, label: "सप्लायर्स" },
-    { href: "/delivery", icon: Users, label: "डिलीवरी" },
+    { href: "/suppliers", icon: Truck, label: "सप्लायर्स" },
+    { href: "/delivery", icon: Bike, label: "डिलीवरी" },
     { href: "/analytics", icon: BarChart, label: "एनालिटिक्स" },
-    { href: "/finance", icon: BarChart, label: "फाइनेंस" },
+    { href: "/finance", icon: Landmark, label: "फाइनेंस" },
     { href: "/communication", icon: Bot, label: "कम्युनिकेशन" },
     { href: "/marketplace", icon: Store, label: "मार्केटप्लेस" },
-    { href: "/multi-store", icon: Store, label: "मल्टी-स्टोर" },
+    { href: "/multi-store", icon: GitFork, label: "मल्टी-स्टोर" },
     { href: "/profile", icon: Settings, label: "सेटिंग्स" },
   ]
 
@@ -76,7 +79,60 @@ const AppSidebar = () => {
       </SidebarHeader>
       <SidebarContent>
           <SidebarMenu>
-              {allNavItems.map((item) => (
+              <SidebarMenuItem>
+                  <SidebarMenuButton
+                   asChild
+                   isActive={pathname === "/dashboard"}
+                   tooltip={primaryNavItems[0].label}
+                   className="justify-start"
+                 >
+                   <Link href={primaryNavItems[0].href}>
+                     <primaryNavItems[0].icon />
+                     <span className="group-data-[collapsible=icon]:hidden">{primaryNavItems[0].label}</span>
+                   </Link>
+                 </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                   <SidebarMenuButton
+                     asChild
+                     isActive={pathname.startsWith(primaryNavItems[2].href)}
+                     tooltip={primaryNavItems[2].label}
+                     className="justify-start"
+                   >
+                     <Link href={primaryNavItems[2].href}>
+                       <primaryNavItems[2].icon />
+                       <span className="group-data-[collapsible=icon]:hidden">{primaryNavItems[2].label}</span>
+                     </Link>
+                   </SidebarMenuButton>
+              </SidebarMenuItem>
+               <SidebarMenuItem>
+                   <SidebarMenuButton
+                     asChild
+                     isActive={pathname.startsWith(primaryNavItems[1].href)}
+                     tooltip={primaryNavItems[1].label}
+                     className="justify-start"
+                   >
+                     <Link href={primaryNavItems[1].href}>
+                       <primaryNavItems[1].icon />
+                       <span className="group-data-[collapsible=icon]:hidden">{primaryNavItems[1].label}</span>
+                     </Link>
+                   </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                   <SidebarMenuButton
+                     asChild
+                     isActive={pathname.startsWith(primaryNavItems[3].href)}
+                     tooltip={primaryNavItems[3].label}
+                     className="justify-start"
+                   >
+                     <Link href={primaryNavItems[3].href}>
+                       <primaryNavItems[3].icon />
+                       <span className="group-data-[collapsible=icon]:hidden">{primaryNavItems[3].label}</span>
+                     </Link>
+                   </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarSeparator/>
+              {secondaryNavItems.map((item) => (
                   <SidebarMenuItem key={item.href}>
                      <SidebarMenuButton
                        asChild
