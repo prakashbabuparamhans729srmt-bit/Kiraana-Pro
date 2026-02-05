@@ -1,6 +1,3 @@
-import type { LucideIcon } from "lucide-react";
-import { Activity, AlarmClock, Box, CalendarOff, PackageCheck, Truck, Users } from "lucide-react";
-
 export const todaysMissions = [
   { time: "8 बजे तक", task: "दूध डिलीवरी", completed: true },
   { time: "10 AM", task: "नया स्टॉक आना", completed: true },
@@ -44,14 +41,6 @@ export const topSellers = [
     { name: 'दूध', sold: '20L', revenue: '₹1000', icon: 'Milk' },
     { name: 'ब्रेड', sold: '10 पैक', revenue: '₹300', icon: 'Bread' },
     { name: 'बिस्कुट', sold: '25 पैक', revenue: '₹500', icon: 'Snacks' },
-];
-
-export const navItems = [
-    { href: "/dashboard", icon: "Home", label: "कमांड सेंटर" },
-    { href: "/inventory", icon: "Box", label: "इन्वेंटरी" },
-    { href: "/billing", icon: "Zap", label: "क्विक बिल" },
-    { href: "/orders", icon: "ShoppingCart", label: "ऑर्डर मैनेज" },
-    { href: "/profile", icon: "User", label: "प्रोफाइल" },
 ];
 
 export const inventoryItems = [
