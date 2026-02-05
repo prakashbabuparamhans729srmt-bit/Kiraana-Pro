@@ -146,14 +146,6 @@ export const suppliers = [
   { id: 4, name: 'स्थानीय सब्जी मंडी', category: 'Grocery', phone: '+91 98765 44444', lastOrder: '2024-07-16' },
 ];
 
-
-export const topSellers = [
-  { name: 'चावल', sold: 15, revenue: 1200 },
-  { name: 'दूध', sold: 20, revenue: 1000 },
-  { name: 'ब्रेड', sold: 10, revenue: 300 },
-  { name: 'बिस्कुट', sold: 25, revenue: 500 },
-];
-
 export const todaysMission: {time: string; task: string; icon?: string}[] = [
   { time: '8 बजे तक', task: 'दूध डिलीवरी', icon: 'Truck' },
   { time: '10 AM', task: 'नया स्टॉक आना', icon: 'ArchiveRestore' },
