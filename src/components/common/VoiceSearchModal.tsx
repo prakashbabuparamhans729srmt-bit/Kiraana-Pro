@@ -1,7 +1,12 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog';
 import { MicLargeIcon } from '@/components/icons/MicLargeIcon';
 import { cn } from '@/lib/utils';
 
@@ -123,6 +128,10 @@ const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="bg-black/80 border-none p-0 w-full h-full max-w-full flex items-center justify-center flex-col gap-8">
+        <DialogTitle className="sr-only">Voice Search</DialogTitle>
+        <DialogDescription className="sr-only">
+          Speak to search. Your speech will be converted to text.
+        </DialogDescription>
         <div
           className={cn(
             'relative rounded-full flex items-center justify-center transition-all duration-300',
