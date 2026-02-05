@@ -10,7 +10,7 @@ import { inventoryItems, customers } from '@/lib/data';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import Image from 'next/image';
-import { UPIIcon, RiceIcon, MilkIcon, BreadIcon, BeverageIcon, SnacksIcon } from '@/components/icons';
+import { UPIIcon, RiceIcon, MilkIcon, BreadIcon, BeverageIcon, SnacksIcon, PersonalCareIcon, SpicesIcon } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
@@ -35,6 +35,8 @@ const quickAddItems = [
   { name: 'ब्रेड', icon: BreadIcon, productId: 4 },
   { name: 'कोक', icon: BeverageIcon, productId: 6 },
   { name: 'चिप्स', icon: SnacksIcon, productId: 7 },
+  { name: 'साबुन', icon: PersonalCareIcon, productId: 9 },
+  { name: 'हल्दी', icon: SpicesIcon, productId: 10 },
 ];
 
 export default function BillingPage() {
@@ -217,7 +219,7 @@ export default function BillingPage() {
 
                 <div className="mb-4">
                   <h3 className="font-semibold text-sm mb-2">📦 आइटम्स (क्विक एड):</h3>
-                  <div className="grid grid-cols-5 gap-2">
+                  <div className="flex flex-wrap gap-2">
                     {quickAddItems.map(item => {
                         const product = inventoryItems.find(p => p.id === item.productId);
                         return (

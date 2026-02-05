@@ -10,24 +10,35 @@ import {
 } from '@/components/ui/card';
 import {
   ShieldCheck,
-  CheckCircle,
-  XCircle,
-  AlertTriangle,
+  Database,
+  Wifi,
+  Bot,
+  RefreshCw,
+  Siren,
 } from 'lucide-react';
+import { CounterIcon, EntranceIcon, UPIIcon } from '@/components/icons';
 import { checkSystemHealth, type SystemHealthStatus } from '@/ai/flows/check-system-health';
 import { Skeleton } from '@/components/ui/skeleton';
 
+const getSystemIcon = (name: string, status: string) => {
+    const props = {
+        className: `w-5 h-5 transition-colors ${
+            status === 'ok' ? 'text-green-500' :
+            status === 'warning' ? 'text-accent' :
+            status === 'critical' ? 'text-red-500' : 'text-muted-foreground'
+        }`
+    };
 
-const getStatusIcon = (status: string) => {
-    switch (status) {
-        case "ok":
-            return <CheckCircle className="w-5 h-5 text-green-500" />;
-        case "warning":
-            return <AlertTriangle className="w-5 h-5 text-accent" />;
-        case "critical":
-            return <XCircle className="w-5 h-5 text-red-500" />;
-        default:
-            return <CheckCircle className="w-5 h-5 text-muted-foreground" />;
+    switch (name) {
+        case 'UPI Payments': return <UPIIcon {...props} />;
+        case 'AI Assistant': return <Bot {...props} />;
+        case 'Inventory Sync': return <RefreshCw {...props} />;
+        case 'Database': return <Database {...props} />;
+        case 'Alerts System': return <Siren {...props} />;
+        case 'Network Connectivity': return <Wifi {...props} />;
+        case 'Billing Counter': return <CounterIcon {...props} />;
+        case 'Entrance Camera': return <EntranceIcon {...props} />;
+        default: return <ShieldCheck {...props} />;
     }
 };
 
@@ -60,7 +71,7 @@ const SystemHealthWidget = () => {
       <CardContent>
         {loading && systemHealth.length === 0 ? (
             <ul className="space-y-3">
-                {[...Array(6)].map((_, index) => (
+                {[...Array(8)].map((_, index) => (
                     <li key={index} className="flex items-center justify-between gap-4 p-3 rounded-lg">
                         <div className="flex items-center gap-3 w-full">
                             <Skeleton className="h-5 w-5 rounded-full" />
@@ -75,7 +86,7 @@ const SystemHealthWidget = () => {
             {systemHealth.map((item, index) => (
                 <li key={index} className={`flex items-center justify-between gap-4 p-3 rounded-lg transition-all ${item.status === 'critical' ? 'bg-red-500/10' : item.status === 'warning' ? 'bg-accent/10' : ''}`}>
                 <div className="flex items-center gap-3">
-                    {getStatusIcon(item.status)}
+                    {getSystemIcon(item.name, item.status)}
                     <span className="font-medium">{item.name}</span>
                 </div>
                 <span className={`font-semibold transition-colors ${item.status === 'ok' ? 'text-green-500' : item.status === 'warning' ? 'text-accent' : 'text-red-500'}`}>

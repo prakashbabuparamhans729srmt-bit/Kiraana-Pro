@@ -39,6 +39,8 @@ const checkSystemHealthFlow = ai.defineFlow(
       { name: 'Database', status: 'ok', message: 'चालू है' },
       { name: 'Alerts System', status: 'ok', message: 'चालू है' },
       { name: 'Network Connectivity', status: 'ok', message: 'चालू है' },
+      { name: 'Billing Counter', status: 'ok', message: 'चालू है' },
+      { name: 'Entrance Camera', status: 'ok', message: 'चालू है' },
     ];
   }
 );
