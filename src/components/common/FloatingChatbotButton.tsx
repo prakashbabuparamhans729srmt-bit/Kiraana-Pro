@@ -55,26 +55,25 @@ function FloatingChatbotButton() {
   };
 
   useEffect(() => {
-    if (open) {
+    if (open && messages.length > 1) {
       setTimeout(() => scrollToBottom(), 100);
     }
   }, [messages, open]);
 
-  const handleSend = async () => {
-    if (!inputValue.trim() || loading) return;
+  const sendMessage = async (text: string) => {
+    if (!text.trim() || loading) return;
 
     const userMessage: Message = {
       id: Date.now(),
       sender: 'user',
-      text: inputValue,
+      text: text,
     };
     setMessages(prev => [...prev, userMessage]);
     setInputValue('');
     setLoading(true);
 
     try {
-      // Format chat history for the AI flow
-      const chatHistory = messages.slice(1).map(msg => ({
+      const chatHistory = [...messages, userMessage].slice(1).map(msg => ({
         role: msg.sender === 'bot' ? ('model' as const) : ('user' as const),
         content: msg.text,
       }));
@@ -107,6 +106,10 @@ function FloatingChatbotButton() {
     }
   };
 
+  const handleSendFromInput = () => {
+    sendMessage(inputValue);
+  };
+
   const handleMic = () => {
     const SpeechRecognition =
       (window as any).SpeechRecognition ||
@@ -124,7 +127,7 @@ function FloatingChatbotButton() {
 
   const handleVoiceResult = (transcript: string) => {
     if (transcript.trim()) {
-      setInputValue(transcript);
+      sendMessage(transcript);
     }
   };
 
@@ -196,7 +199,7 @@ function FloatingChatbotButton() {
             <form
               onSubmit={e => {
                 e.preventDefault();
-                handleSend();
+                handleSendFromInput();
               }}
               className="flex w-full items-center gap-2"
             >
