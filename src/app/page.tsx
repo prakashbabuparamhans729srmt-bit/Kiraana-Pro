@@ -1,19 +1,56 @@
-import Link from "next/link";
+'use client';
+
+import Link from 'next/link';
+import { useState } from 'react';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
-import AppLogo from "@/components/common/AppLogo";
-import { MapPin } from "lucide-react";
+} from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
+import { Separator } from '@/components/ui/separator';
+import AppLogo from '@/components/common/AppLogo';
+import { MapPin, Loader2 } from 'lucide-react';
 
 export default function OnboardingPage() {
+  const [location, setLocation] = useState('मुंबई, महाराष्ट्र');
+  const [isDetecting, setIsDetecting] = useState(false);
+
+  const handleDetectLocation = () => {
+    setIsDetecting(true);
+    setLocation('पता लगाया जा रहा है...');
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          // In a real app, you'd use position.coords.latitude and position.coords.longitude
+          // with a reverse geocoding API to get the city and state.
+          // For this prototype, we'll just simulate a successful detection.
+          setTimeout(() => {
+            setLocation('दिल्ली, भारत');
+            setIsDetecting(false);
+          }, 1500); // Simulate network delay
+        },
+        (error) => {
+          console.error('Geolocation error:', error);
+          let errorMessage = 'लोकेशन पता नहीं चल सका।';
+          if (error.code === error.PERMISSION_DENIED) {
+            errorMessage = 'आपने लोकेशन की अनुमति नहीं दी।';
+          }
+          setLocation(errorMessage);
+          setIsDetecting(false);
+        }
+      );
+    } else {
+      setLocation('यह ब्राउज़र लोकेशन सपोर्ट नहीं करता।');
+      setIsDetecting(false);
+    }
+  };
+
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8 bg-background">
       <Card className="w-full max-w-md mx-auto shadow-2xl">
@@ -64,11 +101,20 @@ export default function OnboardingPage() {
 
           <div className="space-y-4">
             <h3 className="font-semibold text-foreground">📍 आपका लोकेशन:</h3>
-            <Button variant="outline" className="w-full justify-start text-left h-auto">
-              <MapPin className="mr-4 text-primary" />
+            <Button
+              variant="outline"
+              className="w-full justify-start text-left h-auto"
+              onClick={handleDetectLocation}
+              disabled={isDetecting}
+            >
+              {isDetecting ? (
+                <Loader2 className="mr-4 h-5 w-5 animate-spin text-primary" />
+              ) : (
+                <MapPin className="mr-4 h-5 w-5 text-primary" />
+              )}
               <div>
                 <p className="font-semibold">🗺️ ऑटो-डिटेक्ट</p>
-                <p className="text-muted-foreground">मुंबई, महाराष्ट्र</p>
+                <p className="text-muted-foreground">{location}</p>
               </div>
             </Button>
           </div>
