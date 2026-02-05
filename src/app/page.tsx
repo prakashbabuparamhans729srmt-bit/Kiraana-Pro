@@ -14,7 +14,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import AppLogo from '@/components/common/AppLogo';
-import { MapPin, Loader2, PenSquare } from 'lucide-react';
+import { MapPin, Loader2, PenSquare, Users } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 
 export default function OnboardingPage() {
@@ -71,7 +71,7 @@ export default function OnboardingPage() {
             ⭐⭐⭐⭐⭐ 4.9/5 (50,000+ दुकानें)
           </p>
         </CardHeader>
-        <CardContent className="space-y-8 pt-4">
+        <CardContent className="space-y-6 pt-4">
           <div className="space-y-4">
             <h3 className="font-semibold text-foreground">
               🎯 आपकी दुकान का प्रकार:
@@ -96,6 +96,32 @@ export default function OnboardingPage() {
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="delivery" id="delivery" />
                 <Label htmlFor="delivery">होम डिलीवरी स्पेशलिस्ट</Label>
+              </div>
+            </RadioGroup>
+          </div>
+
+          <Separator />
+
+          <div className="space-y-4">
+            <h3 className="font-semibold text-foreground flex items-center gap-2">
+              <Users className="h-5 w-5" /> आपके मुख्य ग्राहक:
+            </h3>
+            <RadioGroup defaultValue="mixed" className="gap-4">
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="families" id="families" />
+                <Label htmlFor="families">परिवार और स्थानीय निवासी</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="students" id="students" />
+                <Label htmlFor="students">ऑफिस जाने वाले और छात्र</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="mixed" id="mixed" />
+                <Label htmlFor="mixed">मिશ્રित (सभी प्रकार के)</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="delivery_focused" id="delivery_focused" />
+                <Label htmlFor="delivery_focused">मुख्य रूप से ऑनलाइन/डिलीवरी</Label>
               </div>
             </RadioGroup>
           </div>
