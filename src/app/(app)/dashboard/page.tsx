@@ -105,7 +105,7 @@ const RealTimeMetricCard = ({
 
 export default function DashboardPage() {
   const { toast } = useToast();
-  const { inventory, orders } = useAppContext();
+  const { inventory, orders, currentUser } = useAppContext();
 
   const {
     totalSalesToday,
@@ -184,12 +184,13 @@ export default function DashboardPage() {
   }, [orders, inventory]);
 
   const dailyGoal = 25000;
+  const userName = currentUser ? currentUser.name.split(' ')[0] : 'राजू';
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-background gap-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">नमस्ते, राजू जी! 🏪</h1>
+        <h1 className="text-3xl font-bold tracking-tight">नमस्ते, {userName} जी! 🏪</h1>
         <div className="flex items-center text-muted-foreground text-sm gap-2 flex-wrap">
           <ClientDate />
           <span>•</span>

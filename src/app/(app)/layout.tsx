@@ -3,11 +3,11 @@ import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import AppSidebar from "@/components/common/AppSidebar";
 import FloatingChatbotButton from "@/components/common/FloatingChatbotButton";
 import AppHeader from "@/components/common/AppHeader";
-import { AppProvider } from "@/lib/app-provider";
+import AuthGuard from "./AuthGuard";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <AppProvider>
+    <AuthGuard>
       <SidebarProvider>
         <AppSidebar />
         <SidebarInset>
@@ -18,6 +18,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarInset>
         <FloatingChatbotButton />
       </SidebarProvider>
-    </AppProvider>
+    </AuthGuard>
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import { 
     inventoryItems as initialInventory, 
     customers as initialCustomers, 
@@ -68,6 +68,10 @@ interface AppContextType {
     loading: boolean;
     setInputValue: React.Dispatch<React.SetStateAction<string>>;
     sendMessage: (text: string) => Promise<void>;
+    currentUser: Customer | null;
+    isAuthLoading: boolean;
+    login: (details: { name: string; phone: string; state: string; }) => void;
+    logout: () => void;
 }
 
 // Create Context
@@ -93,6 +97,56 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     const [messages, setMessages] = useState<Message[]>(initialMessages);
     const [inputValue, setInputValue] = useState('');
     const [loading, setLoading] = useState(false);
+    const [currentUser, setCurrentUser] = useState<Customer | null>(null);
+    const [isAuthLoading, setIsAuthLoading] = useState(true);
+
+    useEffect(() => {
+        try {
+            const storedUser = localStorage.getItem('kiraana-user');
+            if (storedUser) {
+                setCurrentUser(JSON.parse(storedUser));
+            }
+        } catch (error) {
+            console.error("Failed to parse user from localStorage", error);
+            localStorage.removeItem('kiraana-user');
+        } finally {
+            setIsAuthLoading(false);
+        }
+    }, []);
+
+    const login = (details: { name: string; phone: string; state: string; }) => {
+        let existingCustomer = customers.find(c => c.phone === details.phone);
+        let userToLogin: Customer;
+
+        if (existingCustomer) {
+            userToLogin = existingCustomer;
+            toast({
+                title: `वापसी पर स्वागत है, ${userToLogin.name}!`,
+            });
+        } else {
+            const newCustomer: Customer = {
+                id: customers.length > 0 ? Math.max(...customers.map(c => c.id)) + 1 : 1,
+                name: details.name,
+                phone: details.phone,
+                segment: 'Regular',
+                avatarId: `customer-${customers.length + 1}-avatar`,
+            };
+            setCustomers(prev => [...prev, newCustomer]);
+            userToLogin = newCustomer;
+            toast({
+                title: 'नया ग्राहक पंजीकृत!',
+                description: `स्वागत है, ${userToLogin.name}!`,
+            });
+        }
+        
+        localStorage.setItem('kiraana-user', JSON.stringify(userToLogin));
+        setCurrentUser(userToLogin);
+    };
+
+    const logout = () => {
+        localStorage.removeItem('kiraana-user');
+        setCurrentUser(null);
+    };
 
     const addProduct = (product: Omit<InventoryItem, 'id' | 'imageId'>) => {
         const newProduct: InventoryItem = {
@@ -142,7 +196,6 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         };
         setOrders(prev => [newOrder, ...prev]);
         
-        // If customer is not walk-in, create a delivery task
         if (order.customer.id !== 0) {
             const randomBoy = deliveryBoys[Math.floor(Math.random() * deliveryBoys.length)];
             const newDelivery: Delivery = {
@@ -165,7 +218,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         setInventory(prevInventory => 
             prevInventory.map(item =>
                 item.id === productId 
-                    ? { ...item, stock: item.stock - quantitySold } 
+                    ? { ...item, stock: Math.max(0, item.stock - quantitySold) } 
                     : item
             )
         );
@@ -225,7 +278,10 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
 
     return (
-        <AppContext.Provider value={{ inventory, customers, suppliers, orders, deliveries, addProduct, addCustomer, addSupplier, addOrder, updateInventoryStock, getProductById, messages, inputValue, loading, setInputValue, sendMessage }}>
+        <AppContext.Provider value={{ 
+            inventory, customers, suppliers, orders, deliveries, addProduct, addCustomer, addSupplier, addOrder, updateInventoryStock, getProductById, messages, inputValue, loading, setInputValue, sendMessage,
+            currentUser, isAuthLoading, login, logout
+        }}>
             {children}
         </AppContext.Provider>
     );

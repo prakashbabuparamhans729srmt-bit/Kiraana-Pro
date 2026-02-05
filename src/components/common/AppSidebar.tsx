@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
     Avatar,
     AvatarFallback,
@@ -22,10 +22,20 @@ import {
     Bike,
     Landmark,
     GitFork,
+    LogOut,
 } from "lucide-react";
 import AppLogo from "./AppLogo";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarSeparator } from "@/components/ui/sidebar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useAppContext } from "@/lib/app-provider";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 
 const primaryNavItems = [
@@ -49,7 +59,18 @@ const secondaryNavItems = [
 
 const AppSidebar = () => {
   const pathname = usePathname();
+  const router = useRouter();
+  const { currentUser, logout } = useAppContext();
   const userAvatar = PlaceHolderImages.find(img => img.id === 'sidebar-user-avatar');
+
+  const handleLogout = () => {
+    logout();
+    router.push('/');
+  };
+
+  const userName = currentUser ? currentUser.name : "राजू जी";
+  const userStore = "राजेश सुपर मार्ट";
+  const userAvatarFallback = userName.substring(0, 2).toUpperCase();
 
   return (
     <Sidebar collapsible="icon">
@@ -95,16 +116,35 @@ const AppSidebar = () => {
           </SidebarMenu>
       </SidebarContent>
       <SidebarFooter className="group-data-[collapsible=icon]:hidden">
-           <div className="flex items-center gap-4">
-              <Avatar className="h-10 w-10 border rounded-full">
-                  <AvatarImage src={userAvatar?.imageUrl} alt="राजू जी" />
-                  <AvatarFallback>RJ</AvatarFallback>
-              </Avatar>
-              <div className="flex flex-col">
-                  <span className="font-semibold">राजू जी</span>
-                  <span className="text-sm text-muted-foreground">राजू किराना</span>
-              </div>
-          </div>
+           <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <button className="flex items-center gap-4 w-full text-left p-2 rounded-lg hover:bg-sidebar-accent transition-colors">
+                        <Avatar className="h-10 w-10 border rounded-full">
+                            <AvatarImage src={userAvatar?.imageUrl} alt={userName} />
+                            <AvatarFallback>{userAvatarFallback}</AvatarFallback>
+                        </Avatar>
+                        <div className="flex flex-col">
+                            <span className="font-semibold">{userName}</span>
+                            <span className="text-sm text-muted-foreground">{userStore}</span>
+                        </div>
+                    </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent side="top" align="start" className="w-56 mb-2">
+                    <DropdownMenuLabel>मेरा अकाउंट</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild>
+                        <Link href="/profile">
+                            <Settings className="mr-2 h-4 w-4" />
+                            <span>प्रोफ़ाइल & सेटिंग्स</span>
+                        </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={handleLogout}>
+                        <LogOut className="mr-2 h-4 w-4" />
+                        <span>लॉग आउट</span>
+                    </DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
       </SidebarFooter>
     </Sidebar>
   );

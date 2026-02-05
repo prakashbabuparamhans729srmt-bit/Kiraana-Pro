@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
 import { useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -22,7 +22,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-
+import { useAppContext } from '@/lib/app-provider';
 
 const indianStates = [
   "आंध्र प्रदेश", "अरुणाचल प्रदेश", "असम", "बिहार", "छत्तीसगढ़", "गोवा", "गुजरात",
@@ -36,6 +36,9 @@ const indianStates = [
 
 
 export default function MobileAuthPage() {
+    const { login } = useAppContext();
+    const router = useRouter();
+    const searchParams = useSearchParams();
     const [step, setStep] = useState<'details' | 'otp'>('details');
     const [name, setName] = useState('');
     const [state, setState] = useState('');
@@ -70,9 +73,34 @@ export default function MobileAuthPage() {
             setStep('otp');
             toast({
                 title: "OTP भेजा गया!",
-                description: `हमने आपके मोबाइल नंबर ${mobile} पर एक OTP भेजा है।`,
+                description: `हमने आपके मोबाइल नंबर ${mobile} पर एक OTP (123456) भेजा है।`,
             });
         }, 1500);
+    };
+    
+    const handleVerifyOtp = (e: React.FormEvent) => {
+        e.preventDefault();
+        setLoading(true);
+
+        // Simulate OTP verification
+        setTimeout(() => {
+            if (otp === '123456') { 
+                toast({
+                    title: "लॉग इन सफल!",
+                    description: "कमांड सेंटर पर रीडायरेक्ट किया जा रहा है...",
+                });
+                login({ name, phone: mobile, state });
+                const redirectUrl = searchParams.get('redirect') || '/dashboard';
+                router.push(redirectUrl);
+            } else {
+                toast({
+                    variant: "destructive",
+                    title: "गलत OTP",
+                    description: "दर्ज किया गया OTP गलत है। कृपया पुनः प्रयास करें।",
+                });
+                setLoading(false);
+            }
+        }, 1000);
     };
 
   return (
@@ -139,7 +167,7 @@ export default function MobileAuthPage() {
             )}
 
             {step === 'otp' && (
-                 <div className="space-y-4">
+                 <form onSubmit={handleVerifyOtp} className="space-y-4">
                     <div className="text-center text-sm text-muted-foreground">
                         <p>हमने <span className="font-bold text-foreground">+91 {mobile}</span> पर एक OTP भेजा है।</p>
                     </div>
@@ -152,21 +180,24 @@ export default function MobileAuthPage() {
                             maxLength={6}
                             value={otp}
                             onChange={(e) => setOtp(e.target.value)}
+                            required
                         />
                     </div>
                     
-                    <Button asChild className="w-full" disabled={otp.length < 6}>
-                        <Link href="/dashboard">वेरीफाई करें और लॉग इन करें</Link>
+                     <Button type="submit" className="w-full" disabled={loading || otp.length < 6}>
+                        {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                        {loading ? 'वेरीफाई हो रहा है...' : 'वेरीफाई करें और लॉग इन करें'}
                     </Button>
 
                     <Button variant="link" className="w-full" onClick={() => {
                         setStep('details');
                         setOtp('');
-                    }}>
+                    }}
+                    disabled={loading}>
                         <ArrowLeft className="mr-2 h-4 w-4" />
                         मोबाइल नंबर बदलें
                     </Button>
-                </div>
+                </form>
             )}
 
         </CardContent>

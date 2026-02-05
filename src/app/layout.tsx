@@ -3,6 +3,7 @@ import { PT_Sans } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/common/theme-provider";
+import { AppProvider } from "@/lib/app-provider";
 import "./globals.css";
 
 const ptSans = PT_Sans({
@@ -31,7 +32,9 @@ export default function RootLayout({
         )}
       >
         <ThemeProvider>
-          {children}
+          <AppProvider>
+            {children}
+          </AppProvider>
           <Toaster />
         </ThemeProvider>
       </body>
