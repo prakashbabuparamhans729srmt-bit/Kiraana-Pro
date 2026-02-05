@@ -113,7 +113,7 @@ export default function AnalyticsPage() {
           </Card>
           <Card>
               <CardHeader>
-                  <CardTitle className="flex items-center gap-2"><RechartsBarChart className="text-primary"/> टॉप सेलिंग प्रोडक्ट्स</CardTitle>
+                  <CardTitle className="flex items-center gap-2"><BarChart className="text-primary"/> टॉप सेलिंग प्रोडक्ट्स</CardTitle>
               </CardHeader>
               <CardContent>
                   <ResponsiveContainer width="100%" height={300}>
