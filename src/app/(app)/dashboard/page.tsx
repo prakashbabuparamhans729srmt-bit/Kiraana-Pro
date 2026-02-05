@@ -74,7 +74,11 @@ const RealTimeMetricCard = ({
         change === 'decrease' && 'text-spices'
       )}
     />
-    <p className="text-xl font-bold">{value}</p>
+    <p className="text-xl font-bold flex items-center gap-1">
+      {value}
+      {change === 'decrease' && <span className="text-spices text-xl">↓</span>}
+      {change === 'increase' && <span className="text-primary text-xl">↑</span>}
+    </p>
     <p className="text-xs text-muted-foreground">{label}</p>
   </div>
 );
