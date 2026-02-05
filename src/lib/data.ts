@@ -169,12 +169,12 @@ export const topSellers = [
   { name: 'बिस्कुट', sold: 25, revenue: 500 },
 ];
 
-export const todaysMission = [
-  { time: '8 बजे तक', task: 'दूध डिलीवरी' },
-  { time: '10 AM', task: 'नया स्टॉक आना' },
-  { time: '12 PM', task: 'लंच टाइम रश' },
-  { time: '6 PM', task: 'इवनिंग पीक' },
-  { time: '8 PM', task: 'डेली क्लोजिंग' },
+export const todaysMission: {time: string; task: string; icon?: string}[] = [
+  { time: '8 बजे तक', task: 'दूध डिलीवरी', icon: 'Truck' },
+  { time: '10 AM', task: 'नया स्टॉक आना', icon: 'ArchiveRestore' },
+  { time: '12 PM', task: 'लंच टाइम रश', icon: 'Clock' },
+  { time: '6 PM', task: 'इवनिंग पीक', icon: 'Users' },
+  { time: '8 PM', task: 'डेली क्लोजिंग', icon: 'Store' },
 ];
 
 export const realTimeMetrics = {

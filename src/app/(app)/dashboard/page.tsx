@@ -24,6 +24,11 @@ import {
   BarChart,
   Info,
   LineChart,
+  Truck,
+  ArchiveRestore,
+  Clock,
+  Store,
+  Target,
 } from 'lucide-react';
 import {
   todaysMission,
@@ -52,6 +57,27 @@ const getAlertIcon = (type: string) => {
       return <Info className="w-5 h-5 text-blue-500" />;
   }
 };
+
+const getMissionIcon = (iconName: string | undefined) => {
+  const props = { className: "w-5 h-5 text-primary shrink-0" };
+  if (!iconName) return <div className="w-5 h-5" />;
+
+  switch (iconName) {
+    case 'Truck':
+      return <Truck {...props} />;
+    case 'ArchiveRestore':
+      return <ArchiveRestore {...props} />;
+    case 'Clock':
+      return <Clock {...props} />;
+    case 'Users':
+      return <Users {...props} />;
+    case 'Store':
+        return <Store {...props} />;
+    default:
+      return <div className="w-5 h-5" />;
+  }
+};
+
 
 const RealTimeMetricCard = ({
   value,
@@ -134,14 +160,15 @@ export default function DashboardPage() {
         <Card className="lg:col-span-1">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <span className="text-2xl">🎯</span> टुडे'स मिशन:
+              <Target className="w-6 h-6" /> टुडे'स मिशन:
             </CardTitle>
           </CardHeader>
           <CardContent>
             <ul className="space-y-3">
               {todaysMission.map((mission, index) => (
                 <li key={index} className="flex items-center gap-3 text-sm">
-                  <span className="font-semibold text-primary w-20">
+                  {getMissionIcon(mission.icon)}
+                  <span className="font-semibold text-muted-foreground w-20">
                     {mission.time}
                   </span>
                   <span className="text-muted-foreground">{mission.task}</span>
