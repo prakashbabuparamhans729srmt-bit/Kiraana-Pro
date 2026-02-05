@@ -210,21 +210,33 @@ export default function BillingPage() {
               <ScrollArea className="h-[35vh] mb-4 pr-3">
                 {cart.length > 0 ? (
                   <div className="space-y-3">
-                    {cart.map(item => (
-                      <div key={item.id} className="flex items-center justify-between bg-card/80 p-2 rounded-lg">
-                        <div className="flex-grow">
-                          <p className="font-semibold text-sm">{item.name}</p>
-                          <p className="text-xs text-muted-foreground">₹{item.price.toFixed(2)}</p>
+                    {cart.map(item => {
+                      const cartItemImage = getProductImage(item.imageId);
+                      return (
+                      <div key={item.id} className="flex items-center justify-between gap-2 bg-card/80 p-2 rounded-lg">
+                        <div className="flex items-center gap-3 flex-grow min-w-0">
+                           <Image
+                            src={cartItemImage?.imageUrl || 'https://placehold.co/40x40'}
+                            alt={item.name}
+                            width={40}
+                            height={40}
+                            className="rounded-md flex-shrink-0"
+                            data-ai-hint={cartItemImage?.imageHint || ''}
+                          />
+                          <div className="min-w-0">
+                            <p className="font-semibold text-sm truncate">{item.name}</p>
+                            <p className="text-xs text-muted-foreground">₹{item.price.toFixed(2)}</p>
+                          </div>
                         </div>
                         <div className="flex items-center gap-2">
                           <Button variant="outline" size="icon" className="h-6 w-6 rounded-full" onClick={() => updateQuantity(item.id, -1)}><Minus className="h-4 w-4"/></Button>
                           <span className="font-bold w-4 text-center">{item.quantity}</span>
                            <Button variant="outline" size="icon" className="h-6 w-6 rounded-full" onClick={() => updateQuantity(item.id, 1)}><Plus className="h-4 w-4"/></Button>
                         </div>
-                        <p className="w-20 text-right font-bold">₹{(item.price * item.quantity).toFixed(2)}</p>
-                        <Button variant="ghost" size="icon" className="h-6 w-6 ml-2 text-destructive rounded-full" onClick={() => removeFromCart(item.id)}><X className="h-4 w-4"/></Button>
+                        <p className="w-20 text-right font-bold shrink-0">₹{(item.price * item.quantity).toFixed(2)}</p>
+                        <Button variant="ghost" size="icon" className="h-6 w-6 text-destructive rounded-full shrink-0" onClick={() => removeFromCart(item.id)}><X className="h-4 w-4"/></Button>
                       </div>
-                    ))}
+                    )})}
                   </div>
                 ) : (
                   <div className="flex items-center justify-center h-full text-muted-foreground">
