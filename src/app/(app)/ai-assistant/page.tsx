@@ -146,7 +146,6 @@ export default function AiAssistantPage() {
                     >
                         {message.sender === 'bot' && (
                         <Avatar className="h-8 w-8">
-                            <AvatarImage src="/placeholder-bot.jpg" alt="AI" />
                             <AvatarFallback>AI</AvatarFallback>
                         </Avatar>
                         )}
@@ -171,7 +170,6 @@ export default function AiAssistantPage() {
                     {loading && (
                     <div className="flex items-end gap-2">
                         <Avatar className="h-8 w-8">
-                        <AvatarImage src="/placeholder-bot.jpg" alt="AI" />
                         <AvatarFallback>AI</AvatarFallback>
                         </Avatar>
                         <div className="bg-muted rounded-lg px-3 py-2 max-w-xs flex items-center">
