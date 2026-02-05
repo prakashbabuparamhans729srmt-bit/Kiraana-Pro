@@ -34,6 +34,7 @@ export default function OnboardingPage() {
           // For this prototype, we'll just simulate a successful detection.
           setTimeout(() => {
             setDetectedLocation('दिल्ली, भारत');
+            setManualLocation(''); // Clear manual input on success
             setIsDetecting(false);
           }, 1500); // Simulate network delay
         },
@@ -107,7 +108,7 @@ export default function OnboardingPage() {
               variant="outline"
               className="w-full justify-start text-left h-auto"
               onClick={handleDetectLocation}
-              disabled={isDetecting}
+              disabled={isDetecting || manualLocation !== ''}
             >
               {isDetecting ? (
                 <Loader2 className="mr-4 h-5 w-5 animate-spin text-primary" />
@@ -134,6 +135,7 @@ export default function OnboardingPage() {
                 className="pl-10"
                 value={manualLocation}
                 onChange={(e) => setManualLocation(e.target.value)}
+                disabled={isDetecting}
               />
             </div>
           </div>
