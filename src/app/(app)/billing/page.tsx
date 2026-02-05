@@ -10,7 +10,7 @@ import { inventoryItems, customers } from '@/lib/data';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import Image from 'next/image';
-import { UPIIcon } from '@/components/icons';
+import { UPIIcon, RiceIcon, MilkIcon, BreadIcon, BeverageIcon, SnacksIcon } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
@@ -28,6 +28,14 @@ const getProductImage = (imageId: string | undefined): ImagePlaceholder | undefi
     if (!imageId) return undefined;
     return PlaceHolderImages.find(img => img.id === imageId);
 };
+
+const quickAddItems = [
+  { name: 'चावल', icon: RiceIcon, productId: 1 },
+  { name: 'दूध', icon: MilkIcon, productId: 3 },
+  { name: 'ब्रेड', icon: BreadIcon, productId: 4 },
+  { name: 'कोक', icon: BeverageIcon, productId: 6 },
+  { name: 'चिप्स', icon: SnacksIcon, productId: 7 },
+];
 
 export default function BillingPage() {
   const { toast } = useToast();
@@ -207,7 +215,30 @@ export default function BillingPage() {
                     <Button variant="ghost" size="icon" className="rounded-full" onClick={() => toast({ title: "ग्राहक खोजें", description: "जल्द ही यह सुविधा उपलब्ध होगी।" })}><UserPlus className="h-5 w-5"/></Button>
                 </div>
 
-              <ScrollArea className="h-[35vh] mb-4 pr-3">
+                <div className="mb-4">
+                  <h3 className="font-semibold text-sm mb-2">📦 आइटम्स (क्विक एड):</h3>
+                  <div className="grid grid-cols-5 gap-2">
+                    {quickAddItems.map(item => {
+                        const product = inventoryItems.find(p => p.id === item.productId);
+                        return (
+                        <Button
+                            key={item.productId}
+                            variant="outline"
+                            onClick={() => product && addToCart(product)}
+                            disabled={!product || product.stock === 0}
+                            className="h-auto flex flex-col p-2 gap-1 bg-card hover:bg-accent/50 rounded-lg border-border/50"
+                        >
+                            <item.icon className="w-7 h-7 text-primary" />
+                            <span className="text-xs font-semibold">{item.name}</span>
+                        </Button>
+                    )})}
+                  </div>
+                </div>
+                
+                <Separator className="my-4 border-border/50"/>
+
+
+              <ScrollArea className="h-[28vh] mb-4 pr-3">
                 {cart.length > 0 ? (
                   <div className="space-y-3">
                     {cart.map(item => {
