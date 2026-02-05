@@ -9,10 +9,12 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useToast } from "@/hooks/use-toast";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
+import { useTheme } from "@/components/common/theme-provider";
 
 export default function ProfilePage() {
   const userAvatar = PlaceHolderImages.find(img => img.id === 'sidebar-user-avatar');
   const { toast } = useToast();
+  const { theme, toggleTheme } = useTheme();
   
   const handleSave = () => {
     toast({
@@ -127,7 +129,10 @@ export default function ProfilePage() {
                                 <Label>डार्क मोड</Label>
                                 <CardDescription>ऐप में डार्क मोड ऑन/ऑफ करें।</CardDescription>
                             </div>
-                            <Switch />
+                            <Switch 
+                                checked={theme === 'dark'}
+                                onCheckedChange={toggleTheme}
+                            />
                         </div>
                          <div className="flex items-center justify-between rounded-lg border p-3">
                             <div className="space-y-0.5">

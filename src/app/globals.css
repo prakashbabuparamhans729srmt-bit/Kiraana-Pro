@@ -10,7 +10,6 @@
     --card-foreground: 210 20% 98%;
     --popover: 220 13% 10%;
     --popover-foreground: 210 20% 98%;
-    --primary: 148 69% 45%; /* Fallback */
     --primary: 142 71% 45%; /* #22C55E Fresh Green */
     --primary-foreground: 210 20% 98%;
     --secondary: 221 83% 53%; /* #3B82F6 Trust Blue */
@@ -92,6 +91,48 @@
     --spices: 0 72% 51%; /* #DC2626 Spice Red */
     --beverages: 224 76% 48%; /* #1D4ED8 Beverage Blue */
     --snacks: 24 95% 53%; /* #F97316 Snack Orange */
+  }
+
+  .light {
+    --background: 0 0% 98%;
+    --foreground: 220 13% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 10%;
+    --primary: 142 71% 45%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 221 83% 53%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 210 20% 96.1%;
+    --muted-foreground: 215 14% 34%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 220 13% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 142 71% 45%;
+    --chart-1: 142 71% 45%;
+    --chart-2: 142 61% 45%;
+    --chart-3: 142 51% 45%;
+    --chart-4: 142 41% 45%;
+    --chart-5: 142 31% 45%;
+    --radius: 1rem;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 13% 10%;
+    --sidebar-primary: 142 71% 45%;
+    --sidebar-primary-foreground: 210 20% 98%;
+    --sidebar-accent: 210 20% 96.1%;
+    --sidebar-accent-foreground: 220 13% 10%;
+    --sidebar-border: 210 20% 90%;
+    --sidebar-ring: 142 71% 45%;
+    --fresh: 165 77% 40%;
+    --grocery: 81 70% 44%;
+    --dairy: 45 93% 89%;
+    --spices: 0 72% 51%;
+    --beverages: 224 76% 48%;
+    --snacks: 24 95% 53%;
   }
 }
 
