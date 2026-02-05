@@ -154,6 +154,12 @@ export const todaysMission: {time: string; task: string; icon?: string}[] = [
   { time: '8 PM', task: 'डेली क्लोजिंग', icon: 'Store' },
 ];
 
+export const deliveryBoys = [
+  { id: 1, name: 'सुनील' },
+  { id: 2, name: 'अनिल' },
+  { id: 3, name: 'प्रकाश' },
+];
+
 export const dailyCashFlow = {
   periods: [
     { name: 'सुबह', income: 5000, expense: 1000 },

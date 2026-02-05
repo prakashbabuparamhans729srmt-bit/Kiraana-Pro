@@ -4,7 +4,8 @@ import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { 
     inventoryItems as initialInventory, 
     customers as initialCustomers, 
-    suppliers as initialSuppliers 
+    suppliers as initialSuppliers,
+    deliveryBoys
 } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 
@@ -32,12 +33,22 @@ export type Order = {
     status: 'Completed' | 'Pending' | 'Cancelled';
 };
 
+export type Delivery = {
+    orderId: string;
+    customerName: string;
+    customerPhone: string;
+    address: string;
+    status: 'Pending' | 'Out for Delivery' | 'Delivered';
+    deliveryBoy: string | null;
+};
+
 // Context Type
 interface AppContextType {
     inventory: InventoryItem[];
     customers: Customer[];
     suppliers: Supplier[];
     orders: Order[];
+    deliveries: Delivery[];
     addProduct: (product: Omit<InventoryItem, 'id' | 'imageId'>) => void;
     addCustomer: (customer: Omit<Customer, 'id' | 'avatarId'>) => void;
     addSupplier: (supplier: Omit<Supplier, 'id' | 'lastOrder'>) => void;
@@ -56,6 +67,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     const [customers, setCustomers] = useState<Customer[]>(initialCustomers);
     const [suppliers, setSuppliers] = useState<Supplier[]>(initialSuppliers);
     const [orders, setOrders] = useState<Order[]>([]);
+    const [deliveries, setDeliveries] = useState<Delivery[]>([]);
 
     const addProduct = (product: Omit<InventoryItem, 'id' | 'imageId'>) => {
         const newProduct: InventoryItem = {
@@ -104,6 +116,24 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
             status: 'Completed',
         };
         setOrders(prev => [newOrder, ...prev]);
+        
+        // If customer is not walk-in, create a delivery task
+        if (order.customer.id !== 0) {
+            const randomBoy = deliveryBoys[Math.floor(Math.random() * deliveryBoys.length)];
+            const newDelivery: Delivery = {
+                orderId: newOrder.id,
+                customerName: order.customer.name,
+                customerPhone: order.customer.phone,
+                address: '123, मॉडल टाउन, दिल्ली', // Placeholder address
+                status: 'Pending',
+                deliveryBoy: randomBoy.name
+            };
+            setDeliveries(prev => [newDelivery, ...prev]);
+            toast({
+                title: 'नई डिलीवरी शेड्यूल हुई!',
+                description: `${order.customer.name} के लिए एक नई डिलीवरी शेड्यूल की गई है।`,
+            });
+        }
     };
     
     const updateInventoryStock = (productId: number, quantitySold: number) => {
@@ -121,7 +151,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     }
 
     return (
-        <AppContext.Provider value={{ inventory, customers, suppliers, orders, addProduct, addCustomer, addSupplier, addOrder, updateInventoryStock, getProductById }}>
+        <AppContext.Provider value={{ inventory, customers, suppliers, orders, deliveries, addProduct, addCustomer, addSupplier, addOrder, updateInventoryStock, getProductById }}>
             {children}
         </AppContext.Provider>
     );
