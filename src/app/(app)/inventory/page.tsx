@@ -15,6 +15,8 @@ import {
   GlassWater,
   Cookie,
   Flame,
+  Bot,
+  Loader2,
 } from 'lucide-react';
 import {
   Card,
@@ -54,7 +56,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { useAppContext } from '@/lib/app-provider';
+import { useAppContext, type InventoryItem } from '@/lib/app-provider';
+import { automateRestocking } from '@/ai/flows/automate-restocking';
 
 const getStatusBadge = (status: string) => {
   switch (status.toLowerCase()) {
@@ -106,7 +109,7 @@ const categoryIcons: { [key: string]: React.ElementType } = {
 };
 
 export default function InventoryPage() {
-  const { inventory, addProduct } = useAppContext();
+  const { inventory, addProduct, suppliers } = useAppContext();
   const { toast } = useToast();
   
   const [searchTerm, setSearchTerm] = useState('');
@@ -119,6 +122,7 @@ export default function InventoryPage() {
     unit: 'kg',
     price: 0,
   });
+  const [reorderingId, setReorderingId] = useState<number | null>(null);
 
   const categories = ['All', ...Array.from(new Set(inventory.map(item => item.category)))];
 
@@ -143,6 +147,48 @@ export default function InventoryPage() {
     });
     setOpen(false);
   };
+  
+  const handleAiReorder = async (item: InventoryItem) => {
+    setReorderingId(item.id);
+
+    const supplier = suppliers.find(s => s.category.includes(item.category)) || suppliers[0];
+
+    try {
+        const result = await automateRestocking({
+            productName: item.name,
+            currentStock: item.stock,
+            minStockLevel: 5,
+            reorderPoint: 10,
+            orderQuantity: 20, // Initial suggestion, AI will refine
+            supplierName: supplier.name,
+            deliveryTime: '2-3 दिन',
+            averageDailyDemand: Math.floor(Math.random() * 5) + 1, // Simulate some demand
+        });
+
+        if (result.reorderNeeded) {
+            toast({
+                title: '🤖 AI री-ऑर्डर सुझाव',
+                description: `${result.reorderQuantity} यूनिट्स का ऑर्डर ${result.orderDetails} के लिए दिया गया है।`,
+            });
+        } else {
+             toast({
+                title: '🤖 AI री-ऑर्डर सुझाव',
+                description: `अभी ${item.name} के लिए री-ऑर्डर की आवश्यकता नहीं है।`,
+            });
+        }
+
+    } catch (error) {
+        console.error("AI reorder failed:", error);
+        toast({
+            variant: 'destructive',
+            title: 'AI री-ऑर्डर विफल',
+            description: 'AI से संपर्क करने में असमर्थ। कृपया बाद में प्रयास करें।',
+        });
+    } finally {
+        setReorderingId(null);
+    }
+  };
+
 
   const filteredItems = inventory.filter(
     item =>
@@ -340,6 +386,7 @@ export default function InventoryPage() {
                         कीमत (per unit)
                       </TableHead>
                       <TableHead className="text-center">स्टेटस</TableHead>
+                      <TableHead className="text-right">एक्शन्स</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -357,6 +404,23 @@ export default function InventoryPage() {
                         </TableCell>
                         <TableCell className="text-center">
                           {getStatusBadge(getStockStatusText(item.stock))}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          {(getStockStatusText(item.stock) === 'Low Stock' || getStockStatusText(item.stock) === 'Out of Stock') && (
+                            <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => handleAiReorder(item)}
+                                disabled={reorderingId === item.id}
+                            >
+                                {reorderingId === item.id ? (
+                                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                ) : (
+                                    <Bot className="mr-2 h-4 w-4" />
+                                )}
+                                {reorderingId === item.id ? 'प्रोसेस हो रहा है...' : 'AI से री-ऑर्डर'}
+                            </Button>
+                          )}
                         </TableCell>
                       </TableRow>
                     ))}
