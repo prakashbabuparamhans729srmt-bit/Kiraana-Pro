@@ -64,6 +64,12 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+        fresh: 'hsl(var(--fresh))',
+        grocery: 'hsl(var(--grocery))',
+        dairy: 'hsl(var(--dairy))',
+        spices: 'hsl(var(--spices))',
+        beverages: 'hsl(var(--beverages))',
+        snacks: 'hsl(var(--snacks))',
       },
       borderRadius: {
         lg: 'var(--radius)',
