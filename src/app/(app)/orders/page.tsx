@@ -9,8 +9,10 @@ export default function OrdersPage() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
-            <CardTitle className="flex items-center gap-2 text-2xl">
-              <ShoppingCart />
+            <CardTitle className="flex items-center gap-4 text-2xl">
+              <div className="p-3 bg-primary/10 rounded-full flex items-center justify-center">
+                <ShoppingCart className="w-7 h-7 text-primary" />
+              </div>
               ऑर्डर मैनेज
             </CardTitle>
             <CardDescription>आने वाले और पूरे हो चुके ऑर्डर देखें।</CardDescription>

@@ -9,8 +9,10 @@ export default function SuppliersPage() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
-            <CardTitle className="flex items-center gap-2 text-2xl">
-              <Truck />
+            <CardTitle className="flex items-center gap-4 text-2xl">
+                <div className="p-3 bg-primary/10 rounded-full flex items-center justify-center">
+                    <Truck className="w-7 h-7 text-primary" />
+                </div>
               सप्लायर मैनेजमेंट
             </CardTitle>
             <CardDescription>अपने सप्लायर्स की सूची और जानकारी मैनेज करें।</CardDescription>

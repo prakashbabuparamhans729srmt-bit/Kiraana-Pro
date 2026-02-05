@@ -25,8 +25,10 @@ export default function ProfilePage() {
     <div className="flex min-h-screen w-full flex-col bg-background">
       <Card className="w-full">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-2xl">
-            <Settings />
+          <CardTitle className="flex items-center gap-4 text-2xl">
+            <div className="p-3 bg-primary/10 rounded-full flex items-center justify-center">
+              <Settings className="w-7 h-7 text-primary" />
+            </div>
             एडवांस्ड सेटिंग्स
           </CardTitle>
           <CardDescription>अपनी दुकान, इंटीग्रेशन और सुरक्षा को यहाँ मैनेज करें।</CardDescription>

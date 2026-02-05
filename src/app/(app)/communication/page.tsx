@@ -5,8 +5,10 @@ export default function CommunicationPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-2xl">
-          <Bot />
+        <CardTitle className="flex items-center gap-4 text-2xl">
+          <div className="p-3 bg-primary/10 rounded-full flex items-center justify-center">
+            <Bot className="w-7 h-7 text-primary" />
+          </div>
           कम्युनिकेशन & सपोर्ट
         </CardTitle>
         <CardDescription>

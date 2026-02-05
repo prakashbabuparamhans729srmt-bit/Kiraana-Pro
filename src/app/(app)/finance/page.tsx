@@ -50,8 +50,10 @@ export default function FinancePage() {
     <div className="flex min-h-screen w-full flex-col bg-background gap-8">
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-2xl">
-            <Landmark />
+          <CardTitle className="flex items-center gap-4 text-2xl">
+            <div className="p-3 bg-primary/10 rounded-full flex items-center justify-center">
+                <Landmark className="w-7 h-7 text-primary" />
+            </div>
             डेली कैश मैनेजमेंट
           </CardTitle>
           <CardDescription>

@@ -85,8 +85,10 @@ export default function AnalyticsPage() {
     <div className="flex min-h-screen w-full flex-col bg-background gap-8">
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-2xl">
-            <BarChart className="w-7 h-7" />
+          <CardTitle className="flex items-center gap-4 text-2xl">
+            <div className="p-3 bg-primary/10 rounded-full flex items-center justify-center">
+                <BarChart className="w-7 h-7 text-primary" />
+            </div>
             एनालिटिक्स & AI
           </CardTitle>
           <CardDescription>अपनी दुकान की परफॉरमेंस देखें और AI की मदद से इसे बेहतर बनाएं।</CardDescription>

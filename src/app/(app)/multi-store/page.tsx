@@ -14,8 +14,10 @@ export default function MultiStorePage() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
-            <CardTitle className="flex items-center gap-2 text-2xl">
-              <Store />
+            <CardTitle className="flex items-center gap-4 text-2xl">
+                <div className="p-3 bg-primary/10 rounded-full flex items-center justify-center">
+                    <Store className="w-7 h-7 text-primary" />
+                </div>
               मल्टी-स्टोर मैनेजमेंट
             </CardTitle>
             <CardDescription>अपनी सभी दुकानों को एक ही जगह से मैनेज करें।</CardDescription>
