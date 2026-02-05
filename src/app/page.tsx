@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,6 +23,8 @@ import {
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { useAppContext } from '@/lib/app-provider';
+import { auth } from '@/firebase';
+import { RecaptchaVerifier, signInWithPhoneNumber, type ConfirmationResult } from 'firebase/auth';
 
 const indianStates = [
   "आंध्र प्रदेश", "अरुणाचल प्रदेश", "असम", "बिहार", "छत्तीसगढ़", "गोवा", "गुजरात",
@@ -34,9 +36,16 @@ const indianStates = [
   "लक्षद्वीप", "पुडुचेरी"
 ];
 
+declare global {
+    interface Window {
+        recaptchaVerifier?: RecaptchaVerifier;
+        confirmationResult?: ConfirmationResult;
+    }
+}
+
 
 export default function MobileAuthPage() {
-    const { login } = useAppContext();
+    const { createUserProfile } = useAppContext();
     const router = useRouter();
     const searchParams = useSearchParams();
     const [step, setStep] = useState<'details' | 'otp'>('details');
@@ -47,7 +56,18 @@ export default function MobileAuthPage() {
     const [loading, setLoading] = useState(false);
     const { toast } = useToast();
 
-    const handleSendOtp = (e: React.FormEvent) => {
+    useEffect(() => {
+        if (step === 'details' && !window.recaptchaVerifier) {
+            window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+                'size': 'invisible',
+                'callback': () => {
+                    // reCAPTCHA solved, allow signInWithPhoneNumber.
+                }
+            });
+        }
+    }, [step]);
+
+    const handleSendOtp = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!name || !state || !mobile) {
             toast({
@@ -67,44 +87,71 @@ export default function MobileAuthPage() {
         }
 
         setLoading(true);
-        // Simulate OTP sending
-        setTimeout(() => {
-            setLoading(false);
+        try {
+            const phoneNumber = `+91${mobile}`;
+            const appVerifier = window.recaptchaVerifier!;
+            const confirmationResult = await signInWithPhoneNumber(auth, phoneNumber, appVerifier);
+            window.confirmationResult = confirmationResult;
             setStep('otp');
             toast({
                 title: "OTP भेजा गया!",
-                description: `हमने आपके मोबाइल नंबर ${mobile} पर एक OTP (123456) भेजा है।`,
+                description: `हमने आपके मोबाइल नंबर ${mobile} पर एक OTP भेजा है।`,
             });
-        }, 1500);
+        } catch (error) {
+            console.error("OTP भेजने में त्रुटि:", error);
+            toast({
+                variant: 'destructive',
+                title: 'OTP भेजने में त्रुटि',
+                description: 'कृपया बाद में पुनः प्रयास करें या अपना मोबाइल नंबर जांचें।',
+            });
+             // Reset reCAPTCHA
+            if (window.recaptchaVerifier) {
+                window.recaptchaVerifier.render().then((widgetId) => {
+                    // @ts-ignore
+                    grecaptcha.reset(widgetId);
+                });
+            }
+        } finally {
+            setLoading(false);
+        }
     };
     
-    const handleVerifyOtp = (e: React.FormEvent) => {
+    const handleVerifyOtp = async (e: React.FormEvent) => {
         e.preventDefault();
         setLoading(true);
 
-        // Simulate OTP verification
-        setTimeout(() => {
-            if (otp === '123456') { 
-                toast({
-                    title: "लॉग इन सफल!",
-                    description: "कमांड सेंटर पर रीडायरेक्ट किया जा रहा है...",
-                });
-                login({ name, phone: mobile, state });
-                const redirectUrl = searchParams.get('redirect') || '/dashboard';
-                router.push(redirectUrl);
-            } else {
-                toast({
-                    variant: "destructive",
-                    title: "गलत OTP",
-                    description: "दर्ज किया गया OTP गलत है। कृपया पुनः प्रयास करें।",
-                });
-                setLoading(false);
+        try {
+            const confirmationResult = window.confirmationResult;
+            if (!confirmationResult) {
+                throw new Error("पहले OTP भेजें।");
             }
-        }, 1000);
+            const result = await confirmationResult.confirm(otp);
+            const user = result.user;
+
+            await createUserProfile(user.uid, { name, state, phone: user.phoneNumber! });
+            
+            toast({
+                title: "लॉग इन सफल!",
+                description: "कमांड सेंटर पर रीडायरेक्ट किया जा रहा है...",
+            });
+            
+            const redirectUrl = searchParams.get('redirect') || '/dashboard';
+            router.push(redirectUrl);
+
+        } catch (error) {
+            console.error("OTP वेरीफाई करने में त्रुटि:", error);
+            toast({
+                variant: "destructive",
+                title: "गलत OTP",
+                description: "दर्ज किया गया OTP गलत है। कृपया पुनः प्रयास करें।",
+            });
+            setLoading(false);
+        }
     };
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8 bg-background">
+      <div id="recaptcha-container"></div>
       <Card className="w-full max-w-sm mx-auto shadow-2xl">
         <CardHeader className="text-center">
           <div className="mx-auto mb-4">

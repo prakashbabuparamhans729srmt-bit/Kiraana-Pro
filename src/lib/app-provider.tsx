@@ -9,10 +9,25 @@ import {
 } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { kiranaAssistant } from '@/ai/flows/kirana-assistant';
+import { onAuthStateChanged, type User as FirebaseUser } from 'firebase/auth';
+import { auth, db } from '@/firebase';
+import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
+
 
 // Types
 export type InventoryItem = typeof initialInventory[0];
-export type Customer = typeof initialCustomers[0];
+
+export interface AppUser {
+    uid: string;
+    name: string;
+    phone: string;
+    state: string;
+    // other fields from firebase auth user if needed
+}
+
+export type Customer = Omit<typeof initialCustomers[0], 'id'> & { id: string | number };
+
+
 export type Supplier = typeof initialSuppliers[0];
 
 export type OrderItem = {
@@ -68,10 +83,9 @@ interface AppContextType {
     loading: boolean;
     setInputValue: React.Dispatch<React.SetStateAction<string>>;
     sendMessage: (text: string) => Promise<void>;
-    currentUser: Customer | null;
+    currentUser: AppUser | null;
     isAuthLoading: boolean;
-    login: (details: { name: string; phone: string; state: string; }) => void;
-    logout: () => void;
+    createUserProfile: (uid: string, data: { name: string; state: string; phone: string; }) => Promise<void>;
 }
 
 // Create Context
@@ -97,55 +111,58 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     const [messages, setMessages] = useState<Message[]>(initialMessages);
     const [inputValue, setInputValue] = useState('');
     const [loading, setLoading] = useState(false);
-    const [currentUser, setCurrentUser] = useState<Customer | null>(null);
+    const [currentUser, setCurrentUser] = useState<AppUser | null>(null);
     const [isAuthLoading, setIsAuthLoading] = useState(true);
 
     useEffect(() => {
-        try {
-            const storedUser = localStorage.getItem('kiraana-user');
-            if (storedUser) {
-                setCurrentUser(JSON.parse(storedUser));
+        const unsubscribe = onAuthStateChanged(auth, async (user) => {
+            setIsAuthLoading(true);
+            if (user) {
+                const userProfile = await getUserProfile(user.uid);
+                if(userProfile) {
+                     setCurrentUser({
+                        uid: user.uid,
+                        name: userProfile.name,
+                        phone: userProfile.phone,
+                        state: userProfile.state,
+                    });
+                } else {
+                    // This case can happen if user authenticated but profile creation failed.
+                    // For now, we'll set a partial user. A robust app might redirect to a profile completion page.
+                    setCurrentUser({
+                        uid: user.uid,
+                        name: user.displayName || 'नया उपयोगकर्ता',
+                        phone: user.phoneNumber || '',
+                        state: '',
+                    });
+                }
+            } else {
+                setCurrentUser(null);
             }
-        } catch (error) {
-            console.error("Failed to parse user from localStorage", error);
-            localStorage.removeItem('kiraana-user');
-        } finally {
             setIsAuthLoading(false);
-        }
+        });
+
+        return () => unsubscribe();
     }, []);
 
-    const login = (details: { name: string; phone: string; state: string; }) => {
-        let existingCustomer = customers.find(c => c.phone === details.phone);
-        let userToLogin: Customer;
-
-        if (existingCustomer) {
-            userToLogin = existingCustomer;
-            toast({
-                title: `वापसी पर स्वागत है, ${userToLogin.name}!`,
-            });
+    const getUserProfile = async (uid: string) => {
+        const docRef = doc(db, "users", uid);
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+            return docSnap.data() as Omit<AppUser, 'uid'>;
         } else {
-            const newCustomer: Customer = {
-                id: customers.length > 0 ? Math.max(...customers.map(c => c.id)) + 1 : 1,
-                name: details.name,
-                phone: details.phone,
-                segment: 'Regular',
-                avatarId: `customer-${customers.length + 1}-avatar`,
-            };
-            setCustomers(prev => [...prev, newCustomer]);
-            userToLogin = newCustomer;
-            toast({
-                title: 'नया ग्राहक पंजीकृत!',
-                description: `स्वागत है, ${userToLogin.name}!`,
-            });
+            return null;
         }
-        
-        localStorage.setItem('kiraana-user', JSON.stringify(userToLogin));
-        setCurrentUser(userToLogin);
     };
-
-    const logout = () => {
-        localStorage.removeItem('kiraana-user');
-        setCurrentUser(null);
+    
+    const createUserProfile = async (uid: string, data: { name: string; state: string; phone: string; }) => {
+        const userRef = doc(db, 'users', uid);
+        const userProfile = {
+            ...data,
+            createdAt: serverTimestamp()
+        };
+        await setDoc(userRef, userProfile);
+        setCurrentUser({ uid, ...data });
     };
 
     const addProduct = (product: Omit<InventoryItem, 'id' | 'imageId'>) => {
@@ -163,7 +180,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
     const addCustomer = (customer: Omit<Customer, 'id' | 'avatarId'>) => {
         const newCustomer: Customer = {
-            id: customers.reduce((maxId, item) => Math.max(item.id, maxId), 0) + 1,
+            id: customers.reduce((maxId, item) => Math.max(Number(item.id), maxId), 0) + 1,
             ...customer,
             avatarId: `customer-${customers.length}-avatar`,
         };
@@ -280,7 +297,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     return (
         <AppContext.Provider value={{ 
             inventory, customers, suppliers, orders, deliveries, addProduct, addCustomer, addSupplier, addOrder, updateInventoryStock, getProductById, messages, inputValue, loading, setInputValue, sendMessage,
-            currentUser, isAuthLoading, login, logout
+            currentUser, isAuthLoading, createUserProfile
         }}>
             {children}
         </AppContext.Provider>

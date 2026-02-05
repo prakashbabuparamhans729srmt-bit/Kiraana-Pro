@@ -36,6 +36,8 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { auth } from "@/firebase";
+import { signOut } from "firebase/auth";
 
 
 const primaryNavItems = [
@@ -60,17 +62,17 @@ const secondaryNavItems = [
 const AppSidebar = () => {
   const pathname = usePathname();
   const router = useRouter();
-  const { currentUser, logout } = useAppContext();
+  const { currentUser } = useAppContext();
   const userAvatar = PlaceHolderImages.find(img => img.id === 'sidebar-user-avatar');
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await signOut(auth);
     router.push('/');
   };
 
   const userName = currentUser ? currentUser.name : "राजू जी";
   const userStore = "राजेश सुपर मार्ट";
-  const userAvatarFallback = userName.substring(0, 2).toUpperCase();
+  const userAvatarFallback = userName ? userName.substring(0, 2).toUpperCase() : "??";
 
   return (
     <Sidebar collapsible="icon">
