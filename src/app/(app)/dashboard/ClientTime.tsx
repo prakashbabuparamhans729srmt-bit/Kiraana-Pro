@@ -13,8 +13,6 @@ export default function ClientTime() {
   }, []);
 
   return (
-    <h2 className="text-2xl font-bold tracking-tight">
-        ⏰ समय: {time || "..."}
-    </h2>
+    <span>{time || "..."}</span>
   );
 }

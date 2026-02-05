@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import { todaysMission } from '@/lib/data';
 import ClientDate from './ClientDate';
+import ClientTime from './ClientTime';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { Progress } from '@/components/ui/progress';
@@ -104,21 +105,7 @@ const RealTimeMetricCard = ({
 
 export default function DashboardPage() {
   const { toast } = useToast();
-  const [time, setTime] = React.useState('');
   const { inventory, orders } = useAppContext();
-
-  React.useEffect(() => {
-    const timer = setInterval(() => {
-      setTime(
-        new Date().toLocaleTimeString('hi-IN', {
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true,
-        })
-      );
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
 
   const {
     totalSalesToday,
@@ -206,7 +193,7 @@ export default function DashboardPage() {
         <div className="flex items-center text-muted-foreground text-sm gap-2 flex-wrap">
           <ClientDate />
           <span>•</span>
-          <span>{time || '...'}</span>
+          <ClientTime />
           <span>•</span>
           <span className="flex items-center gap-1">
             <CloudSun className="w-4 h-4 text-amber-400" /> धूप, ग्राहक आने का
