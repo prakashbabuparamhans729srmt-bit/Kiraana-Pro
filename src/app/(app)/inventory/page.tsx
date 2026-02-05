@@ -7,6 +7,9 @@ import {
   PlusCircle,
   Upload,
   Download,
+  CheckCircle,
+  AlertTriangle,
+  XCircle,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -27,11 +30,11 @@ import { useToast } from '@/hooks/use-toast';
 const getStatusBadge = (status: string) => {
   switch (status.toLowerCase()) {
     case 'in stock':
-      return <Badge variant="secondary" className="bg-green-500/10 text-green-500 border-green-500/20">{status}</Badge>;
+      return <Badge variant="secondary" className="bg-green-500/10 text-green-500 border-green-500/20"><CheckCircle className="mr-1 h-3 w-3" />{status}</Badge>;
     case 'low stock':
-      return <Badge variant="outline" className="border-amber-500/80 text-amber-500 low-stock bg-amber-500/10">{status}</Badge>;
+      return <Badge variant="outline" className="border-amber-500/80 text-amber-500 low-stock bg-amber-500/10"><AlertTriangle className="mr-1 h-3 w-3" />{status}</Badge>;
     case 'out of stock':
-      return <Badge variant="destructive">{status}</Badge>;
+      return <Badge variant="destructive"><XCircle className="mr-1 h-3 w-3" />{status}</Badge>;
     default:
       return <Badge>{status}</Badge>;
   }
