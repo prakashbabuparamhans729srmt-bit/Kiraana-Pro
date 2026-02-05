@@ -45,7 +45,7 @@ const MetricCard = ({
   title: string;
   value: string;
   change: string;
-  changeType: 'increase' | 'decrease';
+  changeType: 'increase' | 'decrease' | 'neutral';
   icon: React.ElementType;
 }) => (
   <Card className="flex-1">
@@ -58,14 +58,18 @@ const MetricCard = ({
       <p
         className={cn(
           'text-xs text-muted-foreground flex items-center',
-          changeType === 'increase' ? 'text-green-500' : 'text-red-500'
+          changeType === 'increase'
+            ? 'text-green-500'
+            : changeType === 'decrease'
+            ? 'text-red-500'
+            : ''
         )}
       >
         {changeType === 'increase' ? (
           <ArrowUp className="h-3 w-3 mr-1" />
-        ) : (
+        ) : changeType === 'decrease' ? (
           <ArrowDown className="h-3 w-3 mr-1" />
-        )}
+        ) : null}
         {change}
       </p>
     </CardContent>

@@ -2,32 +2,32 @@ export const dashboardMetrics = {
   sales: {
     value: '₹18,250',
     change: '+15% कल से',
-    changeType: 'increase' as 'increase' | 'decrease',
+    changeType: 'increase' as 'increase' | 'decrease' | 'neutral',
   },
   traffic: {
     value: '142',
     change: '+8% कल से',
-    changeType: 'increase' as 'increase' | 'decrease',
+    changeType: 'increase' as 'increase' | 'decrease' | 'neutral',
   },
   rating: {
     value: '4.8/5',
     change: '95% पॉजिटिव',
-    changeType: 'increase' as 'increase' | 'decrease',
+    changeType: 'neutral' as 'increase' | 'decrease' | 'neutral',
   },
   orders: {
     value: '45',
     change: '+12% पिछले सप्ताह',
-    changeType: 'increase' as 'increase' | 'decrease',
+    changeType: 'increase' as 'increase' | 'decrease' | 'neutral',
   },
   revenue: {
     value: '₹1,24,500',
     change: '+18% पिछले माह',
-    changeType: 'increase' as 'increase' | 'decrease',
+    changeType: 'increase' as 'increase' | 'decrease' | 'neutral',
   },
   profit: {
     value: '24.5%',
     change: '+2.3% कल से',
-    changeType: 'increase' as 'increase' | 'decrease',
+    changeType: 'increase' as 'increase' | 'decrease' | 'neutral',
   },
 };
 
