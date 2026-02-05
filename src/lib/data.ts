@@ -1,36 +1,3 @@
-export const dashboardMetrics = {
-  sales: {
-    value: '₹18,250',
-    change: '+15% कल से',
-    changeType: 'increase' as 'increase' | 'decrease' | 'neutral',
-  },
-  traffic: {
-    value: '142',
-    change: '+8% कल से',
-    changeType: 'increase' as 'increase' | 'decrease' | 'neutral',
-  },
-  rating: {
-    value: '4.8/5',
-    change: '95% पॉजिटिव',
-    changeType: 'neutral' as 'increase' | 'decrease' | 'neutral',
-  },
-  orders: {
-    value: '45',
-    change: '+12% पिछले सप्ताह',
-    changeType: 'increase' as 'increase' | 'decrease' | 'neutral',
-  },
-  revenue: {
-    value: '₹1,24,500',
-    change: '+18% पिछले माह',
-    changeType: 'increase' as 'increase' | 'decrease' | 'neutral',
-  },
-  profit: {
-    value: '24.5%',
-    change: '+2.3% कल से',
-    changeType: 'increase' as 'increase' | 'decrease' | 'neutral',
-  },
-};
-
 export const todaysAlerts = [
   { type: 'warning', message: 'दूध स्टॉक: 5L बचा' },
   { type: 'warning', message: 'ब्रेड एक्सपायरी: कल' },
@@ -79,10 +46,10 @@ export const customers = [
 ];
 
 export const topSellers = [
-    { name: 'चावल', sold: '15kg', revenue: '₹1200', icon: 'Rice' },
-    { name: 'दूध', sold: '20L', revenue: '₹1000', icon: 'Milk' },
-    { name: 'ब्रेड', sold: '10 पैक', revenue: '₹300', icon: 'Bread' },
-    { name: 'बिस्कुट', sold: '25 पैक', revenue: '₹500', icon: 'Snacks' },
+    { name: 'चावल', sold: 15, revenue: 1200 },
+    { name: 'दूध', sold: 20, revenue: 1000 },
+    { name: 'ब्रेड', sold: 10, revenue: 300 },
+    { name: 'बिस्कुट', sold: 25, revenue: 500 },
 ];
 
 export const todaysMission = [

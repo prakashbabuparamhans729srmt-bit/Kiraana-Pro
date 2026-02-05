@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { BarChart, Bot, Droplets, LineChart as LineChartIcon, Sparkles } from 'lucide-react';
+import { BarChart, Bot, Droplets, LineChart, Sparkles } from 'lucide-react';
 import {
   Bar,
   Line,
@@ -86,7 +86,7 @@ export default function AnalyticsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-2xl">
-            <BarChart />
+            <BarChart className="w-7 h-7" />
             एनालिटिक्स & AI
           </CardTitle>
           <CardDescription>अपनी दुकान की परफॉरमेंस देखें और AI की मदद से इसे बेहतर बनाएं।</CardDescription>
@@ -96,7 +96,7 @@ export default function AnalyticsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <Card>
               <CardHeader>
-                  <CardTitle className="flex items-center gap-2"><LineChartIcon className="text-primary"/> साप्ताहिक बिक्री</CardTitle>
+                  <CardTitle className="flex items-center gap-2"><LineChart className="text-primary w-6 h-6"/> साप्ताहिक बिक्री</CardTitle>
               </CardHeader>
               <CardContent>
                   <ResponsiveContainer width="100%" height={300}>
@@ -113,7 +113,7 @@ export default function AnalyticsPage() {
           </Card>
           <Card>
               <CardHeader>
-                  <CardTitle className="flex items-center gap-2"><BarChart className="text-primary"/> टॉप सेलिंग प्रोडक्ट्स</CardTitle>
+                  <CardTitle className="flex items-center gap-2"><BarChart className="text-primary w-6 h-6"/> टॉप सेलिंग प्रोडक्ट्स</CardTitle>
               </CardHeader>
               <CardContent>
                   <ResponsiveContainer width="100%" height={300}>
@@ -132,7 +132,7 @@ export default function AnalyticsPage() {
       
         <Card>
             <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Bot /> AI इनसाइट्स</CardTitle>
+                <CardTitle className="flex items-center gap-2"><Bot className="w-7 h-7" /> AI इनसाइट्स</CardTitle>
                 <CardDescription>AI की शक्ति से अपनी दुकान को नई ऊंचाइयों पर ले जाएं।</CardDescription>
             </CardHeader>
             <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
