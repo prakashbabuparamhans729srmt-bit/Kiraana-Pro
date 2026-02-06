@@ -65,34 +65,6 @@ export default function MobileAuthPage() {
             router.push(redirectUrl);
         }
     }, [currentUser, isAuthLoading, router, searchParams]);
-    
-    useEffect(() => {
-        if (!auth) return;
-
-        // This check prevents re-creating the verifier on every render
-        // or during HMR in development.
-        if (window.recaptchaVerifier) {
-            return;
-        }
-
-        const verifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
-            'size': 'invisible',
-            'callback': (response: any) => {
-                console.log("reCAPTCHA verified");
-            },
-            'expired-callback': () => {
-                console.log("reCAPTCHA expired.");
-            }
-        });
-        window.recaptchaVerifier = verifier;
-
-        return () => {
-            if (window.recaptchaVerifier) {
-                window.recaptchaVerifier.clear();
-                window.recaptchaVerifier = undefined;
-            }
-        };
-    }, [auth]);
 
     const handleSendOtp = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -115,13 +87,17 @@ export default function MobileAuthPage() {
 
         setLoading(true);
         try {
+            // Just-in-time verifier creation for robustness
+            const verifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+                'size': 'invisible',
+                'callback': (response: any) => {
+                    console.log("reCAPTCHA auto-verified, ready to send OTP.");
+                },
+            });
+            window.recaptchaVerifier = verifier;
+
             const phoneNumber = `+91${mobile}`;
-            const appVerifier = window.recaptchaVerifier;
-            if (!appVerifier) {
-              throw new Error("reCAPTCHA verifier not initialized. Please wait a moment and try again.");
-            }
-            
-            const confirmationResult = await signInWithPhoneNumber(auth, phoneNumber, appVerifier);
+            const confirmationResult = await signInWithPhoneNumber(auth, phoneNumber, verifier);
             window.confirmationResult = confirmationResult;
             setStep('otp');
             toast({
@@ -130,6 +106,7 @@ export default function MobileAuthPage() {
             });
         } catch (error) {
             console.error("OTP भेजने में त्रुटि:", error);
+            // Attempt to reset reCAPTCHA widget if it exists, as it might be in a failed state
             if (window.grecaptcha && window.recaptchaVerifier) {
                 window.recaptchaVerifier.render().then((widgetId) => {
                    if(window.grecaptcha) {
@@ -140,7 +117,7 @@ export default function MobileAuthPage() {
             toast({
                 variant: 'destructive',
                 title: 'OTP भेजने में त्रुटि',
-                description: 'कृपया बाद में पुनः प्रयास करें। सुनिश्चित करें कि आपका Firebase प्रोजेक्ट सही ढंग से कॉन्फ़िगर किया गया है।',
+                description: 'कृपया बाद में पुनः प्रयास करें। सुनिश्चित करें कि आपका डोमेन अधिकृत है।',
             });
         } finally {
             setLoading(false);
