@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import {
@@ -168,8 +169,14 @@ export default function MobileAuthPage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8 bg-background">
       <div ref={recaptchaContainerRef}></div>
-      <Card className="w-full max-w-sm mx-auto shadow-2xl">
-        <CardHeader className="text-center">
+      <Card className="w-full max-w-sm mx-auto shadow-2xl relative">
+        <Link href="/" passHref>
+          <Button variant="ghost" size="icon" className="absolute top-4 left-4 text-muted-foreground hover:text-foreground z-10">
+              <ArrowLeft className="h-5 w-5" />
+              <span className="sr-only">वापस जाएं</span>
+          </Button>
+        </Link>
+        <CardHeader className="text-center pt-12">
           <div className="mx-auto mb-4">
             <AppLogo />
           </div>
