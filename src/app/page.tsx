@@ -23,8 +23,9 @@ import {
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { useAppContext } from '@/lib/app-provider';
-import { auth } from '@/firebase';
-import { RecaptchaVerifier, signInWithPhoneNumber, type ConfirmationResult } from 'firebase/auth';
+import { auth, db } from '@/firebase';
+import { RecaptchaVerifier, signInWithPhoneNumber, type ConfirmationResult, signInAnonymously } from 'firebase/auth';
+import { doc, getDoc } from 'firebase/firestore';
 
 const indianStates = [
   "आंध्र प्रदेश", "अरुणाचल प्रदेश", "असम", "बिहार", "छत्तीसगढ़", "गोवा", "गुजरात",
@@ -149,6 +150,39 @@ export default function MobileAuthPage() {
         }
     };
 
+    const handleGuestLogin = async () => {
+        setLoading(true);
+        try {
+            const { user } = await signInAnonymously(auth);
+
+            // Check if a profile exists, if not, create one.
+            const userRef = doc(db, "users", user.uid);
+            const userProfileSnap = await getDoc(userRef);
+
+            if (!userProfileSnap.exists()) {
+                await createUserProfile(user.uid, { name: 'अतिथि उपयोगकर्ता', state: 'दिल्ली', phone: 'N/A' });
+            }
+            
+            toast({
+                title: "अतिथि के रूप में लॉग इन!",
+                description: "कमांड सेंटर पर रीडायरेक्ट किया जा रहा है...",
+            });
+            
+            const redirectUrl = searchParams.get('redirect') || '/dashboard';
+            router.push(redirectUrl);
+
+        } catch (error) {
+            console.error("अतिथि लॉगिन में त्रुटि:", error);
+            toast({
+                variant: "destructive",
+                title: "अतिथि लॉगिन में त्रुटि",
+                description: "यह सुविधा सक्षम नहीं हो सकती है। कृपया Firebase कंसोल में Anonymous Auth सक्षम करें।",
+            });
+        } finally {
+            setLoading(false);
+        }
+    };
+
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8 bg-background">
       <div id="recaptcha-container"></div>
@@ -249,6 +283,15 @@ export default function MobileAuthPage() {
 
         </CardContent>
       </Card>
+      
+      {process.env.NODE_ENV === 'development' && (
+        <div className="fixed bottom-4 right-4">
+            <Button variant="outline" onClick={handleGuestLogin} disabled={loading}>
+                 {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                अतिथि के रूप में प्रवेश करें
+            </Button>
+        </div>
+      )}
     </main>
   );
 }
