@@ -9,8 +9,7 @@ import {
 } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { kiranaAssistant } from '@/ai/flows/kirana-assistant';
-import { onAuthStateChanged, type User as FirebaseUser } from 'firebase/auth';
-import { auth, db } from '@/firebase';
+import { useUser, useFirestore } from '@/firebase';
 import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
 
 
@@ -20,9 +19,8 @@ export type InventoryItem = typeof initialInventory[0];
 export interface AppUser {
     uid: string;
     name: string;
-    phone: string;
+    phone: string | null;
     state: string;
-    // other fields from firebase auth user if needed
 }
 
 export type Customer = Omit<typeof initialCustomers[0], 'id'> & { id: string | number };
@@ -111,17 +109,19 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     const [messages, setMessages] = useState<Message[]>(initialMessages);
     const [inputValue, setInputValue] = useState('');
     const [loading, setLoading] = useState(false);
+    
+    const { user: firebaseUser, isUserLoading: isAuthLoading } = useUser();
+    const db = useFirestore();
+
     const [currentUser, setCurrentUser] = useState<AppUser | null>(null);
-    const [isAuthLoading, setIsAuthLoading] = useState(true);
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, async (user) => {
-            setIsAuthLoading(true);
-            if (user) {
-                const userProfile = await getUserProfile(user.uid);
+        const fetchUserProfile = async () => {
+            if (firebaseUser) {
+                const userProfile = await getUserProfile(firebaseUser.uid);
                 if(userProfile) {
                      setCurrentUser({
-                        uid: user.uid,
+                        uid: firebaseUser.uid,
                         name: userProfile.name,
                         phone: userProfile.phone,
                         state: userProfile.state,
@@ -130,20 +130,21 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
                     // This case can happen if user authenticated but profile creation failed.
                     // For now, we'll set a partial user. A robust app might redirect to a profile completion page.
                     setCurrentUser({
-                        uid: user.uid,
-                        name: user.displayName || 'नया उपयोगकर्ता',
-                        phone: user.phoneNumber || '',
+                        uid: firebaseUser.uid,
+                        name: firebaseUser.displayName || 'नया उपयोगकर्ता',
+                        phone: firebaseUser.phoneNumber || '',
                         state: '',
                     });
                 }
             } else {
                 setCurrentUser(null);
             }
-            setIsAuthLoading(false);
-        });
+        };
 
-        return () => unsubscribe();
-    }, []);
+        if (!isAuthLoading) {
+            fetchUserProfile();
+        }
+    }, [firebaseUser, isAuthLoading]);
 
     const getUserProfile = async (uid: string) => {
         const docRef = doc(db, "users", uid);
@@ -312,4 +313,3 @@ export const useAppContext = () => {
     }
     return context;
 };
-

@@ -1,40 +1,24 @@
 'use client';
 
 import { firebaseConfig } from '@/firebase/config';
-import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
-import { getAuth, Auth } from 'firebase/auth';
-import { getFirestore, Firestore } from 'firebase/firestore';
+import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
+import { getAuth, type Auth } from 'firebase/auth';
+import { getFirestore, type Firestore } from 'firebase/firestore';
 
-let firebaseApp: FirebaseApp;
-let auth: Auth;
-let db: Firestore;
-
-// Simplified and more robust initialization
-function initializeFirebaseServices() {
+/**
+ * Initializes and returns Firebase services, ensuring no re-initialization.
+ * This function handles the singleton pattern for Firebase initialization.
+ */
+export function initializeFirebase(): { firebaseApp: FirebaseApp; auth: Auth; firestore: Firestore } {
+  let firebaseApp: FirebaseApp;
   if (!getApps().length) {
     firebaseApp = initializeApp(firebaseConfig);
   } else {
     firebaseApp = getApp();
   }
-  auth = getAuth(firebaseApp);
-  db = getFirestore(firebaseApp);
-}
-
-// Initialize services on module load
-initializeFirebaseServices();
-
-
-// Export the initialized services
-export { firebaseApp, auth, db };
-
-
-export function initializeFirebase() {
-  // This function can now be simpler, as services are already initialized.
-  // It can still be used to ensure initialization or get instances.
-  if (!firebaseApp) {
-    initializeFirebaseServices();
-  }
-  return { firebaseApp, auth, firestore: db };
+  const auth = getAuth(firebaseApp);
+  const firestore = getFirestore(firebaseApp);
+  return { firebaseApp, auth, firestore };
 }
 
 export function getSdks(app: FirebaseApp) {

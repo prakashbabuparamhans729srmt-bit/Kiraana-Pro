@@ -23,7 +23,7 @@ import {
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { useAppContext } from '@/lib/app-provider';
-import { auth, db } from '@/firebase';
+import { useAuth } from '@/firebase';
 import { RecaptchaVerifier, signInWithPhoneNumber, type ConfirmationResult, signInAnonymously } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 
@@ -46,9 +46,10 @@ declare global {
 
 
 export default function MobileAuthPage() {
-    const { createUserProfile } = useAppContext();
+    const { createUserProfile, isAuthLoading: isAppContextLoading, currentUser } = useAppContext();
     const router = useRouter();
     const searchParams = useSearchParams();
+    const auth = useAuth();
     const [step, setStep] = useState<'details' | 'otp'>('details');
     const [name, setName] = useState('');
     const [state, setState] = useState('');
@@ -58,7 +59,14 @@ export default function MobileAuthPage() {
     const { toast } = useToast();
 
     useEffect(() => {
-        if (step === 'details' && !window.recaptchaVerifier) {
+        if (!isAppContextLoading && currentUser) {
+            const redirectUrl = searchParams.get('redirect') || '/dashboard';
+            router.push(redirectUrl);
+        }
+    }, [currentUser, isAppContextLoading, router, searchParams]);
+
+    useEffect(() => {
+        if (auth && step === 'details' && !window.recaptchaVerifier) {
             window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
                 'size': 'invisible',
                 'callback': () => {
@@ -66,7 +74,7 @@ export default function MobileAuthPage() {
                 }
             });
         }
-    }, [step]);
+    }, [step, auth]);
 
     const handleSendOtp = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -109,7 +117,9 @@ export default function MobileAuthPage() {
             if (window.recaptchaVerifier) {
                 window.recaptchaVerifier.render().then((widgetId) => {
                     // @ts-ignore
-                    grecaptcha.reset(widgetId);
+                    if (typeof grecaptcha !== 'undefined') {
+                        grecaptcha.reset(widgetId);
+                    }
                 });
             }
         } finally {
@@ -156,7 +166,7 @@ export default function MobileAuthPage() {
             const { user } = await signInAnonymously(auth);
 
             // Check if a profile exists, if not, create one.
-            const userRef = doc(db, "users", user.uid);
+            const userRef = doc(getDoc(auth.app).firestore, "users", user.uid);
             const userProfileSnap = await getDoc(userRef);
 
             if (!userProfileSnap.exists()) {
@@ -182,6 +192,14 @@ export default function MobileAuthPage() {
             setLoading(false);
         }
     };
+
+  if (isAppContextLoading || currentUser) {
+      return (
+          <div className="flex min-h-screen items-center justify-center">
+              <Loader2 className="h-10 w-10 animate-spin text-primary" />
+          </div>
+      );
+  }
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8 bg-background">
