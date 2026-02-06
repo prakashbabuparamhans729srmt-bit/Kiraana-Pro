@@ -9,8 +9,9 @@ import {
 } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { kiranaAssistant } from '@/ai/flows/kirana-assistant';
-import { useUser, useFirestore } from '@/firebase';
+import { useUser, useFirestore, useAuth } from '@/firebase';
 import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
+import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 
 
 // Types
@@ -83,7 +84,8 @@ interface AppContextType {
     sendMessage: (text: string) => Promise<void>;
     currentUser: AppUser | null;
     isAuthLoading: boolean;
-    createUserProfile: (uid: string, data: { name: string; state: string; phone: string; }) => Promise<void>;
+    createUserProfile: (uid: string, data: Partial<AppUser>) => Promise<void>;
+    signInWithGoogle: () => Promise<void>;
 }
 
 // Create Context
@@ -112,8 +114,37 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     
     const { user: firebaseUser, isUserLoading: isAuthLoading } = useUser();
     const db = useFirestore();
+    const auth = useAuth();
 
     const [currentUser, setCurrentUser] = useState<AppUser | null>(null);
+
+    const getUserProfile = async (uid: string) => {
+        if (!db) return null;
+        const docRef = doc(db, "users", uid);
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+            return docSnap.data() as Omit<AppUser, 'uid'>;
+        } else {
+            return null;
+        }
+    };
+    
+    const createUserProfile = async (uid: string, data: Partial<AppUser>) => {
+        if (!db) return;
+        const userRef = doc(db, 'users', uid);
+        // Use getDoc to check if the document exists
+        const userSnap = await getDoc(userRef);
+        if (!userSnap.exists()) {
+            const userProfile = {
+                name: data.name || 'नया उपयोगकर्ता',
+                phone: data.phone || null,
+                state: data.state || 'अज्ञात',
+                createdAt: serverTimestamp()
+            };
+            await setDoc(userRef, userProfile);
+            setCurrentUser({ uid, ...userProfile });
+        }
+    };
 
     useEffect(() => {
         const fetchUserProfile = async () => {
@@ -127,13 +158,10 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
                         state: userProfile.state,
                     });
                 } else {
-                    // This case can happen if user authenticated but profile creation failed.
-                    // For now, we'll set a partial user. A robust app might redirect to a profile completion page.
-                    setCurrentUser({
-                        uid: firebaseUser.uid,
+                    // If profile doesn't exist, create it from Firebase Auth info
+                    await createUserProfile(firebaseUser.uid, {
                         name: firebaseUser.displayName || 'नया उपयोगकर्ता',
-                        phone: firebaseUser.phoneNumber || '',
-                        state: '',
+                        phone: firebaseUser.phoneNumber || null,
                     });
                 }
             } else {
@@ -144,27 +172,28 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         if (!isAuthLoading) {
             fetchUserProfile();
         }
-    }, [firebaseUser, isAuthLoading]);
+    }, [firebaseUser, isAuthLoading, db]);
 
-    const getUserProfile = async (uid: string) => {
-        const docRef = doc(db, "users", uid);
-        const docSnap = await getDoc(docRef);
-        if (docSnap.exists()) {
-            return docSnap.data() as Omit<AppUser, 'uid'>;
-        } else {
-            return null;
+     const signInWithGoogle = async () => {
+        if (!auth) throw new Error("Firebase Auth not initialized");
+        const provider = new GoogleAuthProvider();
+        try {
+            const result = await signInWithPopup(auth, provider);
+            const user = result.user;
+            // Check if user profile exists, if not, create it
+            const userProfile = await getUserProfile(user.uid);
+            if (!userProfile) {
+                 await createUserProfile(user.uid, {
+                    name: user.displayName || 'नया उपयोगकर्ता',
+                    phone: user.phoneNumber,
+                });
+            }
+        } catch (error) {
+            console.error("Error during Google sign-in:", error);
+            throw error; // Re-throw to be caught by the UI
         }
     };
-    
-    const createUserProfile = async (uid: string, data: { name: string; state: string; phone: string; }) => {
-        const userRef = doc(db, 'users', uid);
-        const userProfile = {
-            ...data,
-            createdAt: serverTimestamp()
-        };
-        await setDoc(userRef, userProfile);
-        setCurrentUser({ uid, ...data });
-    };
+
 
     const addProduct = (product: Omit<InventoryItem, 'id' | 'imageId'>) => {
         const newProduct: InventoryItem = {
@@ -298,7 +327,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     return (
         <AppContext.Provider value={{ 
             inventory, customers, suppliers, orders, deliveries, addProduct, addCustomer, addSupplier, addOrder, updateInventoryStock, getProductById, messages, inputValue, loading, setInputValue, sendMessage,
-            currentUser, isAuthLoading, createUserProfile
+            currentUser, isAuthLoading, createUserProfile, signInWithGoogle
         }}>
             {children}
         </AppContext.Provider>

@@ -650,7 +650,8 @@
   "auth": {
     "providers": [
       "phone",
-      "anonymous"
+      "anonymous",
+      "google.com"
     ]
   },
   "firestore": {
@@ -1035,4 +1036,3 @@
     "reasoning": "The Firestore data structure is designed to support the Kiraana AI Pro application, focusing on authorization independence, clarity, and scalability. We leverage path-based ownership for user-specific data and denormalization for collaborative data access.  The design strictly adheres to Structural Segregation and Data Clarity principles. Path based ownership is used where a User has a 1:N relationship with an Entity. \n\nAuthorization Independence is achieved by using path-based ownership for `KiranaStore` and denormalizing ownership (or membership) information where needed.  For example, `Product` and `ProductCategory` entities are stored at the root level to allow global read access.  However, `Inventory` data, which is specific to a store, is nested under `/users/{userId}/kiranaStores/{kiranaStoreId}/inventory/{inventoryId}`, maintaining a clear ownership hierarchy and isolating authorization concerns to a single document read.\n\nQAPs (Queryability and Privacy) are addressed through structural segregation.  Private user data resides under `/users/{userId}`, ensuring only the user has access.  More public or shared data, like `Product` and `ProductCategory`, is placed at the root level, enabling efficient listing without complex filtering rules. The `Customer` and `Order` entities follow similar ownership patterns as `Inventory`, nested within the user's Kirana store to maintain privacy and control access based on the store owner.\n\nExplicit State Modeling is consistently applied using a single `status` field (where applicable) instead of relying on multiple booleans or timestamps. This helps enforce integrity and makes security rules more straightforward.\n\nThis structure minimizes the need for `get()` calls in Firestore security rules, enhancing atomic operations and simplifying debugging. The hierarchical structure for user-owned data, combined with denormalization where necessary, ensures robust and easily maintainable security rules."
   }
 }
-
