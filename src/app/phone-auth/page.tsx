@@ -65,42 +65,26 @@ export default function MobileAuthPage() {
             router.push(redirectUrl);
         }
     }, [currentUser, isAuthLoading, router, searchParams]);
-
-    // This effect sets up the reCAPTCHA verifier ONCE when auth is available.
-    // It does not depend on the 'step', so it persists.
+    
     useEffect(() => {
-      if (!auth) return;
+        if (!auth || window.recaptchaVerifier) return;
 
-      if (!window.recaptchaVerifier) {
-        // Ensure the container div exists and is only created once.
-        let recaptchaContainer = document.getElementById('recaptcha-container');
-        if (!recaptchaContainer) {
-            recaptchaContainer = document.createElement('div');
-            recaptchaContainer.id = 'recaptcha-container';
-            document.body.appendChild(recaptchaContainer);
-        }
-        
-        window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+        const verifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
             'size': 'invisible',
             'callback': (response: any) => {
-                // reCAPTCHA solved, you can proceed with phone number sign-in.
                 console.log("reCAPTCHA verified");
             },
             'expired-callback': () => {
-                // Response expired. Ask user to solve reCAPTCHA again.
-                 console.log("reCAPTCHA expired");
+                console.log("reCAPTCHA expired");
             }
         });
-      }
+        window.recaptchaVerifier = verifier;
 
-      // Cleanup on component unmount
-      return () => {
-          if (window.recaptchaVerifier) {
-              // This doesn't destroy the instance but clears the widget from the DOM
-              window.recaptchaVerifier.clear();
-          }
-      };
-    }, [auth]); // Only depends on auth
+        return () => {
+            verifier.clear();
+            window.recaptchaVerifier = undefined;
+        };
+    }, [auth]);
 
     const handleSendOtp = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -126,7 +110,7 @@ export default function MobileAuthPage() {
             const phoneNumber = `+91${mobile}`;
             const appVerifier = window.recaptchaVerifier;
             if (!appVerifier) {
-              throw new Error("reCAPTCHA verifier not initialized.");
+              throw new Error("reCAPTCHA verifier not initialized. Please wait a moment and try again.");
             }
             
             const confirmationResult = await signInWithPhoneNumber(auth, phoneNumber, appVerifier);
@@ -138,14 +122,17 @@ export default function MobileAuthPage() {
             });
         } catch (error) {
             console.error("OTP भेजने में त्रुटि:", error);
-            // Reset reCAPTCHA on error
-             if (window.grecaptcha && window.recaptchaVerifier) {
-                window.grecaptcha.reset(window.recaptchaVerifier.widgetId);
+            if (window.recaptchaVerifier) {
+                window.recaptchaVerifier.render().then((widgetId) => {
+                    if(window.grecaptcha) {
+                       window.grecaptcha.reset(widgetId);
+                    }
+                });
             }
             toast({
                 variant: 'destructive',
                 title: 'OTP भेजने में त्रुटि',
-                description: 'कृपया बाद में पुनः प्रयास करें या अपना मोबाइल नंबर जांचें। यह एक अस्थायी नेटवर्क समस्या भी हो सकती है।',
+                description: 'कृपया बाद में पुनः प्रयास करें। सुनिश्चित करें कि आपका Firebase प्रोजेक्ट सही ढंग से कॉन्फ़िगर किया गया है।',
             });
         } finally {
             setLoading(false);
@@ -196,7 +183,7 @@ export default function MobileAuthPage() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8 bg-background">
-      {/* Container is now created dynamically by useEffect, no need for it here in JSX */}
+      <div id="recaptcha-container" />
       <Card className="w-full max-w-sm mx-auto shadow-2xl relative">
         <Link href="/" passHref>
           <Button variant="ghost" size="icon" className="absolute top-4 left-4 text-muted-foreground hover:text-foreground z-10">
