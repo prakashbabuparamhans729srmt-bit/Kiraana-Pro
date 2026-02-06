@@ -67,19 +67,23 @@ export default function MobileAuthPage() {
     }, [currentUser, isAuthLoading, router, searchParams]);
 
     useEffect(() => {
-      if (!auth) return;
-      if (!window.recaptchaVerifier && recaptchaContainerRef.current) {
-          // Ensure the container is empty. This is important.
-          recaptchaContainerRef.current.innerHTML = '';
-          
-          const verifier = new RecaptchaVerifier(auth, recaptchaContainerRef.current, {
-              'size': 'invisible',
-              'callback': () => {
-                  // This callback is for when the reCAPTCHA is solved automatically.
-              }
-          });
-          window.recaptchaVerifier = verifier;
+      if (!auth || !recaptchaContainerRef.current) return;
+
+      // Defensive cleanup
+      if (window.recaptchaVerifier) {
+        window.recaptchaVerifier.clear();
+        window.recaptchaVerifier = undefined;
       }
+
+      recaptchaContainerRef.current.innerHTML = '';
+          
+      const verifier = new RecaptchaVerifier(auth, recaptchaContainerRef.current, {
+          'size': 'invisible',
+          'callback': () => {
+              // This callback is for when the reCAPTCHA is solved automatically.
+          }
+      });
+      window.recaptchaVerifier = verifier;
 
       // Cleanup function to clear the verifier when the component unmounts
       return () => {
