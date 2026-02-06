@@ -41,6 +41,7 @@ declare global {
     interface Window {
         recaptchaVerifier?: RecaptchaVerifier;
         confirmationResult?: ConfirmationResult;
+        grecaptcha?: any;
     }
 }
 
@@ -71,10 +72,23 @@ export default function MobileAuthPage() {
       if (!auth) return;
 
       if (!window.recaptchaVerifier) {
+        // Ensure the container div exists and is only created once.
+        let recaptchaContainer = document.getElementById('recaptcha-container');
+        if (!recaptchaContainer) {
+            recaptchaContainer = document.createElement('div');
+            recaptchaContainer.id = 'recaptcha-container';
+            document.body.appendChild(recaptchaContainer);
+        }
+        
         window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
             'size': 'invisible',
-            'callback': () => {
-                // This callback is executed when reCAPTCHA is solved automatically.
+            'callback': (response: any) => {
+                // reCAPTCHA solved, you can proceed with phone number sign-in.
+                console.log("reCAPTCHA verified");
+            },
+            'expired-callback': () => {
+                // Response expired. Ask user to solve reCAPTCHA again.
+                 console.log("reCAPTCHA expired");
             }
         });
       }
@@ -82,7 +96,7 @@ export default function MobileAuthPage() {
       // Cleanup on component unmount
       return () => {
           if (window.recaptchaVerifier) {
-              // This doesn't destroy the instance but clears the widget
+              // This doesn't destroy the instance but clears the widget from the DOM
               window.recaptchaVerifier.clear();
           }
       };
@@ -115,9 +129,6 @@ export default function MobileAuthPage() {
               throw new Error("reCAPTCHA verifier not initialized.");
             }
             
-            // Render reCAPTCHA if it's not already rendered
-            await appVerifier.render();
-
             const confirmationResult = await signInWithPhoneNumber(auth, phoneNumber, appVerifier);
             window.confirmationResult = confirmationResult;
             setStep('otp');
@@ -127,10 +138,14 @@ export default function MobileAuthPage() {
             });
         } catch (error) {
             console.error("OTP भेजने में त्रुटि:", error);
+            // Reset reCAPTCHA on error
+             if (window.grecaptcha && window.recaptchaVerifier) {
+                window.grecaptcha.reset(window.recaptchaVerifier.widgetId);
+            }
             toast({
                 variant: 'destructive',
                 title: 'OTP भेजने में त्रुटि',
-                description: 'कृपया बाद में पुनः प्रयास करें या अपना मोबाइल नंबर जांचें।',
+                description: 'कृपया बाद में पुनः प्रयास करें या अपना मोबाइल नंबर जांचें। यह एक अस्थायी नेटवर्क समस्या भी हो सकती है।',
             });
         } finally {
             setLoading(false);
@@ -166,6 +181,7 @@ export default function MobileAuthPage() {
                 title: "गलत OTP",
                 description: "दर्ज किया गया OTP गलत है। कृपया पुनः प्रयास करें।",
             });
+        } finally {
             setLoading(false);
         }
     };
@@ -180,7 +196,7 @@ export default function MobileAuthPage() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8 bg-background">
-      <div id="recaptcha-container"></div>
+      {/* Container is now created dynamically by useEffect, no need for it here in JSX */}
       <Card className="w-full max-w-sm mx-auto shadow-2xl relative">
         <Link href="/" passHref>
           <Button variant="ghost" size="icon" className="absolute top-4 left-4 text-muted-foreground hover:text-foreground z-10">
