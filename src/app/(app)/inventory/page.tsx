@@ -65,7 +65,7 @@ const getStatusBadge = (status: string) => {
       return (
         <Badge
           variant="secondary"
-          className="bg-green-500/10 text-green-500 border-green-500/20"
+          className="bg-blue-500/10 text-blue-500 border-blue-500/20"
         >
           <CheckCircle className="mr-1 h-3 w-3" />
           {status}

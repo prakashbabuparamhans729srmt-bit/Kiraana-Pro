@@ -115,7 +115,7 @@ export default function FinancePage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>अवधि</TableHead>
-                  <TableHead className="text-right text-green-500">
+                  <TableHead className="text-right text-blue-500">
                     आय
                   </TableHead>
                   <TableHead className="text-right text-red-500">
@@ -139,7 +139,7 @@ export default function FinancePage() {
               <TableFoot className="bg-muted/50">
                 <TableRow>
                   <TableHead>कुल</TableHead>
-                  <TableHead className="text-right font-bold font-mono text-green-500">
+                  <TableHead className="text-right font-bold font-mono text-blue-500">
                     +₹{dailyCashFlow.totalIncome.toLocaleString()}
                   </TableHead>
                   <TableHead className="text-right font-bold font-mono text-red-500">
@@ -187,7 +187,7 @@ export default function FinancePage() {
                         className={cn(
                           'text-xs flex items-center justify-end',
                           method.trendDirection === 'up'
-                            ? 'text-green-500'
+                            ? 'text-blue-500'
                             : 'text-red-500'
                         )}
                       >
@@ -284,7 +284,7 @@ export default function FinancePage() {
                         <TableCell>{new Date(tx.date).toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit'})}</TableCell>
                         <TableCell>ग्राहक: {tx.customer.name} (ID: ...{tx.id.slice(-4)})</TableCell>
                         <TableCell>बिक्री</TableCell>
-                        <TableCell className="text-right font-mono text-green-500">+₹{tx.total.toLocaleString()}</TableCell>
+                        <TableCell className="text-right font-mono text-blue-500">+₹{tx.total.toLocaleString()}</TableCell>
                     </TableRow>
                   ))
                 ) : (

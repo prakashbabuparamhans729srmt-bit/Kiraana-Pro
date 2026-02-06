@@ -51,7 +51,7 @@ export default function OrdersPage() {
                       <TableCell>{order.customer.name}</TableCell>
                       <TableCell>{new Date(order.date).toLocaleDateString('hi-IN')}</TableCell>
                       <TableCell>
-                        <Badge variant={order.status === 'Completed' ? 'secondary' : 'default'} className={order.status === 'Completed' ? "bg-green-500/10 text-green-500 border-green-500/20" : ""}>{order.status}</Badge>
+                        <Badge variant={order.status === 'Completed' ? 'secondary' : 'default'} className={order.status === 'Completed' ? "bg-blue-500/10 text-blue-500 border-blue-500/20" : ""}>{order.status}</Badge>
                       </TableCell>
                       <TableCell className="text-right font-bold">₹{order.total.toFixed(2)}</TableCell>
                     </TableRow>

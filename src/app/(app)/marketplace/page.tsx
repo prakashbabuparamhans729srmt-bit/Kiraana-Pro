@@ -97,7 +97,7 @@ export default function MarketplacePage() {
                     <CardContent className="flex-grow space-y-4">
                         <div className="flex justify-between items-center text-sm p-3 bg-muted/50 rounded-lg">
                            <span className="text-muted-foreground">स्टेटस:</span>
-                            <Badge variant={integration.live ? 'secondary' : 'destructive'} className={integration.live ? "bg-green-500/10 text-green-500 border-green-500/20" : ""}>
+                            <Badge variant={integration.live ? 'secondary' : 'destructive'} className={integration.live ? "bg-blue-500/10 text-blue-500 border-blue-500/20" : ""}>
                                 {integration.live ? <Power className="mr-1 h-3 w-3"/> : <PowerOff className="mr-1 h-3 w-3"/>}
                                 {integration.live ? 'लाइव' : 'ऑफलाइन'}
                             </Badge>

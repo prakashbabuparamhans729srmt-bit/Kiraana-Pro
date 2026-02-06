@@ -126,7 +126,7 @@ export default function MultiStorePage() {
                         <TableCell className="font-medium">{store.name}</TableCell>
                         <TableCell>{store.location}</TableCell>
                         <TableCell>
-                            <Badge variant={store.status === "Online" ? "secondary" : "destructive"} className={store.status === "Online" ? "bg-green-500/10 text-green-500 border-green-500/20" : ""}>
+                            <Badge variant={store.status === "Online" ? "secondary" : "destructive"} className={store.status === "Online" ? "bg-blue-500/10 text-blue-500 border-blue-500/20" : ""}>
                                 {store.status === "Online" ? <Wifi className="mr-2 h-4 w-4"/> : <WifiOff className="mr-2 h-4 w-4"/>}
                                 {store.status}
                             </Badge>

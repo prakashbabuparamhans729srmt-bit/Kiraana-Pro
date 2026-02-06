@@ -54,7 +54,7 @@ const getSegmentBadge = (segment: string) => {
       return (
         <Badge
           variant="secondary"
-          className="bg-green-500/10 text-green-400 border-green-500/20"
+          className="bg-blue-500/10 text-blue-500 border-blue-500/20"
         >
           {segment}
         </Badge>

@@ -19,14 +19,15 @@ import {
 import { CounterIcon, EntranceIcon, UPIIcon } from '@/components/icons';
 import { checkSystemHealth, type SystemHealthStatus } from '@/ai/flows/check-system-health';
 import { Skeleton } from '@/components/ui/skeleton';
+import { cn } from '@/lib/utils';
 
 const getSystemIcon = (name: string, status: string) => {
     const props = {
-        className: `w-5 h-5 transition-colors ${
-            status === 'ok' ? 'text-green-500' :
+        className: cn('w-5 h-5 transition-colors',
+            status === 'ok' ? 'text-blue-500' :
             status === 'warning' ? 'text-accent' :
             status === 'critical' ? 'text-red-500' : 'text-muted-foreground'
-        }`
+        )
     };
 
     switch (name) {
@@ -89,7 +90,11 @@ const SystemHealthWidget = () => {
                     {getSystemIcon(item.name, item.status)}
                     <span className="font-medium">{item.name}</span>
                 </div>
-                <span className={`font-semibold transition-colors ${item.status === 'ok' ? 'text-green-500' : item.status === 'warning' ? 'text-accent' : 'text-red-500'}`}>
+                <span className={cn('font-semibold transition-colors',
+                    item.status === 'ok' ? 'text-blue-500' : 
+                    item.status === 'warning' ? 'text-accent' : 
+                    'text-red-500'
+                )}>
                     {item.message}
                 </span>
                 </li>

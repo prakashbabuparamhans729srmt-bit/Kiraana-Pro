@@ -22,7 +22,7 @@ const getStatusBadge = (status: 'Pending' | 'Out for Delivery' | 'Delivered') =>
       );
     case 'Out for Delivery':
       return (
-        <Badge variant="default" className="bg-blue-500/80 text-white">
+        <Badge variant="default" className="bg-secondary text-secondary-foreground">
           {status}
         </Badge>
       );
@@ -30,7 +30,7 @@ const getStatusBadge = (status: 'Pending' | 'Out for Delivery' | 'Delivered') =>
        return (
         <Badge
           variant="secondary"
-          className="bg-green-500/10 text-green-500 border-green-500/20"
+          className="bg-blue-500/10 text-blue-500 border-blue-500/20"
         >
           {status}
         </Badge>

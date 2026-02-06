@@ -452,7 +452,7 @@ export default function BillingPage() {
                     <span>₹{subtotal.toFixed(2)}</span>
                   </div>
                   {discount > 0 && (
-                    <div className="flex justify-between text-green-500">
+                    <div className="flex justify-between text-blue-500">
                       <span>VIP डिस्काउंट (5%)</span>
                       <span>-₹{discount.toFixed(2)}</span>
                     </div>
@@ -527,7 +527,7 @@ export default function BillingPage() {
                   </Button>
                   <Button
                     variant="secondary"
-                    className="bg-green-500/80 hover:bg-green-500/90 text-white"
+                    className="bg-blue-500/80 hover:bg-blue-500/90 text-white"
                     onClick={() =>
                       toast({
                         title: 'WhatsApp पर भेजें',

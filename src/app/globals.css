@@ -10,8 +10,8 @@
     --card-foreground: 210 20% 98%;
     --popover: 220 13% 10%;
     --popover-foreground: 210 20% 98%;
-    --primary: 142 71% 45%; /* #22C55E Fresh Green */
-    --primary-foreground: 210 20% 98%;
+    --primary: 210 20% 98%; /* Changed from green to white */
+    --primary-foreground: 220 13% 10%; /* Changed for contrast */
     --secondary: 221 83% 53%; /* #3B82F6 Trust Blue */
     --secondary-foreground: 210 20% 98%;
     --muted: 215 14% 34%;
@@ -22,26 +22,26 @@
     --destructive-foreground: 0 0% 98%;
     --border: 215 14% 24%;
     --input: 215 14% 24%;
-    --ring: 142 71% 45%;
-    --chart-1: 142 71% 45%;
-    --chart-2: 142 61% 45%;
-    --chart-3: 142 51% 45%;
-    --chart-4: 142 41% 45%;
-    --chart-5: 142 31% 45%;
+    --ring: 210 20% 98%; /* Changed from green to white */
+    --chart-1: 210 20% 98%;
+    --chart-2: 210 20% 85%;
+    --chart-3: 210 20% 75%;
+    --chart-4: 210 20% 65%;
+    --chart-5: 210 20% 55%;
 
     --radius: 1rem;
 
     --sidebar-background: 220 13% 10%;
     --sidebar-foreground: 210 20% 98%;
-    --sidebar-primary: 142 71% 45%;
-    --sidebar-primary-foreground: 210 20% 98%;
+    --sidebar-primary: 210 20% 98%; /* Changed from green to white */
+    --sidebar-primary-foreground: 220 13% 10%; /* Changed for contrast */
     --sidebar-accent: 215 14% 34%;
     --sidebar-accent-foreground: 210 20% 98%;
     --sidebar-border: 215 14% 24%;
-    --sidebar-ring: 142 71% 45%;
+    --sidebar-ring: 210 20% 98%; /* Changed from green to white */
     
-    --fresh: 165 77% 40%; /* #10B981 Mint Green */
-    --grocery: 81 70% 44%; /* #84CC16 Lime Green */
+    --fresh: 210 20% 98%; /* Changed from green to white */
+    --grocery: 210 20% 98%; /* Changed from green to white */
     --dairy: 45 93% 89%; /* #FEF3C7 Cream White */
     --spices: 0 72% 51%; /* #DC2626 Spice Red */
     --beverages: 224 76% 48%; /* #1D4ED8 Beverage Blue */
@@ -55,8 +55,8 @@
     --card-foreground: 210 20% 98%;
     --popover: 220 13% 10%;
     --popover-foreground: 210 20% 98%;
-    --primary: 142 71% 45%; /* #22C55E Fresh Green */
-    --primary-foreground: 210 20% 98%;
+    --primary: 210 20% 98%; /* Changed from green to white */
+    --primary-foreground: 220 13% 10%; /* Changed for contrast */
     --secondary: 221 83% 53%; /* #3B82F6 Trust Blue */
     --secondary-foreground: 210 20% 98%;
     --muted: 215 14% 34%;
@@ -67,26 +67,26 @@
     --destructive-foreground: 0 0% 98%;
     --border: 215 14% 24%;
     --input: 215 14% 24%;
-    --ring: 142 71% 45%;
-    --chart-1: 142 71% 45%;
-    --chart-2: 142 61% 45%;
-    --chart-3: 142 51% 45%;
-    --chart-4: 142 41% 45%;
-    --chart-5: 142 31% 45%;
+    --ring: 210 20% 98%; /* Changed from green to white */
+    --chart-1: 210 20% 98%;
+    --chart-2: 210 20% 85%;
+    --chart-3: 210 20% 75%;
+    --chart-4: 210 20% 65%;
+    --chart-5: 210 20% 55%;
 
     --radius: 1rem;
 
     --sidebar-background: 220 13% 10%;
     --sidebar-foreground: 210 20% 98%;
-    --sidebar-primary: 142 71% 45%;
-    --sidebar-primary-foreground: 210 20% 98%;
+    --sidebar-primary: 210 20% 98%; /* Changed from green to white */
+    --sidebar-primary-foreground: 220 13% 10%; /* Changed for contrast */
     --sidebar-accent: 215 14% 34%;
     --sidebar-accent-foreground: 210 20% 98%;
     --sidebar-border: 215 14% 24%;
-    --sidebar-ring: 142 71% 45%;
+    --sidebar-ring: 210 20% 98%; /* Changed from green to white */
 
-    --fresh: 165 77% 40%; /* #10B981 Mint Green */
-    --grocery: 81 70% 44%; /* #84CC16 Lime Green */
+    --fresh: 210 20% 98%; /* Changed from green to white */
+    --grocery: 210 20% 98%; /* Changed from green to white */
     --dairy: 45 93% 89%; /* #FEF3C7 Cream White */
     --spices: 0 72% 51%; /* #DC2626 Spice Red */
     --beverages: 224 76% 48%; /* #1D4ED8 Beverage Blue */
@@ -100,7 +100,7 @@
     --card-foreground: 220 13% 10%;
     --popover: 0 0% 100%;
     --popover-foreground: 220 13% 10%;
-    --primary: 142 71% 45%;
+    --primary: 220 13% 10%; /* Changed from green to black */
     --primary-foreground: 210 20% 98%;
     --secondary: 221 83% 53%;
     --secondary-foreground: 210 20% 98%;
@@ -112,23 +112,23 @@
     --destructive-foreground: 0 0% 98%;
     --border: 210 20% 90%;
     --input: 210 20% 90%;
-    --ring: 142 71% 45%;
-    --chart-1: 142 71% 45%;
-    --chart-2: 142 61% 45%;
-    --chart-3: 142 51% 45%;
-    --chart-4: 142 41% 45%;
-    --chart-5: 142 31% 45%;
+    --ring: 220 13% 10%; /* Changed from green to black */
+    --chart-1: 220 13% 20%;
+    --chart-2: 220 13% 30%;
+    --chart-3: 220 13% 40%;
+    --chart-4: 220 13% 50%;
+    --chart-5: 220 13% 60%;
     --radius: 1rem;
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 220 13% 10%;
-    --sidebar-primary: 142 71% 45%;
+    --sidebar-primary: 220 13% 10%; /* Changed from green to black */
     --sidebar-primary-foreground: 210 20% 98%;
     --sidebar-accent: 210 20% 96.1%;
     --sidebar-accent-foreground: 220 13% 10%;
     --sidebar-border: 210 20% 90%;
-    --sidebar-ring: 142 71% 45%;
-    --fresh: 165 77% 40%;
-    --grocery: 81 70% 44%;
+    --sidebar-ring: 220 13% 10%; /* Changed from green to black */
+    --fresh: 220 13% 10%; /* Changed from green to black */
+    --grocery: 220 13% 10%; /* Changed from green to black */
     --dairy: 45 93% 89%;
     --spices: 0 72% 51%;
     --beverages: 224 76% 48%;
@@ -171,17 +171,17 @@
     position: absolute;
     width: 100%;
     height: 2px;
-    background: #22C55E;
-    box-shadow: 0 0 10px #22C55E;
+    background: hsl(var(--primary));
+    box-shadow: 0 0 10px hsl(var(--primary));
     animation: scan 2s linear infinite;
   }
 
   .low-stock {
-    animation: pulse-green 2s infinite;
+    animation: pulse-amber 2s infinite;
   }
 
   .express-mode {
-    background: linear-gradient(90deg, #22C55E, #3B82F6, #22C55E);
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--primary)));
     background-size: 200% 200%;
     animation: express-mode 2s ease infinite;
   }
@@ -189,7 +189,7 @@
   .express-mode-border {
     border: 2px solid;
     border-image-slice: 1;
-    border-image-source: linear-gradient(to right, #22C55E, #3B82F6, #22C55E);
+    border-image-source: linear-gradient(to right, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--primary)));
   }
 
   /* Bottom Action Bar for Mobile */
@@ -264,7 +264,7 @@
   }
 }
 
-@keyframes pulse-green {
+@keyframes pulse-amber {
   0%,
   100% {
     box-shadow: 0 0 0 0 hsl(var(--accent) / 0.7);
