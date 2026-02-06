@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -22,9 +22,17 @@ import { useAppContext } from '@/lib/app-provider';
 
 export default function LoginPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { toast } = useToast();
-  const { signInWithGoogle, isAuthLoading } = useAppContext();
+  const { signInWithGoogle, isAuthLoading, currentUser } = useAppContext();
   const [loading, setLoading] = useState<'google' | 'email' | null>(null);
+
+  useEffect(() => {
+    if (!isAuthLoading && currentUser) {
+      const redirectUrl = searchParams.get('redirect') || '/dashboard';
+      router.push(redirectUrl);
+    }
+  }, [currentUser, isAuthLoading, router, searchParams]);
 
   const handleGoogleSignIn = async () => {
     setLoading('google');
@@ -59,6 +67,14 @@ export default function LoginPage() {
       });
       setLoading(null);
     }, 1000);
+  }
+
+  if (isAuthLoading || currentUser) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <Loader2 className="h-10 w-10 animate-spin text-primary" />
+      </div>
+    );
   }
 
   return (

@@ -10,10 +10,32 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import AppLogo from '@/components/common/AppLogo';
-import { Smartphone, Mail } from 'lucide-react';
+import { Smartphone, Mail, Loader2 } from 'lucide-react';
 import { GoogleIcon } from '@/components/icons/GoogleIcon';
+import { useEffect } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useAppContext } from '@/lib/app-provider';
+
 
 export default function WelcomePage() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const { currentUser, isAuthLoading } = useAppContext();
+
+  useEffect(() => {
+    if (!isAuthLoading && currentUser) {
+      const redirectUrl = searchParams.get('redirect') || '/dashboard';
+      router.push(redirectUrl);
+    }
+  }, [currentUser, isAuthLoading, router, searchParams]);
+
+  if (isAuthLoading || currentUser) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <Loader2 className="h-10 w-10 animate-spin text-primary" />
+      </div>
+    );
+  }
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8 bg-background">
