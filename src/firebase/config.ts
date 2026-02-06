@@ -1,11 +1,10 @@
 // Get this config from your Firebase project settings
 // IMPORTANT: Replace the placeholder values with your actual Firebase config.
 export const firebaseConfig = {
-  apiKey: "AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXXX",
-  authDomain: "your-project-id.firebaseapp.com",
-  projectId: "your-project-id",
-  storageBucket: "your-project-id.appspot.com",
-  messagingSenderId: "123456789012",
-  appId: "1:123456789012:web:xxxxxxxxxxxxxxxxxxxxxx",
-  measurementId: "G-XXXXXXXXXX"
+  "projectId": "studio-1374544602-b6d60",
+  "appId": "1:221043046325:web:3347254336ae1bd3374bfc",
+  "apiKey": "AIzaSyA2apwcw8LFfeu1UBwF8Mouccu1L26p7qw",
+  "authDomain": "studio-1374544602-b6d60.firebaseapp.com",
+  "measurementId": "",
+  "messagingSenderId": "221043046325"
 };
