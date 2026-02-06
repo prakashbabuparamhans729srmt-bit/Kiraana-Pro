@@ -67,7 +67,13 @@ export default function MobileAuthPage() {
     }, [currentUser, isAuthLoading, router, searchParams]);
     
     useEffect(() => {
-        if (!auth || window.recaptchaVerifier) return;
+        if (!auth) return;
+
+        // This check prevents re-creating the verifier on every render
+        // or during HMR in development.
+        if (window.recaptchaVerifier) {
+            return;
+        }
 
         const verifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
             'size': 'invisible',
@@ -75,14 +81,16 @@ export default function MobileAuthPage() {
                 console.log("reCAPTCHA verified");
             },
             'expired-callback': () => {
-                console.log("reCAPTCHA expired");
+                console.log("reCAPTCHA expired.");
             }
         });
         window.recaptchaVerifier = verifier;
 
         return () => {
-            verifier.clear();
-            window.recaptchaVerifier = undefined;
+            if (window.recaptchaVerifier) {
+                window.recaptchaVerifier.clear();
+                window.recaptchaVerifier = undefined;
+            }
         };
     }, [auth]);
 
@@ -122,11 +130,11 @@ export default function MobileAuthPage() {
             });
         } catch (error) {
             console.error("OTP भेजने में त्रुटि:", error);
-            if (window.recaptchaVerifier) {
+            if (window.grecaptcha && window.recaptchaVerifier) {
                 window.recaptchaVerifier.render().then((widgetId) => {
-                    if(window.grecaptcha) {
+                   if(window.grecaptcha) {
                        window.grecaptcha.reset(widgetId);
-                    }
+                   }
                 });
             }
             toast({
