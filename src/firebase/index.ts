@@ -40,6 +40,10 @@ export function getSdks(firebaseApp: FirebaseApp) {
   };
 }
 
+const services = initializeFirebase();
+export const auth = services.auth;
+export const db = services.firestore;
+
 export * from './provider';
 export * from './client-provider';
 export * from './firestore/use-collection';
