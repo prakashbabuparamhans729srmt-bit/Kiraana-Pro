@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -57,7 +57,6 @@ export default function MobileAuthPage() {
     const [otp, setOtp] = useState('');
     const [loading, setLoading] = useState(false);
     const { toast } = useToast();
-    const recaptchaContainerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         if (!isAuthLoading && currentUser) {
@@ -67,32 +66,30 @@ export default function MobileAuthPage() {
     }, [currentUser, isAuthLoading, router, searchParams]);
 
     useEffect(() => {
-      if (!auth || !recaptchaContainerRef.current) return;
+      // We only want to create the verifier when the user is on the details step
+      if (!auth || step !== 'details') return;
 
-      // Defensive cleanup
+      // Clean up any existing verifier
       if (window.recaptchaVerifier) {
-        window.recaptchaVerifier.clear();
-        window.recaptchaVerifier = undefined;
+          window.recaptchaVerifier.clear();
+          window.recaptchaVerifier = undefined;
       }
-
-      recaptchaContainerRef.current.innerHTML = '';
-          
-      const verifier = new RecaptchaVerifier(auth, recaptchaContainerRef.current, {
+      
+      const verifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
           'size': 'invisible',
           'callback': () => {
-              // This callback is for when the reCAPTCHA is solved automatically.
+              // This callback is executed when reCAPTCHA is solved automatically.
           }
       });
       window.recaptchaVerifier = verifier;
 
-      // Cleanup function to clear the verifier when the component unmounts
+      // Cleanup function to clear the verifier when the component unmounts or step changes
       return () => {
           if (window.recaptchaVerifier) {
               window.recaptchaVerifier.clear();
-              window.recaptchaVerifier = undefined;
           }
       };
-    }, [auth]);
+    }, [auth, step]);
 
     const handleSendOtp = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -116,7 +113,10 @@ export default function MobileAuthPage() {
         setLoading(true);
         try {
             const phoneNumber = `+91${mobile}`;
-            const appVerifier = window.recaptchaVerifier!;
+            const appVerifier = window.recaptchaVerifier;
+            if (!appVerifier) {
+              throw new Error("reCAPTCHA verifier not initialized.");
+            }
             const confirmationResult = await signInWithPhoneNumber(auth, phoneNumber, appVerifier);
             window.confirmationResult = confirmationResult;
             setStep('otp');
@@ -132,6 +132,7 @@ export default function MobileAuthPage() {
                 description: 'कृपया बाद में पुनः प्रयास करें या अपना मोबाइल नंबर जांचें।',
             });
              if (window.recaptchaVerifier) {
+                // This will reset the reCAPTCHA widget if it was rendered
                 window.recaptchaVerifier.render().then((widgetId) => {
                     if (typeof (window as any).grecaptcha !== 'undefined') {
                         (window as any).grecaptcha.reset(widgetId);
@@ -186,7 +187,7 @@ export default function MobileAuthPage() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8 bg-background">
-      <div ref={recaptchaContainerRef}></div>
+      <div id="recaptcha-container"></div>
       <Card className="w-full max-w-sm mx-auto shadow-2xl relative">
         <Link href="/" passHref>
           <Button variant="ghost" size="icon" className="absolute top-4 left-4 text-muted-foreground hover:text-foreground z-10">
