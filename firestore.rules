@@ -1,279 +1,144 @@
 /**
- * Core Philosophy: This ruleset enforces a strict, store-centric security model. All data is partitioned by a `storeProfileId`. A user's access to any store-related data is determined by their corresponding user profile document in the `/users` collection, which explicitly links them to a single store.
+ * Core Philosophy: This ruleset enforces a strict user-ownership model. All user-generated data,
+ * including stores, products, and customers, is nested within a private user-specific data tree.
+ * Access to any document within this tree is granted exclusively to the authenticated user who owns it.
+ * This ensures strong data isolation and privacy by default.
  *
- * Data Structure: The database is organized into two main top-level collections: `/users` and `/storeProfiles`. The `/users` collection holds user-specific data, including their assigned `storeProfileId`. All business data (products, orders, customers, etc.) is nested within subcollections under `/storeProfiles/{storeProfileId}`. This hierarchical structure ensures that data is naturally siloed per store.
+ * Data Structure: The data is hierarchically organized under the `/users/{userId}` path, where `userId`
+ * corresponds to the Firebase Authentication UID. This structure allows for simple and performant
+ * security rules that grant access based on the path itself. A separate top-level collection,
+ * `/kiranaProPremiumPlans`, holds public, read-only application configuration data.
  *
  * Key Security Decisions:
- * - Access is NOT granted by document ownership, but by membership in a store. A single `get()` call to the user's profile document (`/users/{request.auth.uid}`) is used to verify their store association for all subsequent operations on store-specific data.
- * - There are no global roles (e.g., admin). Access is always scoped to the store a user belongs to.
- * - Listing documents is only permitted within the context of a store the user is a member of. Public listing of any data is disabled.
- * - Creation of new data within a store's subcollection requires the incoming document to contain a `storeProfileId` that matches the path, ensuring relational integrity.
+ * - Default Deny: All paths are closed by default. Access is granted explicitly.
+ * - Strict Ownership: A user can only access data under their own `/users/{userId}` path. There is no
+ *   concept of shared or collaborative data access in this model.
+ * - No User Listing: It is forbidden to query the top-level `/users` collection to prevent malicious
+ *   actors from enumerating all application users.
+ * - Public Read-Only Data: The `/kiranaProPremiumPlans` collection is readable by anyone (including
+ *   unauthenticated users) but is not writable from the client, protecting it from modification.
  *
- * Denormalization for Authorization: The core authorization mechanism relies on the `storeProfileId` field being denormalized onto each user's document in the `/users` collection. This allows a single, fast lookup to determine which store's data tree a user is authorized to access, avoiding complex queries or joins within the security rules.
+ * Denormalization for Authorization: To ensure fast and simple authorization checks, rules rely on
+ * path-based ownership. Furthermore, rules enforce that documents contain fields that link them back to
+ * their owners or parent documents (e.g., a KiranaStore must have an `ownerId`, and a Product must have
+ * a `storeId`). This creates verifiable relational integrity without needing costly cross-document `get()` calls.
  *
- * Structural Segregation: The separation of `/users` and `/storeProfiles` as top-level collections creates a clear boundary between user identity/authentication data and business operational data. This improves security and clarity.
+ * Structural Segregation: The ruleset leverages structural segregation by separating user-private data
+ * (`/users/{userId}`) from public configuration data (`/kiranaProPremiumPlans`). This separation
+ * simplifies rule logic and improves query performance and security.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper Functions for Reusable Logic
-
-    /**
-     * Checks if the user is authenticated.
-     */
+    // Helper functions for reusable logic
     function isSignedIn() {
       return request.auth != null;
     }
 
-    /**
-     * Checks if the authenticated user's UID matches the provided userId.
-     * This is the foundation for user-owned data patterns.
-     */
     function isOwner(userId) {
       return isSignedIn() && request.auth.uid == userId;
     }
 
-    /**
-     * Checks if a document currently exists in Firestore.
-     * CRITICAL: Must be used for all update and delete operations.
-     */
-    function isExistingDoc() {
-      return resource != null;
+    // Ensures a document exists before allowing an update or delete
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    // Validation function for UserProfile creation.
+    // Prototyping Mode: Only validates relational integrity, not the full schema.
+    function isValidNewUserProfile(userId) {
+      return request.resource.data.id == userId;
+    }
+    
+    // Validation function for UserProfile update.
+    // Ensures the primary key `id` is immutable.
+    function isImmutableUserId() {
+      return request.resource.data.id == resource.data.id;
+    }
+    
+    // Validation function for KiranaStore creation.
+    // Enforces that the new store is correctly linked to its owner.
+    function isValidNewKiranaStore(userId) {
+      return request.resource.data.ownerId == userId;
+    }
+
+    // Validation function for KiranaStore update.
+    // Ensures the ownership link (`ownerId`) is immutable.
+    function isImmutableStoreOwner() {
+      return request.resource.data.ownerId == resource.data.ownerId;
+    }
+    
+    // Validation function for any document created within a kiranaStore subcollection.
+    // Enforces that the new document is correctly linked to its parent store.
+    function isValidNewStoreSubdocument(kiranaStoreId) {
+      return request.resource.data.storeId == kiranaStoreId;
+    }
+
+    // Validation function for any document updated within a kiranaStore subcollection.
+    // Ensures the parent store link (`storeId`) is immutable.
+    function isImmutableStoreId() {
+      return request.resource.data.storeId == resource.data.storeId;
     }
 
     /**
-     * Retrieves the `storeProfileId` from the currently authenticated user's profile document.
-     * This is the central function for determining a user's store affiliation.
-     */
-    function getAssociatedStoreId() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.storeProfileId;
-    }
-
-    /**
-     * Checks if the authenticated user is a member of the specified store.
-     * This is the primary authorization check for all store-related data.
-     */
-    function isStoreMember(storeProfileId) {
-      return isSignedIn() && getAssociatedStoreId() == storeProfileId;
-    }
-
-    /**
-     * A composite helper for update/delete operations on store-specific data.
-     * It ensures the user is a member of the store AND the document exists.
-     */
-    function isExistingStoreMember(storeProfileId) {
-      return isStoreMember(storeProfileId) && isExistingDoc();
-    }
-
-    /**
-     * @description Rules for user profiles. Users can only manage their own profile.
+     * @description Secures a user's own profile document.
      * @path /users/{userId}
-     * @allow (create) An authenticated user creating their own profile document.
-     * @deny (create) A user trying to create a profile for someone else.
-     * @principle Restricts access to a user's own data tree.
+     * @allow (create) An authenticated user creating their own profile document (e.g., on signup).
+     * @deny (list) Any user attempting to list all documents in the `/users` collection.
+     * @principle Restricts access to a user's own data tree and prevents user enumeration.
      */
     match /users/{userId} {
       allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isOwner(userId) && request.resource.data.id == userId;
-      allow update: if isOwner(userId) && isExistingDoc() && request.resource.data.id == resource.data.id && request.resource.data.storeProfileId == resource.data.storeProfileId;
-      allow delete: if isOwner(userId) && isExistingDoc();
+      allow list: if false; // CRITICAL: Prevents listing all users.
+      allow create: if isOwner(userId) && isValidNewUserProfile(userId);
+      allow update: if isExistingOwner(userId) && isImmutableUserId();
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description Secures the user's collection of Kirana stores.
+       * @path /users/{userId}/kiranaStores/{kiranaStoreId}
+       * @allow (read, write) The owner of the user tree accessing their own stores.
+       * @deny (read, write) Any other user trying to access this user's stores.
+       * @principle Enforces strict data ownership within a user's private data tree.
+       */
+      match /kiranaStores/{kiranaStoreId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidNewKiranaStore(userId);
+        allow update: if isExistingOwner(userId) && isImmutableStoreOwner();
+        allow delete: if isExistingOwner(userId);
+
+        /**
+         * @description Secures all subcollections within a Kirana store using a recursive wildcard.
+         * @path /users/{userId}/kiranaStores/{kiranaStoreId}/{subcollection}/{docId}
+         * @allow (read, write) The store owner accessing any document within their store's data hierarchy.
+         * @deny (read, write) Another user attempting to access documents in someone else's store.
+         * @principle Inherits ownership from the top-level user path for all nested data.
+         */
+        match /{subcollection}/{docId=**} {
+            allow get: if isOwner(userId);
+            allow list: if isOwner(userId);
+            allow create: if isOwner(userId) && isValidNewStoreSubdocument(kiranaStoreId);
+            allow update: if isExistingOwner(userId) && isImmutableStoreId();
+            allow delete: if isExistingOwner(userId);
+        }
+      }
     }
 
     /**
-     * @description Rules for the main store profile document.
-     * @path /storeProfiles/{storeProfileId}
-     * @allow (get) An authenticated user who is a member of this store reading its profile.
-     * @deny (get) A user from another store trying to read this store's profile.
-     * @principle Enforces store membership for all access.
+     * @description Provides public, read-only access to premium plan information.
+     * @path /kiranaProPremiumPlans/{kiranaProPremiumId}
+     * @allow (get, list) Any user, including unauthenticated ones, reading plan details.
+     * @deny (create, update, delete) Any client trying to modify the plan data.
+     * @principle Protects critical application configuration data by making it read-only for clients.
      */
-    match /storeProfiles/{storeProfileId} {
-      allow get: if isStoreMember(storeProfileId);
-      allow list: if false; // Listing all stores is not allowed.
-      allow create: if isStoreMember(storeProfileId) && request.resource.data.id == storeProfileId;
-      allow update: if isExistingStoreMember(storeProfileId);
-      allow delete: if isExistingStoreMember(storeProfileId);
-
-      /**
-       * @description Rules for products within a store.
-       * @path /storeProfiles/{storeProfileId}/products/{productId}
-       * @allow (create) A store member adding a new product to their own store.
-       * @deny (create) A store member trying to add a product to a different store.
-       * @principle Enforces store membership and relational integrity.
-       */
-      match /products/{productId} {
-        allow get: if isStoreMember(storeProfileId);
-        allow list: if isStoreMember(storeProfileId);
-        allow create: if isStoreMember(storeProfileId) && request.resource.data.id == productId;
-        allow update: if isExistingStoreMember(storeProfileId);
-        allow delete: if isExistingStoreMember(storeProfileId);
-      }
-
-      /**
-       * @description Rules for inventory records within a store.
-       * @path /storeProfiles/{storeProfileId}/inventories/{inventoryId}
-       * @allow (list) A store member listing inventory for their own store.
-       * @deny (list) An unauthenticated user trying to list inventory.
-       * @principle Enforces store membership and relational integrity.
-       */
-      match /inventories/{inventoryId} {
-        allow get: if isStoreMember(storeProfileId);
-        allow list: if isStoreMember(storeProfileId);
-        allow create: if isStoreMember(storeProfileId) && request.resource.data.storeProfileId == storeProfileId;
-        allow update: if isExistingStoreMember(storeProfileId) && request.resource.data.storeProfileId == resource.data.storeProfileId;
-        allow delete: if isExistingStoreMember(storeProfileId);
-      }
-
-      /**
-       * @description Rules for shelves within a store.
-       * @path /storeProfiles/{storeProfileId}/shelves/{shelfId}
-       * @allow (update) A store member updating shelf information in their own store.
-       * @deny (update) A user from another store trying to modify shelf data.
-       * @principle Enforces store membership and relational integrity.
-       */
-      match /shelves/{shelfId} {
-        allow get: if isStoreMember(storeProfileId);
-        allow list: if isStoreMember(storeProfileId);
-        allow create: if isStoreMember(storeProfileId) && request.resource.data.storeProfileId == storeProfileId;
-        allow update: if isExistingStoreMember(storeProfileId) && request.resource.data.storeProfileId == resource.data.storeProfileId;
-        allow delete: if isExistingStoreMember(storeProfileId);
-      }
-
-      /**
-       * @description Rules for temperature logs within a store.
-       * @path /storeProfiles/{storeProfileId}/temperatureLogs/{temperatureLogId}
-       * @allow (create) A store member creating a new temperature log entry.
-       * @deny (delete) A member of a different store trying to delete a log.
-       * @principle Enforces store membership and relational integrity.
-       */
-      match /temperatureLogs/{temperatureLogId} {
-        allow get: if isStoreMember(storeProfileId);
-        allow list: if isStoreMember(storeProfileId);
-        allow create: if isStoreMember(storeProfileId) && request.resource.data.storeProfileId == storeProfileId;
-        allow update: if isExistingStoreMember(storeProfileId) && request.resource.data.storeProfileId == resource.data.storeProfileId;
-        allow delete: if isExistingStoreMember(storeProfileId);
-      }
-
-      /**
-       * @description Rules for purchase orders within a store.
-       * @path /storeProfiles/{storeProfileId}/purchaseOrders/{purchaseOrderId}
-       * @allow (get) A store member reading a purchase order from their store.
-       * @deny (get) An anonymous user trying to read a purchase order.
-       * @principle Enforces store membership and relational integrity.
-       */
-      match /purchaseOrders/{purchaseOrderId} {
-        allow get: if isStoreMember(storeProfileId);
-        allow list: if isStoreMember(storeProfileId);
-        allow create: if isStoreMember(storeProfileId) && request.resource.data.storeProfileId == storeProfileId;
-        allow update: if isExistingStoreMember(storeProfileId) && request.resource.data.storeProfileId == resource.data.storeProfileId;
-        allow delete: if isExistingStoreMember(storeProfileId);
-      }
-
-      /**
-       * @description Rules for fleet vehicles within a store.
-       * @path /storeProfiles/{storeProfileId}/fleetVehicles/{fleetVehicleId}
-       * @allow (list) A store member listing the vehicles for their store.
-       * @deny (list) A user from store B trying to list vehicles from store A.
-       * @principle Enforces store membership and relational integrity.
-       */
-      match /fleetVehicles/{fleetVehicleId} {
-        allow get: if isStoreMember(storeProfileId);
-        allow list: if isStoreMember(storeProfileId);
-        allow create: if isStoreMember(storeProfileId) && request.resource.data.storeProfileId == storeProfileId;
-        allow update: if isExistingStoreMember(storeProfileId) && request.resource.data.storeProfileId == resource.data.storeProfileId;
-        allow delete: if isExistingStoreMember(storeProfileId);
-      }
-
-      /**
-       * @description Rules for financial transactions within a store.
-       * @path /storeProfiles/{storeProfileId}/transactions/{transactionId}
-       * @allow (create) A store member recording a new transaction for their store.
-       * @deny (create) A user trying to create a transaction without a matching storeProfileId in the data.
-       * @principle Enforces store membership and relational integrity.
-       */
-      match /transactions/{transactionId} {
-        allow get: if isStoreMember(storeProfileId);
-        allow list: if isStoreMember(storeProfileId);
-        allow create: if isStoreMember(storeProfileId) && request.resource.data.storeProfileId == storeProfileId;
-        allow update: if isExistingStoreMember(storeProfileId) && request.resource.data.storeProfileId == resource.data.storeProfileId;
-        allow delete: if isExistingStoreMember(storeProfileId);
-      }
-
-      /**
-       * @description Rules for customers associated with a store.
-       * @path /storeProfiles/{storeProfileId}/customers/{customerId}
-       * @allow (get) A store member viewing a customer profile of their store.
-       * @deny (update) A user from another store trying to update a customer's details.
-       * @principle Enforces store membership for all access.
-       */
-      match /customers/{customerId} {
-        allow get: if isStoreMember(storeProfileId);
-        allow list: if isStoreMember(storeProfileId);
-        allow create: if isStoreMember(storeProfileId) && request.resource.data.id == customerId;
-        allow update: if isExistingStoreMember(storeProfileId);
-        allow delete: if isExistingStoreMember(storeProfileId);
-      }
-
-      /**
-       * @description Rules for orders placed at a store.
-       * @path /storeProfiles/{storeProfileId}/orders/{orderId}
-       * @allow (list) A store member listing all orders for their store.
-       * @deny (list) Any user trying to list orders for a store they don't belong to.
-       * @principle Enforces store membership and relational integrity.
-       */
-      match /orders/{orderId} {
-        allow get: if isStoreMember(storeProfileId);
-        allow list: if isStoreMember(storeProfileId);
-        allow create: if isStoreMember(storeProfileId) && request.resource.data.storeProfileId == storeProfileId;
-        allow update: if isExistingStoreMember(storeProfileId) && request.resource.data.storeProfileId == resource.data.storeProfileId;
-        allow delete: if isExistingStoreMember(storeProfileId);
-      }
-
-      /**
-       * @description Rules for suppliers associated with a store.
-       * @path /storeProfiles/{storeProfileId}/suppliers/{supplierId}
-       * @allow (create) A store member adding a new supplier for their store.
-       * @deny (delete) A user from another store trying to delete a supplier.
-       * @principle Enforces store membership for all access.
-       */
-      match /suppliers/{supplierId} {
-        allow get: if isStoreMember(storeProfileId);
-        allow list: if isStoreMember(storeProfileId);
-        allow create: if isStoreMember(storeProfileId) && request.resource.data.id == supplierId;
-        allow update: if isExistingStoreMember(storeProfileId);
-        allow delete: if isExistingStoreMember(storeProfileId);
-      }
-
-      /**
-       * @description Rules for delivery routes planned by a store.
-       * @path /storeProfiles/{storeProfileId}/deliveryRoutes/{deliveryRouteId}
-       * @allow (update) A store member updating a delivery route for their store.
-       * @deny (get) A user from store B trying to view delivery routes for store A.
-       * @principle Enforces store membership and relational integrity.
-       */
-      match /deliveryRoutes/{deliveryRouteId} {
-        allow get: if isStoreMember(storeProfileId);
-        allow list: if isStoreMember(storeProfileId);
-        allow create: if isStoreMember(storeProfileId) && request.resource.data.storeProfileId == storeProfileId;
-        allow update: if isExistingStoreMember(storeProfileId) && request.resource.data.storeProfileId == resource.data.storeProfileId;
-        allow delete: if isExistingStoreMember(storeProfileId);
-      }
-
-      /**
-       * @description Rules for personalized offers for customers of a store.
-       * @path /storeProfiles/{storeProfileId}/offers/{offerId}
-       * @allow (list) A store member listing offers for their store's customers.
-       * @deny (create) An unauthenticated user trying to create an offer.
-       * @principle Enforces store membership and relational integrity.
-       */
-      match /offers/{offerId} {
-        allow get: if isStoreMember(storeProfileId);
-        allow list: if isStoreMember(storeProfileId);
-        allow create: if isStoreMember(storeProfileId) && request.resource.data.storeProfileId == storeProfileId;
-        allow update: if isExistingStoreMember(storeProfileId) && request.resource.data.storeProfileId == resource.data.storeProfileId;
-        allow delete: if isExistingStoreMember(storeProfileId);
-      }
+    match /kiranaProPremiumPlans/{kiranaProPremiumId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
   }
 }
