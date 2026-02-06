@@ -687,7 +687,7 @@
   },
   "auth": {
     "providers": [
-      "password",
+      "phone",
       "anonymous"
     ]
   },
@@ -1069,3 +1069,4 @@
     "reasoning": "The Firestore data structure is designed to support the Kiraana Pro application, emphasizing authorization independence, clarity, and scalability. User-owned data is stored in hierarchical paths under the `/users/{userId}` collection, and collaborative data utilizes membership maps for access control. Authorization Independence is achieved by denormalizing relevant user attributes (e.g., `ownerId` for KiranaStore) into subcollections, eliminating the need for `get()` calls in security rules. All collections are homogeneous to ensure consistent security postures. QAPs are addressed by structurally segregating data with different access needs (e.g., user profiles vs. store data) and using membership maps for collaborative access."
   }
 }
+    
