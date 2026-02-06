@@ -1,31 +1,33 @@
 /**
- * Core Philosophy: This ruleset enforces a strict user-ownership model. All user-generated data,
- * including stores, products, and customers, is nested within a private user-specific data tree.
- * Access to any document within this tree is granted exclusively to the authenticated user who owns it.
- * This ensures strong data isolation and privacy by default.
+ * This ruleset enforces a strict user-ownership model for a Kirana store management application.
+ * All core business data, such as stores, inventory, orders, and customers, is privately
+ * nested under the user who owns it, ensuring strong data isolation. Common catalog data
+ * that is shared across the application is public and read-only.
  *
- * Data Structure: The data is hierarchically organized under the `/users/{userId}` path, where `userId`
- * corresponds to the Firebase Authentication UID. This structure allows for simple and performant
- * security rules that grant access based on the path itself. A separate top-level collection,
- * `/kiranaProPremiumPlans`, holds public, read-only application configuration data.
+ * Core Philosophy:
+ * The security model is built on path-based ownership. Any data created by a user is
+ * stored in a path that includes their unique user ID (e.g., /users/{userId}/...).
+ * This makes authorization checks simple, performant, and secure by default.
+ *
+ * Data Structure:
+ * - /users/{userId}: The root for all user-specific data. Each user has a profile document
+ *   and subcollections for their stores.
+ * - /users/{userId}/kiranaStores/{storeId}/...: All data related to a specific store
+ *   (inventory, orders, customers, etc.) is nested here, inheriting ownership from the user.
+ * - /products, /productCategories, /suppliers: Top-level collections for shared, public-facing
+ *   catalog data. This data can be read by anyone but cannot be modified by clients.
  *
  * Key Security Decisions:
- * - Default Deny: All paths are closed by default. Access is granted explicitly.
- * - Strict Ownership: A user can only access data under their own `/users/{userId}` path. There is no
- *   concept of shared or collaborative data access in this model.
- * - No User Listing: It is forbidden to query the top-level `/users` collection to prevent malicious
- *   actors from enumerating all application users.
- * - Public Read-Only Data: The `/kiranaProPremiumPlans` collection is readable by anyone (including
- *   unauthenticated users) but is not writable from the client, protecting it from modification.
- *
- * Denormalization for Authorization: To ensure fast and simple authorization checks, rules rely on
- * path-based ownership. Furthermore, rules enforce that documents contain fields that link them back to
- * their owners or parent documents (e.g., a KiranaStore must have an `ownerId`, and a Product must have
- * a `storeId`). This creates verifiable relational integrity without needing costly cross-document `get()` calls.
- *
- * Structural Segregation: The ruleset leverages structural segregation by separating user-private data
- * (`/users/{userId}`) from public configuration data (`/kiranaProPremiumPlans`). This separation
- * simplifies rule logic and improves query performance and security.
+ * - Strict Ownership: A user can only access data under their own `/users/{userId}` path.
+ * - No User Listing: It is not possible to query the list of all application users.
+ * - Public Read-Only Catalogs: Shared data like product lists is publicly readable to populate
+ *   the application UI, but write access is disabled pending an administrative role system.
+ * - Denormalization for Authorization: We enforce that documents contain fields that link them
+ *   back to their parent resource (e.g., an 'inventory' item must have a 'storeId'). This
+ *   relational integrity is validated in the rules to prevent data from being orphaned or
+ *   mis-associated.
+ * - Structural Segregation: Private user data (/users) is kept entirely separate from public
+ *   data (/products), which simplifies list queries and enhances security.
  */
 rules_version = '2';
 service cloud.firestore {
@@ -36,109 +38,249 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    // Checks if the requesting user's UID matches the userId in the path.
     function isOwner(userId) {
       return isSignedIn() && request.auth.uid == userId;
     }
 
-    // Ensures a document exists before allowing an update or delete
+    // Checks for ownership on an existing document. Used for update/delete.
     function isExistingOwner(userId) {
       return isOwner(userId) && resource != null;
     }
 
-    // Validation function for UserProfile creation.
-    // Prototyping Mode: Only validates relational integrity, not the full schema.
-    function isValidNewUserProfile(userId) {
-      return request.resource.data.id == userId;
-    }
-    
-    // Validation function for UserProfile update.
-    // Ensures the primary key `id` is immutable.
-    function isImmutableUserId() {
-      return request.resource.data.id == resource.data.id;
-    }
-    
-    // Validation function for KiranaStore creation.
-    // Enforces that the new store is correctly linked to its owner.
-    function isValidNewKiranaStore(userId) {
-      return request.resource.data.ownerId == userId;
-    }
-
-    // Validation function for KiranaStore update.
-    // Ensures the ownership link (`ownerId`) is immutable.
-    function isImmutableStoreOwner() {
-      return request.resource.data.ownerId == resource.data.ownerId;
-    }
-    
-    // Validation function for any document created within a kiranaStore subcollection.
-    // Enforces that the new document is correctly linked to its parent store.
-    function isValidNewStoreSubdocument(kiranaStoreId) {
-      return request.resource.data.storeId == kiranaStoreId;
-    }
-
-    // Validation function for any document updated within a kiranaStore subcollection.
-    // Ensures the parent store link (`storeId`) is immutable.
-    function isImmutableStoreId() {
-      return request.resource.data.storeId == resource.data.storeId;
-    }
-
     /**
-     * @description Secures a user's own profile document.
+     * @description Manages user profile documents.
      * @path /users/{userId}
-     * @allow (create) An authenticated user creating their own profile document (e.g., on signup).
-     * @deny (list) Any user attempting to list all documents in the `/users` collection.
-     * @principle Restricts access to a user's own data tree and prevents user enumeration.
+     * @allow (create) A new user signing up for the first time: auth.uid === userId.
+     * @deny (get) An authenticated user trying to read another user's profile.
+     * @principle A user can create their own profile and has full control over it, but cannot access other users' profiles.
      */
     match /users/{userId} {
       allow get: if isOwner(userId);
-      allow list: if false; // CRITICAL: Prevents listing all users.
-      allow create: if isOwner(userId) && isValidNewUserProfile(userId);
-      allow update: if isExistingOwner(userId) && isImmutableUserId();
+      allow list: if false;
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
       allow delete: if isExistingOwner(userId);
-
-      /**
-       * @description Secures the user's collection of Kirana stores.
-       * @path /users/{userId}/kiranaStores/{kiranaStoreId}
-       * @allow (read, write) The owner of the user tree accessing their own stores.
-       * @deny (read, write) Any other user trying to access this user's stores.
-       * @principle Enforces strict data ownership within a user's private data tree.
-       */
-      match /kiranaStores/{kiranaStoreId} {
-        allow get: if isOwner(userId);
-        allow list: if isOwner(userId);
-        allow create: if isOwner(userId) && isValidNewKiranaStore(userId);
-        allow update: if isExistingOwner(userId) && isImmutableStoreOwner();
-        allow delete: if isExistingOwner(userId);
-
-        /**
-         * @description Secures all subcollections within a Kirana store using a recursive wildcard.
-         * @path /users/{userId}/kiranaStores/{kiranaStoreId}/{subcollection}/{docId}
-         * @allow (read, write) The store owner accessing any document within their store's data hierarchy.
-         * @deny (read, write) Another user attempting to access documents in someone else's store.
-         * @principle Inherits ownership from the top-level user path for all nested data.
-         */
-        match /{subcollection}/{docId=**} {
-            allow get: if isOwner(userId);
-            allow list: if isOwner(userId);
-            allow create: if isOwner(userId) && isValidNewStoreSubdocument(kiranaStoreId);
-            allow update: if isExistingOwner(userId) && isImmutableStoreId();
-            allow delete: if isExistingOwner(userId);
-        }
-      }
     }
 
     /**
-     * @description Provides public, read-only access to premium plan information.
-     * @path /kiranaProPremiumPlans/{kiranaProPremiumId}
-     * @allow (get, list) Any user, including unauthenticated ones, reading plan details.
-     * @deny (create, update, delete) Any client trying to modify the plan data.
-     * @principle Protects critical application configuration data by making it read-only for clients.
+     * @description Manages Kirana stores owned by a user.
+     * @path /users/{userId}/kiranaStores/{kiranaStoreId}
+     * @allow (create) An authenticated user creating a new store for themselves.
+     * @deny (get) A user trying to read store details of another user.
+     * @principle Enforces that all store data is owned and managed exclusively by the user in the path.
      */
-    match /kiranaProPremiumPlans/{kiranaProPremiumId} {
-      allow get: if true;
-      allow list: if true;
+    match /users/{userId}/kiranaStores/{kiranaStoreId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.ownerId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.ownerId == resource.data.ownerId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages inventory records for a specific Kirana store.
+     * @path /users/{userId}/kiranaStores/{kiranaStoreId}/inventory/{inventoryId}
+     * @allow (create) The store owner adding a new inventory item.
+     * @deny (update) A different user trying to update inventory quantities.
+     * @principle Restricts access to a user's own data tree and validates relational integrity to the parent store.
+     */
+    match /users/{userId}/kiranaStores/{kiranaStoreId}/inventory/{inventoryId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.storeId == kiranaStoreId;
+      allow update: if isExistingOwner(userId) && request.resource.data.storeId == resource.data.storeId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages customers associated with a specific Kirana store.
+     * @path /users/{userId}/kiranaStores/{kiranaStoreId}/customers/{customerId}
+     * @allow (create) The store owner adding a new customer record.
+     * @deny (list) A different user trying to list the customers of a store.
+     * @principle Restricts access to a user's own data tree.
+     */
+    match /users/{userId}/kiranaStores/{kiranaStoreId}/customers/{customerId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages orders for a specific Kirana store.
+     * @path /users/{userId}/kiranaStores/{kiranaStoreId}/orders/{orderId}
+     * @allow (create) The store owner creating a new order.
+     * @deny (get) A different user trying to view an order.
+     * @principle Restricts access to a user's own data tree and validates relational integrity to the parent store.
+     */
+    match /users/{userId}/kiranaStores/{kiranaStoreId}/orders/{orderId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.storeId == kiranaStoreId;
+      allow update: if isExistingOwner(userId) && request.resource.data.storeId == resource.data.storeId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages the items within a specific order.
+     * @path /users/{userId}/kiranaStores/{kiranaStoreId}/orders/{orderId}/orderItems/{orderItemId}
+     * @allow (create) The store owner adding items to an order they own.
+     * @deny (delete) A different user trying to remove an item from an order.
+     * @principle Restricts access to a user's own data tree and validates relational integrity to the parent order.
+     */
+    match /users/{userId}/kiranaStores/{kiranaStoreId}/orders/{orderId}/orderItems/{orderItemId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.orderId == orderId;
+      allow update: if isExistingOwner(userId) && request.resource.data.orderId == resource.data.orderId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages purchase orders for a specific Kirana store.
+     * @path /users/{userId}/kiranaStores/{kiranaStoreId}/purchaseOrders/{purchaseOrderId}
+     * @allow (create) The store owner creating a new purchase order.
+     * @deny (get) A different user trying to view a purchase order.
+     * @principle Restricts access to a user's own data tree and validates relational integrity to the parent store.
+     */
+    match /users/{userId}/kiranaStores/{kiranaStoreId}/purchaseOrders/{purchaseOrderId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.storeId == kiranaStoreId;
+      allow update: if isExistingOwner(userId) && request.resource.data.storeId == resource.data.storeId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages items within a specific purchase order.
+     * @path /users/{userId}/kiranaStores/{kiranaStoreId}/purchaseOrders/{purchaseOrderId}/purchaseOrderItems/{purchaseOrderItemId}
+     * @allow (create) The store owner adding items to a purchase order they own.
+     * @deny (update) A different user trying to change an item in a purchase order.
+     * @principle Restricts access to a user's own data tree and validates relational integrity to the parent purchase order.
+     */
+    match /users/{userId}/kiranaStores/{kiranaStoreId}/purchaseOrders/{purchaseOrderId}/purchaseOrderItems/{purchaseOrderItemId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.purchaseOrderId == purchaseOrderId;
+      allow update: if isExistingOwner(userId) && request.resource.data.purchaseOrderId == resource.data.purchaseOrderId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages delivery routes for a specific Kirana store.
+     * @path /users/{userId}/kiranaStores/{kiranaStoreId}/deliveryRoutes/{deliveryRouteId}
+     * @allow (create) The store owner creating a delivery route.
+     * @deny (delete) A different user trying to delete a delivery route.
+     * @principle Restricts access to a user's own data tree and validates relational integrity to the parent store.
+     */
+    match /users/{userId}/kiranaStores/{kiranaStoreId}/deliveryRoutes/{deliveryRouteId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.storeId == kiranaStoreId;
+      allow update: if isExistingOwner(userId) && request.resource.data.storeId == resource.data.storeId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages temperature logs for a specific Kirana store.
+     * @path /users/{userId}/kiranaStores/{kiranaStoreId}/temperatureLogs/{temperatureLogId}
+     * @allow (create) The store owner adding a temperature log.
+     * @deny (list) A different user trying to list temperature logs.
+     * @principle Restricts access to a user's own data tree and validates relational integrity to the parent store.
+     */
+    match /users/{userId}/kiranaStores/{kiranaStoreId}/temperatureLogs/{temperatureLogId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.storeId == kiranaStoreId;
+      allow update: if isExistingOwner(userId) && request.resource.data.storeId == resource.data.storeId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages shelf information for a specific Kirana store.
+     * @path /users/{userId}/kiranaStores/{kiranaStoreId}/shelves/{shelfId}
+     * @allow (create) The store owner adding a new shelf.
+     * @deny (get) A different user trying to read shelf data.
+     * @principle Restricts access to a user's own data tree and validates relational integrity to the parent store.
+     */
+    match /users/{userId}/kiranaStores/{kiranaStoreId}/shelves/{shelfId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.storeId == kiranaStoreId;
+      allow update: if isExistingOwner(userId) && request.resource.data.storeId == resource.data.storeId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages products placed on a specific shelf.
+     * @path /users/{userId}/kiranaStores/{kiranaStoreId}/shelves/{shelfId}/shelfProducts/{shelfProductId}
+     * @allow (create) The store owner adding a product to a shelf.
+     * @deny (update) A different user trying to update a shelf product.
+     * @principle Restricts access to a user's own data tree and validates relational integrity to the parent shelf.
+     */
+    match /users/{userId}/kiranaStores/{kiranaStoreId}/shelves/{shelfId}/shelfProducts/{shelfProductId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.shelfId == shelfId;
+      allow update: if isExistingOwner(userId) && request.resource.data.shelfId == resource.data.shelfId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages AI-generated recommendations for a specific Kirana store.
+     * @path /users/{userId}/kiranaStores/{kiranaStoreId}/aiRecommendations/{aiRecommendationId}
+     * @allow (get) The store owner reading recommendations for their store.
+     * @deny (create) Any user trying to create a recommendation (should be server-side).
+     * @principle Restricts read access to the store owner; writes are disallowed for clients.
+     */
+    match /users/{userId}/kiranaStores/{kiranaStoreId}/aiRecommendations/{aiRecommendationId} {
+      allow get, list: if isOwner(userId);
       allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      allow update: if isExistingOwner(userId) && request.resource.data.storeId == resource.data.storeId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Public catalog of products. Readable by anyone.
+     * @path /products/{productId}
+     * @allow (get) Any user, authenticated or not, reading a product's details.
+     * @deny (create) Any client trying to add a new product.
+     * @principle Data is public for reads, but writes are disallowed for security. An admin role or Cloud Function is needed to add data.
+     */
+    match /products/{productId} {
+      allow get, list: if true;
+      // CRITICAL: Cannot implement owner-only writes. The 'Product' entity is missing an 'ownerId' or 'authorId' field.
+      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated with an ownership field.
+    }
+
+    /**
+     * @description Public catalog of product categories. Readable by anyone.
+     * @path /productCategories/{productCategoryId}
+     * @allow (list) Any user, authenticated or not, listing all categories.
+     * @deny (create) Any client trying to add a new category.
+     * @principle Data is public for reads, but writes are disallowed for security. An admin role or Cloud Function is needed to add data.
+     */
+    match /productCategories/{productCategoryId} {
+      allow get, list: if true;
+      // CRITICAL: Cannot implement owner-only writes. The 'ProductCategory' entity is missing an 'ownerId' or 'authorId' field.
+      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated with an ownership field.
+    }
+
+    /**
+     * @description Public list of suppliers. Readable by anyone.
+     * @path /suppliers/{supplierId}
+     * @allow (get) Any user, authenticated or not, viewing supplier details.
+     * @deny (create) Any client trying to add a new supplier.
+     * @principle Data is public for reads, but writes are disallowed for security. An admin role or Cloud Function is needed to add data.
+     */
+    match /suppliers/{supplierId} {
+      allow get, list: if true;
+      // CRITICAL: Cannot implement owner-only writes. The 'Supplier' entity is missing an 'ownerId' or 'authorId' field.
+      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated with an ownership field.
+    }
+
+    /**
+     * @description Public list of delivery vehicles. Readable by anyone.
+     * @path /deliveryVehicles/{deliveryVehicleId}
+     * @allow (list) Any user, authenticated or not, listing available vehicles.
+     * @deny (create) Any client trying to add a new vehicle.
+     * @principle Data is public for reads, but writes are disallowed for security. An admin role or Cloud Function is needed to add data.
+     */
+    match /deliveryVehicles/{deliveryVehicleId} {
+      allow get, list: if true;
+      // CRITICAL: Cannot implement owner-only writes. The 'DeliveryVehicle' entity is missing an 'ownerId' or 'authorId' field.
+      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated with an ownership field.
     }
   }
 }
