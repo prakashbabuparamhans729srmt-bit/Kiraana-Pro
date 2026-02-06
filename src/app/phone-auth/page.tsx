@@ -65,31 +65,28 @@ export default function MobileAuthPage() {
         }
     }, [currentUser, isAuthLoading, router, searchParams]);
 
+    // This effect sets up the reCAPTCHA verifier ONCE when auth is available.
+    // It does not depend on the 'step', so it persists.
     useEffect(() => {
-      // We only want to create the verifier when the user is on the details step
-      if (!auth || step !== 'details') return;
+      if (!auth) return;
 
-      // Clean up any existing verifier
-      if (window.recaptchaVerifier) {
-          window.recaptchaVerifier.clear();
-          window.recaptchaVerifier = undefined;
+      if (!window.recaptchaVerifier) {
+        window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+            'size': 'invisible',
+            'callback': () => {
+                // This callback is executed when reCAPTCHA is solved automatically.
+            }
+        });
       }
-      
-      const verifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
-          'size': 'invisible',
-          'callback': () => {
-              // This callback is executed when reCAPTCHA is solved automatically.
-          }
-      });
-      window.recaptchaVerifier = verifier;
 
-      // Cleanup function to clear the verifier when the component unmounts or step changes
+      // Cleanup on component unmount
       return () => {
           if (window.recaptchaVerifier) {
+              // This doesn't destroy the instance but clears the widget
               window.recaptchaVerifier.clear();
           }
       };
-    }, [auth, step]);
+    }, [auth]); // Only depends on auth
 
     const handleSendOtp = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -117,6 +114,10 @@ export default function MobileAuthPage() {
             if (!appVerifier) {
               throw new Error("reCAPTCHA verifier not initialized.");
             }
+            
+            // Render reCAPTCHA if it's not already rendered
+            await appVerifier.render();
+
             const confirmationResult = await signInWithPhoneNumber(auth, phoneNumber, appVerifier);
             window.confirmationResult = confirmationResult;
             setStep('otp');
@@ -131,14 +132,6 @@ export default function MobileAuthPage() {
                 title: 'OTP भेजने में त्रुटि',
                 description: 'कृपया बाद में पुनः प्रयास करें या अपना मोबाइल नंबर जांचें।',
             });
-             if (window.recaptchaVerifier) {
-                // This will reset the reCAPTCHA widget if it was rendered
-                window.recaptchaVerifier.render().then((widgetId) => {
-                    if (typeof (window as any).grecaptcha !== 'undefined') {
-                        (window as any).grecaptcha.reset(widgetId);
-                    }
-                });
-            }
         } finally {
             setLoading(false);
         }
