@@ -25,7 +25,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAppContext } from '@/lib/app-provider';
 import { useAuth } from '@/firebase';
 import { RecaptchaVerifier, signInWithPhoneNumber, type ConfirmationResult, signInAnonymously } from 'firebase/auth';
-import { doc, getDoc } from 'firebase/firestore';
+import { doc, getDoc, getFirestore } from 'firebase/firestore';
 
 const indianStates = [
   "आंध्र प्रदेश", "अरुणाचल प्रदेश", "असम", "बिहार", "छत्तीसगढ़", "गोवा", "गुजरात",
@@ -66,15 +66,17 @@ export default function MobileAuthPage() {
     }, [currentUser, isAppContextLoading, router, searchParams]);
 
     useEffect(() => {
-        if (auth && step === 'details' && !window.recaptchaVerifier) {
+        if (!isAppContextLoading && auth && step === 'details' && !window.recaptchaVerifier) {
             window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
                 'size': 'invisible',
                 'callback': () => {
                     // reCAPTCHA solved, allow signInWithPhoneNumber.
                 }
             });
+            // Ensure the verifier is rendered.
+            window.recaptchaVerifier.render();
         }
-    }, [step, auth]);
+    }, [step, auth, isAppContextLoading]);
 
     const handleSendOtp = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -117,7 +119,7 @@ export default function MobileAuthPage() {
             if (window.recaptchaVerifier) {
                 window.recaptchaVerifier.render().then((widgetId) => {
                     // @ts-ignore
-                    if (typeof grecaptcha !== 'undefined') {
+                    if (typeof grecaptcha !== 'undefined' && grecaptcha.reset) {
                         grecaptcha.reset(widgetId);
                     }
                 });
@@ -165,8 +167,9 @@ export default function MobileAuthPage() {
         try {
             const { user } = await signInAnonymously(auth);
 
-            // Check if a profile exists, if not, create one.
-            const userRef = doc(getDoc(auth.app).firestore, "users", user.uid);
+            // This is a bit of a hack since we don't have db here directly from the provider setup in page.tsx
+            const db = getFirestore(auth.app);
+            const userRef = doc(db, "users", user.uid);
             const userProfileSnap = await getDoc(userRef);
 
             if (!userProfileSnap.exists()) {
