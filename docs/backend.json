@@ -1,1038 +1,817 @@
 {
   "entities": {
-    "KiranaStore": {
+    "StoreProfile": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "KiranaStore",
+      "title": "StoreProfile",
       "type": "object",
-      "description": "Represents a Kirana store.",
+      "description": "Represents the profile of a Kirana store.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the Kirana store."
+          "description": "Unique identifier for the StoreProfile entity."
         },
-        "name": {
+        "storeName": {
           "type": "string",
-          "description": "Name of the Kirana store."
+          "description": "The name of the store."
         },
         "storeType": {
           "type": "string",
-          "description": "Type of the store (e.g., Small Kirana, Medium Kirana, Super Kirana, Mini Mart, Home Delivery Specialist)."
+          "description": "The type of store (e.g., Small Kirana, Super Kirana)."
         },
         "location": {
           "type": "string",
-          "description": "Location of the store (e.g., Mumbai, Maharashtra)."
+          "description": "The location of the store."
         },
-        "ownerId": {
+        "layoutId": {
           "type": "string",
-          "description": "Reference to the User who owns the store. (Relationship: User 1:N KiranaStore)"
+          "description": "Reference to StoreLayout. (Relationship: StoreProfile 1:1 StoreLayout)"
         }
       },
       "required": [
         "id",
-        "name",
+        "storeName",
         "storeType",
-        "location",
-        "ownerId"
+        "location"
+      ]
+    },
+    "StoreLayout": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "StoreLayout",
+      "type": "object",
+      "description": "Represents the layout of a store, including sections and their arrangement.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the StoreLayout entity."
+        },
+        "sections": {
+          "type": "array",
+          "description": "Array of section IDs in the store layout.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "Section": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Section",
+      "type": "object",
+      "description": "Represents a section within a store (e.g., Grocery, Dairy).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Section entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the section (e.g., Ration, Dairy)."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the section."
+        }
+      },
+      "required": [
+        "id",
+        "name"
       ]
     },
     "Product": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Product",
       "type": "object",
-      "description": "Represents a product sold in the Kirana store.",
+      "description": "Represents a product sold in the store.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the product."
+          "description": "Unique identifier for the Product entity."
         },
         "name": {
           "type": "string",
-          "description": "Name of the product."
+          "description": "The name of the product."
         },
         "description": {
           "type": "string",
-          "description": "Description of the product."
+          "description": "A description of the product."
+        },
+        "price": {
+          "type": "number",
+          "description": "The price of the product."
         },
         "barcode": {
           "type": "string",
-          "description": "Barcode of the product."
+          "description": "The barcode of the product."
         },
-        "imageUrl": {
+        "sectionId": {
           "type": "string",
-          "description": "URL of the product image."
-        },
-        "categoryId": {
-          "type": "string",
-          "description": "Reference to ProductCategory. (Relationship: ProductCategory 1:N Product)"
+          "description": "Reference to Section. (Relationship: Section 1:N Product)"
         }
       },
       "required": [
         "id",
         "name",
-        "description",
-        "barcode",
-        "imageUrl",
-        "categoryId"
+        "price"
       ]
     },
-    "ProductCategory": {
+    "InventoryItem": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "ProductCategory",
+      "title": "InventoryItem",
       "type": "object",
-      "description": "Represents a category of products.",
+      "description": "Represents an instance of a product in the store's inventory.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the product category."
-        },
-        "name": {
-          "type": "string",
-          "description": "Name of the product category (e.g., Grocery, Dairy, Spices, Beverages, Snacks, Personal Care)."
-        },
-        "description": {
-          "type": "string",
-          "description": "Description of the product category."
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "description"
-      ]
-    },
-    "Inventory": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Inventory",
-      "type": "object",
-      "description": "Represents the inventory of a product in a Kirana store.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the inventory record."
-        },
-        "storeId": {
-          "type": "string",
-          "description": "Reference to KiranaStore. (Relationship: KiranaStore 1:N Inventory)"
+          "description": "Unique identifier for the InventoryItem entity."
         },
         "productId": {
           "type": "string",
-          "description": "Reference to Product. (Relationship: Product 1:N Inventory)"
+          "description": "Reference to Product. (Relationship: Product 1:N InventoryItem)"
         },
         "quantity": {
           "type": "number",
-          "description": "Quantity of the product in stock."
-        },
-        "unitPrice": {
-          "type": "number",
-          "description": "Unit price of the product."
-        },
-        "sellingPrice": {
-          "type": "number",
-          "description": "Selling price of the product."
+          "description": "The quantity of the product in inventory."
         },
         "expiryDate": {
           "type": "string",
-          "description": "Expiry date of the product.",
+          "description": "The expiry date of the product.",
           "format": "date-time"
         },
         "batchNumber": {
           "type": "string",
-          "description": "Batch number of the product."
+          "description": "The batch number of the product."
         }
       },
       "required": [
         "id",
-        "storeId",
         "productId",
-        "quantity",
-        "unitPrice",
-        "sellingPrice"
-      ]
-    },
-    "Customer": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Customer",
-      "type": "object",
-      "description": "Represents a customer of the Kirana store.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the customer."
-        },
-        "firstName": {
-          "type": "string",
-          "description": "First name of the customer."
-        },
-        "lastName": {
-          "type": "string",
-          "description": "Last name of the customer."
-        },
-        "phoneNumber": {
-          "type": "string",
-          "description": "Phone number of the customer."
-        },
-        "address": {
-          "type": "string",
-          "description": "Address of the customer."
-        },
-        "segment": {
-          "type": "string",
-          "description": "Segment of the customer (e.g., VIP, Regular, Occasional)."
-        }
-      },
-      "required": [
-        "id",
-        "firstName",
-        "lastName",
-        "phoneNumber",
-        "address",
-        "segment"
-      ]
-    },
-    "Order": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Order",
-      "type": "object",
-      "description": "Represents an order placed by a customer.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the order."
-        },
-        "customerId": {
-          "type": "string",
-          "description": "Reference to Customer. (Relationship: Customer 1:N Order)"
-        },
-        "storeId": {
-          "type": "string",
-          "description": "Reference to KiranaStore. (Relationship: KiranaStore 1:N Order)"
-        },
-        "orderDate": {
-          "type": "string",
-          "description": "Date when the order was placed.",
-          "format": "date-time"
-        },
-        "totalAmount": {
-          "type": "number",
-          "description": "Total amount of the order."
-        },
-        "paymentMethod": {
-          "type": "string",
-          "description": "Payment method used for the order (e.g., Cash, UPI, Card, Net Banking)."
-        },
-        "deliveryDate": {
-          "type": "string",
-          "description": "Date when the order was delivered.",
-          "format": "date-time"
-        },
-        "deliveryStatus": {
-          "type": "string",
-          "description": "Status of the delivery (e.g., Pending, On the way, Delivered)."
-        }
-      },
-      "required": [
-        "id",
-        "customerId",
-        "storeId",
-        "orderDate",
-        "totalAmount",
-        "paymentMethod",
-        "deliveryDate",
-        "deliveryStatus"
-      ]
-    },
-    "OrderItem": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "OrderItem",
-      "type": "object",
-      "description": "Represents an item in an order.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the order item."
-        },
-        "orderId": {
-          "type": "string",
-          "description": "Reference to Order. (Relationship: Order 1:N OrderItem)"
-        },
-        "productId": {
-          "type": "string",
-          "description": "Reference to Product. (Relationship: Product 1:N OrderItem)"
-        },
-        "quantity": {
-          "type": "number",
-          "description": "Quantity of the product in the order."
-        },
-        "unitPrice": {
-          "type": "number",
-          "description": "Unit price of the product at the time of the order."
-        }
-      },
-      "required": [
-        "id",
-        "orderId",
-        "productId",
-        "quantity",
-        "unitPrice"
+        "quantity"
       ]
     },
     "Supplier": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Supplier",
       "type": "object",
-      "description": "Represents a supplier of products to the Kirana store.",
+      "description": "Represents a supplier of products to the store.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the supplier."
+          "description": "Unique identifier for the Supplier entity."
         },
         "name": {
           "type": "string",
-          "description": "Name of the supplier."
+          "description": "The name of the supplier."
         },
-        "phoneNumber": {
+        "contactNumber": {
           "type": "string",
-          "description": "Phone number of the supplier."
-        },
-        "address": {
-          "type": "string",
-          "description": "Address of the supplier."
+          "description": "The contact number of the supplier."
         },
         "rating": {
           "type": "number",
-          "description": "Rating of the supplier."
+          "description": "The rating of the supplier."
         }
       },
       "required": [
         "id",
         "name",
-        "phoneNumber",
-        "address",
-        "rating"
+        "contactNumber"
       ]
     },
-    "PurchaseOrder": {
+    "Customer": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "PurchaseOrder",
+      "title": "Customer",
       "type": "object",
-      "description": "Represents a purchase order placed with a supplier.",
+      "description": "Represents a customer of the store.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the purchase order."
+          "description": "Unique identifier for the Customer entity."
         },
-        "supplierId": {
+        "name": {
           "type": "string",
-          "description": "Reference to Supplier. (Relationship: Supplier 1:N PurchaseOrder)"
+          "description": "The name of the customer."
         },
-        "storeId": {
+        "contactNumber": {
           "type": "string",
-          "description": "Reference to KiranaStore. (Relationship: KiranaStore 1:N PurchaseOrder)"
+          "description": "The contact number of the customer."
         },
-        "orderDate": {
+        "segmentId": {
           "type": "string",
-          "description": "Date when the purchase order was placed.",
-          "format": "date-time"
-        },
-        "totalAmount": {
-          "type": "number",
-          "description": "Total amount of the purchase order."
-        },
-        "deliveryDate": {
-          "type": "string",
-          "description": "Expected delivery date of the purchase order.",
-          "format": "date-time"
-        },
-        "status": {
-          "type": "string",
-          "description": "Status of the purchase order (e.g., Pending, Delivered, Cancelled)."
+          "description": "Reference to CustomerSegment. (Relationship: CustomerSegment 1:N Customer)"
         }
       },
       "required": [
         "id",
-        "supplierId",
-        "storeId",
-        "orderDate",
-        "totalAmount",
+        "name",
+        "contactNumber"
+      ]
+    },
+    "CustomerSegment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CustomerSegment",
+      "type": "object",
+      "description": "Represents a segment of customers (e.g., VIP, Regular, Occasional).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CustomerSegment entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the customer segment (e.g., VIP, Regular)."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the customer segment."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "Offer": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Offer",
+      "type": "object",
+      "description": "Represents a personalized offer for a customer.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Offer entity."
+        },
+        "customerId": {
+          "type": "string",
+          "description": "Reference to Customer. (Relationship: Customer 1:N Offer)"
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the offer."
+        },
+        "discountPercentage": {
+          "type": "number",
+          "description": "The discount percentage of the offer."
+        },
+        "validUntil": {
+          "type": "string",
+          "description": "The date and time until which the offer is valid.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "customerId",
+        "description"
+      ]
+    },
+    "Delivery": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Delivery",
+      "type": "object",
+      "description": "Represents a delivery order.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Delivery entity."
+        },
+        "customerId": {
+          "type": "string",
+          "description": "Reference to Customer. (Relationship: Customer 1:N Delivery)"
+        },
+        "deliveryDate": {
+          "type": "string",
+          "description": "The scheduled delivery date.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the delivery (e.g., On the way, Delivered)."
+        },
+        "driverId": {
+          "type": "string",
+          "description": "Reference to DeliveryDriver. (Relationship: DeliveryDriver 1:N Delivery)"
+        }
+      },
+      "required": [
+        "id",
+        "customerId",
         "deliveryDate",
         "status"
       ]
     },
-    "PurchaseOrderItem": {
+    "DeliveryDriver": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "PurchaseOrderItem",
+      "title": "DeliveryDriver",
       "type": "object",
-      "description": "Represents an item in a purchase order.",
+      "description": "Represents a delivery driver.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the purchase order item."
+          "description": "Unique identifier for the DeliveryDriver entity."
         },
-        "purchaseOrderId": {
+        "name": {
           "type": "string",
-          "description": "Reference to PurchaseOrder. (Relationship: PurchaseOrder 1:N PurchaseOrderItem)"
+          "description": "The name of the delivery driver."
         },
-        "productId": {
+        "vehicleId": {
           "type": "string",
-          "description": "Reference to Product. (Relationship: Product 1:N PurchaseOrderItem)"
+          "description": "Reference to Vehicle. (Relationship: Vehicle 1:1 DeliveryDriver)"
         },
-        "quantity": {
-          "type": "number",
-          "description": "Quantity of the product in the purchase order."
-        },
-        "unitPrice": {
-          "type": "number",
-          "description": "Unit price of the product at the time of the purchase order."
+        "contactNumber": {
+          "type": "string",
+          "description": "The contact number of the driver."
         }
       },
       "required": [
         "id",
-        "purchaseOrderId",
-        "productId",
-        "quantity",
-        "unitPrice"
+        "name",
+        "contactNumber"
       ]
     },
-    "DeliveryRoute": {
+    "Vehicle": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "DeliveryRoute",
+      "title": "Vehicle",
       "type": "object",
-      "description": "Represents a delivery route.",
+      "description": "Represents a vehicle used for deliveries.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the delivery route."
+          "description": "Unique identifier for the Vehicle entity."
         },
-        "storeId": {
+        "type": {
           "type": "string",
-          "description": "Reference to KiranaStore. (Relationship: KiranaStore 1:N DeliveryRoute)"
-        },
-        "routeDate": {
-          "type": "string",
-          "description": "Date for the delivery route.",
-          "format": "date-time"
-        },
-        "totalOrders": {
-          "type": "number",
-          "description": "Total orders on the route."
-        },
-        "estimatedTime": {
-          "type": "number",
-          "description": "Estimated time for the route in minutes."
-        },
-        "fuelCost": {
-          "type": "number",
-          "description": "Fuel cost for the route."
-        }
-      },
-      "required": [
-        "id",
-        "storeId",
-        "routeDate",
-        "totalOrders",
-        "estimatedTime",
-        "fuelCost"
-      ]
-    },
-    "DeliveryVehicle": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "DeliveryVehicle",
-      "type": "object",
-      "description": "Represents a delivery vehicle.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the delivery vehicle."
-        },
-        "vehicleType": {
-          "type": "string",
-          "description": "Type of vehicle (e.g., Scooter, Tempo)."
-        },
-        "driverName": {
-          "type": "string",
-          "description": "Name of the driver."
-        },
-        "licensePlate": {
-          "type": "string",
-          "description": "License plate number of the vehicle."
+          "description": "The type of vehicle (e.g., Scooter, Tempo)."
         },
         "fuelEfficiency": {
           "type": "number",
-          "description": "Fuel efficiency of the vehicle in km/L."
+          "description": "The fuel efficiency of the vehicle."
         }
       },
       "required": [
         "id",
-        "vehicleType",
-        "driverName",
-        "licensePlate",
-        "fuelEfficiency"
+        "type"
       ]
     },
-    "TemperatureLog": {
+    "FinancialTransaction": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "TemperatureLog",
+      "title": "FinancialTransaction",
       "type": "object",
-      "description": "Represents a log of temperature readings for refrigerated sections.",
+      "description": "Represents a financial transaction.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the temperature log entry."
+          "description": "Unique identifier for the FinancialTransaction entity."
         },
-        "storeId": {
+        "date": {
           "type": "string",
-          "description": "Reference to KiranaStore. (Relationship: KiranaStore 1:N TemperatureLog)"
-        },
-        "logDate": {
-          "type": "string",
-          "description": "Date and time of the temperature reading.",
+          "description": "The date of the transaction.",
           "format": "date-time"
         },
-        "fridge1Temperature": {
-          "type": "number",
-          "description": "Temperature of fridge 1 in Celsius."
+        "type": {
+          "type": "string",
+          "description": "The type of transaction (e.g., Income, Expense)."
         },
-        "fridge2Temperature": {
+        "amount": {
           "type": "number",
-          "description": "Temperature of fridge 2 in Celsius."
+          "description": "The amount of the transaction."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "The payment method used (e.g., Cash, UPI, Card)."
         }
       },
       "required": [
         "id",
-        "storeId",
-        "logDate",
-        "fridge1Temperature",
-        "fridge2Temperature"
+        "date",
+        "type",
+        "amount",
+        "paymentMethod"
       ]
     },
-    "Shelf": {
+    "Store": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Shelf",
+      "title": "Store",
       "type": "object",
-      "description": "Represents a shelf in the Kirana store.",
+      "description": "Represents a physical store location in a multi-store setup.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the shelf."
+          "description": "Unique identifier for the Store entity."
         },
-        "storeId": {
+        "name": {
           "type": "string",
-          "description": "Reference to KiranaStore. (Relationship: KiranaStore 1:N Shelf)"
+          "description": "The name of the store (e.g., Mumbai Central)."
         },
-        "section": {
-          "type": "string",
-          "description": "The section that the shelf belongs to (e.g., Ration, Dairy)."
+        "sizeSqFt": {
+          "type": "number",
+          "description": "The size of the store in square feet."
+        },
+        "staffCount": {
+          "type": "number",
+          "description": "The number of staff members at the store."
         },
         "location": {
           "type": "string",
-          "description": "Location of the shelf within the store (e.g., A1, A2)."
+          "description": "The geographical location of the store."
         }
       },
       "required": [
         "id",
-        "storeId",
-        "section",
-        "location"
+        "name"
       ]
     },
-    "ShelfProduct": {
+    "StoreSubscription": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "ShelfProduct",
+      "title": "StoreSubscription",
       "type": "object",
-      "description": "Represents a product on a specific shelf.",
+      "description": "Represents a subscription to Kiraana Pro Premium features.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the ShelfProduct entry."
-        },
-        "shelfId": {
-          "type": "string",
-          "description": "Reference to the Shelf where the product is located. (Relationship: Shelf 1:N ShelfProduct)"
-        },
-        "productId": {
-          "type": "string",
-          "description": "Reference to the Product that is placed on the shelf. (Relationship: Product 1:N ShelfProduct)"
-        },
-        "quantity": {
-          "type": "number",
-          "description": "Quantity of the product on the shelf."
-        }
-      },
-      "required": [
-        "id",
-        "shelfId",
-        "productId",
-        "quantity"
-      ]
-    },
-    "User": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "User",
-      "type": "object",
-      "description": "Represents a user of the Kiraana Pro application.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the user."
-        },
-        "firstName": {
-          "type": "string",
-          "description": "First name of the user."
-        },
-        "lastName": {
-          "type": "string",
-          "description": "Last name of the user."
-        },
-        "email": {
-          "type": "string",
-          "description": "Email address of the user.",
-          "format": "email"
-        },
-        "phoneNumber": {
-          "type": "string",
-          "description": "Phone number of the user."
-        },
-        "role": {
-          "type": "string",
-          "description": "Role of the user (e.g., Owner, Manager, Employee)."
-        }
-      },
-      "required": [
-        "id",
-        "firstName",
-        "lastName",
-        "email",
-        "phoneNumber",
-        "role"
-      ]
-    },
-    "AIRecommendation": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "AIRecommendation",
-      "type": "object",
-      "description": "Represents an AI-generated recommendation for store optimization.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the recommendation."
+          "description": "Unique identifier for the StoreSubscription entity."
         },
         "storeId": {
           "type": "string",
-          "description": "Reference to the KiranaStore the recommendation applies to. (Relationship: KiranaStore 1:N AIRecommendation)"
+          "description": "Reference to Store. (Relationship: Store 1:1 StoreSubscription)"
         },
-        "recommendationType": {
+        "planType": {
           "type": "string",
-          "description": "Type of recommendation (e.g., Shelf Placement, Reordering, Promotion)."
+          "description": "The type of subscription plan (e.g., Starter, Growth, Enterprise)."
         },
-        "description": {
+        "startDate": {
           "type": "string",
-          "description": "Description of the recommendation."
+          "description": "The date the subscription started.",
+          "format": "date-time"
         },
-        "priority": {
+        "endDate": {
           "type": "string",
-          "description": "Priority of the recommendation (e.g., High, Medium, Low)."
-        },
-        "status": {
-          "type": "string",
-          "description": "Status of the recommendation (e.g., To Do, In Progress, Completed)."
+          "description": "The date the subscription ends.",
+          "format": "date-time"
         }
       },
       "required": [
         "id",
         "storeId",
-        "recommendationType",
-        "description",
-        "priority",
-        "status"
+        "planType",
+        "startDate",
+        "endDate"
+      ]
+    },
+    "RefrigeratedSection": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RefrigeratedSection",
+      "type": "object",
+      "description": "Represents a refrigerated section in the store for temperature-controlled inventory.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RefrigeratedSection entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the refrigerated section (e.g., Dairy Fridge, Beverage Cooler)."
+        },
+        "temperature": {
+          "type": "number",
+          "description": "Current temperature of the section in Celsius."
+        },
+        "productIds": {
+          "type": "array",
+          "description": "References to Products stored in this section. (Relationship: RefrigeratedSection 1:N Product)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "temperature"
       ]
     }
   },
   "auth": {
     "providers": [
-      "phone",
-      "anonymous",
-      "google.com"
+      "password",
+      "anonymous"
     ]
   },
   "firestore": {
     "structure": [
       {
-        "path": "/users/{userId}",
+        "path": "/users/{userId}/storeProfiles/{storeProfileId}",
         "definition": {
-          "entityName": "User",
+          "entityName": "StoreProfile",
           "schema": {
-            "$ref": "#/backend/entities/User"
+            "$ref": "#/backend/entities/StoreProfile"
           },
-          "description": "Collection for storing user profiles. Accessible only by the user themselves.",
+          "description": "Represents a store profile owned by a user. Path-based ownership simplifies security rules. Includes userId for clear ownership.",
           "params": [
             {
               "name": "userId",
-              "description": "The unique identifier of the user."
+              "description": "The ID of the user who owns this store profile."
+            },
+            {
+              "name": "storeProfileId",
+              "description": "The ID of the store profile document."
             }
           ]
         }
       },
       {
-        "path": "/users/{userId}/kiranaStores/{kiranaStoreId}",
+        "path": "/users/{userId}/storeProfiles/{storeProfileId}/storeLayouts/{storeLayoutId}",
         "definition": {
-          "entityName": "KiranaStore",
+          "entityName": "StoreLayout",
           "schema": {
-            "$ref": "#/backend/entities/KiranaStore"
+            "$ref": "#/backend/entities/StoreLayout"
           },
-          "description": "Collection for storing Kirana store information owned by a specific user.",
+          "description": "Represents the layout of a store, associated with a specific store profile owned by a user. Path-based ownership simplifies security rules. Includes userId and storeProfileId for clear hierarchy.",
           "params": [
             {
               "name": "userId",
-              "description": "The unique identifier of the user."
+              "description": "The ID of the user who owns the store profile."
             },
             {
-              "name": "kiranaStoreId",
-              "description": "The unique identifier of the Kirana store."
+              "name": "storeProfileId",
+              "description": "The ID of the store profile this layout belongs to."
+            },
+            {
+              "name": "storeLayoutId",
+              "description": "The ID of the store layout document."
             }
           ]
         }
       },
       {
-        "path": "/users/{userId}/kiranaStores/{kiranaStoreId}/inventory/{inventoryId}",
+        "path": "/users/{userId}/storeProfiles/{storeProfileId}/sections/{sectionId}",
         "definition": {
-          "entityName": "Inventory",
+          "entityName": "Section",
           "schema": {
-            "$ref": "#/backend/entities/Inventory"
+            "$ref": "#/backend/entities/Section"
           },
-          "description": "Collection for storing inventory information for a specific Kirana store. Includes 'storeId' as a denormalized field for easier querying.",
+          "description": "Represents a section within a store. Owned by user via path. Includes userId and storeProfileId for clear hierarchy.",
           "params": [
             {
               "name": "userId",
-              "description": "The unique identifier of the user."
+              "description": "The ID of the user who owns the store profile."
             },
             {
-              "name": "kiranaStoreId",
-              "description": "The unique identifier of the Kirana store."
+              "name": "storeProfileId",
+              "description": "The ID of the store profile this section belongs to."
             },
             {
-              "name": "inventoryId",
-              "description": "The unique identifier of the inventory record."
+              "name": "sectionId",
+              "description": "The ID of the section document."
             }
           ]
         }
       },
       {
-        "path": "/products/{productId}",
+        "path": "/users/{userId}/storeProfiles/{storeProfileId}/products/{productId}",
         "definition": {
           "entityName": "Product",
           "schema": {
             "$ref": "#/backend/entities/Product"
           },
-          "description": "Collection for storing product information. Publicly accessible.",
+          "description": "Represents a product sold in the store. Owned by user via path. Includes userId and storeProfileId for clear hierarchy.",
           "params": [
+            {
+              "name": "userId",
+              "description": "The ID of the user who owns the store profile."
+            },
+            {
+              "name": "storeProfileId",
+              "description": "The ID of the store profile this product belongs to."
+            },
             {
               "name": "productId",
-              "description": "The unique identifier of the product."
+              "description": "The ID of the product document."
             }
           ]
         }
       },
       {
-        "path": "/productCategories/{productCategoryId}",
+        "path": "/users/{userId}/storeProfiles/{storeProfileId}/inventoryItems/{inventoryItemId}",
         "definition": {
-          "entityName": "ProductCategory",
+          "entityName": "InventoryItem",
           "schema": {
-            "$ref": "#/backend/entities/ProductCategory"
+            "$ref": "#/backend/entities/InventoryItem"
           },
-          "description": "Collection for storing product categories. Publicly accessible.",
-          "params": [
-            {
-              "name": "productCategoryId",
-              "description": "The unique identifier of the product category."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/kiranaStores/{kiranaStoreId}/customers/{customerId}",
-        "definition": {
-          "entityName": "Customer",
-          "schema": {
-            "$ref": "#/backend/entities/Customer"
-          },
-          "description": "Collection for storing customer information for a specific Kirana store.",
+          "description": "Represents an instance of a product in the store's inventory. Owned by user via path. Includes userId and storeProfileId for clear hierarchy.",
           "params": [
             {
               "name": "userId",
-              "description": "The unique identifier of the user."
+              "description": "The ID of the user who owns the store profile."
             },
             {
-              "name": "kiranaStoreId",
-              "description": "The unique identifier of the Kirana store."
+              "name": "storeProfileId",
+              "description": "The ID of the store profile this inventory item belongs to."
             },
             {
-              "name": "customerId",
-              "description": "The unique identifier of the customer."
+              "name": "inventoryItemId",
+              "description": "The ID of the inventory item document."
             }
           ]
         }
       },
       {
-        "path": "/users/{userId}/kiranaStores/{kiranaStoreId}/orders/{orderId}",
-        "definition": {
-          "entityName": "Order",
-          "schema": {
-            "$ref": "#/backend/entities/Order"
-          },
-          "description": "Collection for storing order information for a specific Kirana store.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            },
-            {
-              "name": "kiranaStoreId",
-              "description": "The unique identifier of the Kirana store."
-            },
-            {
-              "name": "orderId",
-              "description": "The unique identifier of the order."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/kiranaStores/{kiranaStoreId}/orders/{orderId}/orderItems/{orderItemId}",
-        "definition": {
-          "entityName": "OrderItem",
-          "schema": {
-            "$ref": "#/backend/entities/OrderItem"
-          },
-          "description": "Subcollection for storing order items for a specific order.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            },
-            {
-              "name": "kiranaStoreId",
-              "description": "The unique identifier of the Kirana store."
-            },
-            {
-              "name": "orderId",
-              "description": "The unique identifier of the order."
-            },
-            {
-              "name": "orderItemId",
-              "description": "The unique identifier of the order item."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/suppliers/{supplierId}",
+        "path": "/users/{userId}/storeProfiles/{storeProfileId}/suppliers/{supplierId}",
         "definition": {
           "entityName": "Supplier",
           "schema": {
             "$ref": "#/backend/entities/Supplier"
           },
-          "description": "Collection for storing supplier information. Publicly accessible.",
+          "description": "Represents a supplier of products to the store. Owned by user via path. Includes userId and storeProfileId for clear hierarchy.",
           "params": [
+            {
+              "name": "userId",
+              "description": "The ID of the user who owns the store profile."
+            },
+            {
+              "name": "storeProfileId",
+              "description": "The ID of the store profile this supplier is associated with."
+            },
             {
               "name": "supplierId",
-              "description": "The unique identifier of the supplier."
+              "description": "The ID of the supplier document."
             }
           ]
         }
       },
       {
-        "path": "/users/{userId}/kiranaStores/{kiranaStoreId}/purchaseOrders/{purchaseOrderId}",
+        "path": "/users/{userId}/storeProfiles/{storeProfileId}/customers/{customerId}",
         "definition": {
-          "entityName": "PurchaseOrder",
+          "entityName": "Customer",
           "schema": {
-            "$ref": "#/backend/entities/PurchaseOrder"
+            "$ref": "#/backend/entities/Customer"
           },
-          "description": "Collection for storing purchase order information for a specific Kirana store.",
+          "description": "Represents a customer of the store. Owned by user via path. Includes userId and storeProfileId for clear hierarchy.",
           "params": [
             {
               "name": "userId",
-              "description": "The unique identifier of the user."
+              "description": "The ID of the user who owns the store profile."
             },
             {
-              "name": "kiranaStoreId",
-              "description": "The unique identifier of the Kirana store."
+              "name": "storeProfileId",
+              "description": "The ID of the store profile this customer is associated with."
             },
             {
-              "name": "purchaseOrderId",
-              "description": "The unique identifier of the purchase order."
+              "name": "customerId",
+              "description": "The ID of the customer document."
             }
           ]
         }
       },
       {
-        "path": "/users/{userId}/kiranaStores/{kiranaStoreId}/purchaseOrders/{purchaseOrderId}/purchaseOrderItems/{purchaseOrderItemId}",
+        "path": "/customerSegments/{customerSegmentId}",
         "definition": {
-          "entityName": "PurchaseOrderItem",
+          "entityName": "CustomerSegment",
           "schema": {
-            "$ref": "#/backend/entities/PurchaseOrderItem"
+            "$ref": "#/backend/entities/CustomerSegment"
           },
-          "description": "Subcollection for storing purchase order items for a specific purchase order.",
+          "description": "Represents a segment of customers (e.g., VIP, Regular). No ownership. Global."
+        }
+      },
+      {
+        "path": "/users/{userId}/storeProfiles/{storeProfileId}/offers/{offerId}",
+        "definition": {
+          "entityName": "Offer",
+          "schema": {
+            "$ref": "#/backend/entities/Offer"
+          },
+          "description": "Represents a personalized offer for a customer. Owned by user via path. Includes userId and storeProfileId for clear hierarchy.",
           "params": [
             {
               "name": "userId",
-              "description": "The unique identifier of the user."
+              "description": "The ID of the user who owns the store profile."
             },
             {
-              "name": "kiranaStoreId",
-              "description": "The unique identifier of the Kirana store."
+              "name": "storeProfileId",
+              "description": "The ID of the store profile this offer is associated with."
             },
             {
-              "name": "purchaseOrderId",
-              "description": "The unique identifier of the purchase order."
-            },
-            {
-              "name": "purchaseOrderItemId",
-              "description": "The unique identifier of the purchase order item."
+              "name": "offerId",
+              "description": "The ID of the offer document."
             }
           ]
         }
       },
       {
-        "path": "/users/{userId}/kiranaStores/{kiranaStoreId}/deliveryRoutes/{deliveryRouteId}",
+        "path": "/users/{userId}/storeProfiles/{storeProfileId}/deliveries/{deliveryId}",
         "definition": {
-          "entityName": "DeliveryRoute",
+          "entityName": "Delivery",
           "schema": {
-            "$ref": "#/backend/entities/DeliveryRoute"
+            "$ref": "#/backend/entities/Delivery"
           },
-          "description": "Collection for storing delivery route information for a specific Kirana store.",
+          "description": "Represents a delivery order. Owned by user via path. Includes userId and storeProfileId for clear hierarchy.",
           "params": [
             {
               "name": "userId",
-              "description": "The unique identifier of the user."
+              "description": "The ID of the user who owns the store profile."
             },
             {
-              "name": "kiranaStoreId",
-              "description": "The unique identifier of the Kirana store."
+              "name": "storeProfileId",
+              "description": "The ID of the store profile this delivery is associated with."
             },
             {
-              "name": "deliveryRouteId",
-              "description": "The unique identifier of the delivery route."
+              "name": "deliveryId",
+              "description": "The ID of the delivery document."
             }
           ]
         }
       },
       {
-        "path": "/deliveryVehicles/{deliveryVehicleId}",
+        "path": "/deliveryDrivers/{deliveryDriverId}",
         "definition": {
-          "entityName": "DeliveryVehicle",
+          "entityName": "DeliveryDriver",
           "schema": {
-            "$ref": "#/backend/entities/DeliveryVehicle"
+            "$ref": "#/backend/entities/DeliveryDriver"
           },
-          "description": "Collection for storing delivery vehicle information. Publicly accessible or managed by admins.",
-          "params": [
-            {
-              "name": "deliveryVehicleId",
-              "description": "The unique identifier of the delivery vehicle."
-            }
-          ]
+          "description": "Represents a delivery driver. No ownership. Global."
         }
       },
       {
-        "path": "/users/{userId}/kiranaStores/{kiranaStoreId}/temperatureLogs/{temperatureLogId}",
+        "path": "/vehicles/{vehicleId}",
         "definition": {
-          "entityName": "TemperatureLog",
+          "entityName": "Vehicle",
           "schema": {
-            "$ref": "#/backend/entities/TemperatureLog"
+            "$ref": "#/backend/entities/Vehicle"
           },
-          "description": "Collection for storing temperature logs for a specific Kirana store.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            },
-            {
-              "name": "kiranaStoreId",
-              "description": "The unique identifier of the Kirana store."
-            },
-            {
-              "name": "temperatureLogId",
-              "description": "The unique identifier of the temperature log entry."
-            }
-          ]
+          "description": "Represents a vehicle used for deliveries. No ownership. Global."
         }
       },
       {
-        "path": "/users/{userId}/kiranaStores/{kiranaStoreId}/shelves/{shelfId}",
+        "path": "/users/{userId}/storeProfiles/{storeProfileId}/financialTransactions/{financialTransactionId}",
         "definition": {
-          "entityName": "Shelf",
+          "entityName": "FinancialTransaction",
           "schema": {
-            "$ref": "#/backend/entities/Shelf"
+            "$ref": "#/backend/entities/FinancialTransaction"
           },
-          "description": "Collection for storing shelf information for a specific Kirana store.",
+          "description": "Represents a financial transaction. Owned by user via path. Includes userId and storeProfileId for clear hierarchy.",
           "params": [
             {
               "name": "userId",
-              "description": "The unique identifier of the user."
+              "description": "The ID of the user who owns the store profile."
             },
             {
-              "name": "kiranaStoreId",
-              "description": "The unique identifier of the Kirana store."
+              "name": "storeProfileId",
+              "description": "The ID of the store profile this transaction is associated with."
             },
             {
-              "name": "shelfId",
-              "description": "The unique identifier of the shelf."
+              "name": "financialTransactionId",
+              "description": "The ID of the financial transaction document."
             }
           ]
         }
       },
       {
-        "path": "/users/{userId}/kiranaStores/{kiranaStoreId}/shelves/{shelfId}/shelfProducts/{shelfProductId}",
+        "path": "/stores/{storeId}",
         "definition": {
-          "entityName": "ShelfProduct",
+          "entityName": "Store",
           "schema": {
-            "$ref": "#/backend/entities/ShelfProduct"
+            "$ref": "#/backend/entities/Store"
           },
-          "description": "Subcollection for storing shelf product information for a specific shelf.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            },
-            {
-              "name": "kiranaStoreId",
-              "description": "The unique identifier of the Kirana store."
-            },
-            {
-              "name": "shelfId",
-              "description": "The unique identifier of the shelf."
-            },
-            {
-              "name": "shelfProductId",
-              "description": "The unique identifier of the ShelfProduct entry."
-            }
-          ]
+          "description": "Represents a physical store location. No ownership. Global."
         }
       },
       {
-        "path": "/users/{userId}/kiranaStores/{kiranaStoreId}/aiRecommendations/{aiRecommendationId}",
+        "path": "/storeSubscriptions/{storeSubscriptionId}",
         "definition": {
-          "entityName": "AIRecommendation",
+          "entityName": "StoreSubscription",
           "schema": {
-            "$ref": "#/backend/entities/AIRecommendation"
+            "$ref": "#/backend/entities/StoreSubscription"
           },
-          "description": "Collection for storing AI recommendations for a specific Kirana store.",
+          "description": "Represents a subscription to Kiraana Pro Premium features. No ownership. Global."
+        }
+      },
+      {
+        "path": "/users/{userId}/storeProfiles/{storeProfileId}/refrigeratedSections/{refrigeratedSectionId}",
+        "definition": {
+          "entityName": "RefrigeratedSection",
+          "schema": {
+            "$ref": "#/backend/entities/RefrigeratedSection"
+          },
+          "description": "Represents a refrigerated section in the store. Owned by user via path. Includes userId and storeProfileId for clear hierarchy.",
           "params": [
             {
               "name": "userId",
-              "description": "The unique identifier of the user."
+              "description": "The ID of the user who owns the store profile."
             },
             {
-              "name": "kiranaStoreId",
-              "description": "The unique identifier of the Kirana store."
+              "name": "storeProfileId",
+              "description": "The ID of the store profile this refrigerated section belongs to."
             },
             {
-              "name": "aiRecommendationId",
-              "description": "The unique identifier of the recommendation."
+              "name": "refrigeratedSectionId",
+              "description": "The ID of the refrigerated section document."
             }
           ]
         }
       }
     ],
-    "reasoning": "The Firestore data structure is designed to support the Kiraana AI Pro application, focusing on authorization independence, clarity, and scalability. We leverage path-based ownership for user-specific data and denormalization for collaborative data access.  The design strictly adheres to Structural Segregation and Data Clarity principles. Path based ownership is used where a User has a 1:N relationship with an Entity. \n\nAuthorization Independence is achieved by using path-based ownership for `KiranaStore` and denormalizing ownership (or membership) information where needed.  For example, `Product` and `ProductCategory` entities are stored at the root level to allow global read access.  However, `Inventory` data, which is specific to a store, is nested under `/users/{userId}/kiranaStores/{kiranaStoreId}/inventory/{inventoryId}`, maintaining a clear ownership hierarchy and isolating authorization concerns to a single document read.\n\nQAPs (Queryability and Privacy) are addressed through structural segregation.  Private user data resides under `/users/{userId}`, ensuring only the user has access.  More public or shared data, like `Product` and `ProductCategory`, is placed at the root level, enabling efficient listing without complex filtering rules. The `Customer` and `Order` entities follow similar ownership patterns as `Inventory`, nested within the user's Kirana store to maintain privacy and control access based on the store owner.\n\nExplicit State Modeling is consistently applied using a single `status` field (where applicable) instead of relying on multiple booleans or timestamps. This helps enforce integrity and makes security rules more straightforward.\n\nThis structure minimizes the need for `get()` calls in Firestore security rules, enhancing atomic operations and simplifying debugging. The hierarchical structure for user-owned data, combined with denormalization where necessary, ensures robust and easily maintainable security rules."
+    "reasoning": "The Firestore data structure is designed to support the Kiraana AI Pro application, focusing on ease of querying, data consistency, and robust security rules without relying on complex hierarchical authorization. This design incorporates path-based ownership for user-specific data and membership maps for collaborative data access, enhanced by denormalization for Authorization Independence.\n\n*   **Authorization Independence and QAPs:** All subcollections that require authorization based on the parent document's data denormalize relevant fields directly into the subcollection documents. For instance, if access to `StoreLayouts` depends on `StoreProfile` attributes, those attributes will be copied into `StoreLayouts` documents. This avoids `get()` calls in security rules and ensures QAPs are met by allowing secure list operations without filtering.\n\n*   **Structural Segregation:** The structure avoids mixing documents with different access requirements within the same collection. This simplifies the security rules and ensures that each collection has a homogeneous security posture.\n\n*   **Access Modeling:**\n    *   Private data is stored under path-based ownership, such as `/users/{userId}/storeProfiles/{storeProfileId}`. This clearly defines that each user owns their store profiles, simplifying security rules.\n    *   Collaborative data is managed using membership maps, ensuring explicit role-based access control.\n    *   Global roles are checked using the existence of documents in dedicated collections, like `/roles_admin/{userId}`, removing the need to evaluate content within the documents.\n\n*   **Data Clarity and Predictability:** Each document includes explicit state modeling using a `status` field where appropriate. The schema is predictable, avoiding dynamic keys. Consistent naming conventions are followed, with explicit naming of authorization fields (e.g., `ownerId`) and wildcards (e.g., `{storeProfileId}`)."
   }
 }
