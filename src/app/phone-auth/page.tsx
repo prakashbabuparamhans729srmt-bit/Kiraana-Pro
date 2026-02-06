@@ -67,19 +67,28 @@ export default function MobileAuthPage() {
     }, [currentUser, isAuthLoading, router, searchParams]);
 
     useEffect(() => {
-        if (auth && step === 'details' && !window.recaptchaVerifier && recaptchaContainerRef.current) {
-            // Ensure the container is empty before rendering
-            recaptchaContainerRef.current.innerHTML = '';
-            
-            const verifier = new RecaptchaVerifier(auth, recaptchaContainerRef.current, {
-                'size': 'invisible',
-                'callback': () => {
-                    // reCAPTCHA solved, allow signInWithPhoneNumber.
-                }
-            });
-            window.recaptchaVerifier = verifier;
-        }
-    }, [step, auth]);
+      if (!auth) return;
+      if (!window.recaptchaVerifier && recaptchaContainerRef.current) {
+          // Ensure the container is empty. This is important.
+          recaptchaContainerRef.current.innerHTML = '';
+          
+          const verifier = new RecaptchaVerifier(auth, recaptchaContainerRef.current, {
+              'size': 'invisible',
+              'callback': () => {
+                  // This callback is for when the reCAPTCHA is solved automatically.
+              }
+          });
+          window.recaptchaVerifier = verifier;
+      }
+
+      // Cleanup function to clear the verifier when the component unmounts
+      return () => {
+          if (window.recaptchaVerifier) {
+              window.recaptchaVerifier.clear();
+              window.recaptchaVerifier = undefined;
+          }
+      };
+    }, [auth]);
 
     const handleSendOtp = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -118,8 +127,13 @@ export default function MobileAuthPage() {
                 title: 'OTP भेजने में त्रुटि',
                 description: 'कृपया बाद में पुनः प्रयास करें या अपना मोबाइल नंबर जांचें।',
             });
-             // It's tricky to programmatically reset invisible reCAPTCHA. Often, it resets on its own.
-             // For a better user experience, guiding the user to retry is the simplest approach.
+             if (window.recaptchaVerifier) {
+                window.recaptchaVerifier.render().then((widgetId) => {
+                    if (typeof (window as any).grecaptcha !== 'undefined') {
+                        (window as any).grecaptcha.reset(widgetId);
+                    }
+                });
+            }
         } finally {
             setLoading(false);
         }
