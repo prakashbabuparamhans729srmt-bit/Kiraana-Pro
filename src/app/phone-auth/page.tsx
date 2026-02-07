@@ -45,30 +45,36 @@ export default function MobileAuthPage() {
     const [otp, setOtp] = useState('');
     const [loading, setLoading] = useState(false);
 
+    const recaptchaContainerRef = useRef<HTMLDivElement>(null);
     const recaptchaVerifierRef = useRef<RecaptchaVerifier | null>(null);
     const confirmationResultRef = useRef<ConfirmationResult | null>(null);
 
     useEffect(() => {
-        if (!auth || recaptchaVerifierRef.current) return;
+        if (!auth || !recaptchaContainerRef.current) return;
 
-        const recaptchaContainer = document.getElementById('recaptcha-container');
-        if (recaptchaContainer) {
-            recaptchaContainer.innerHTML = '';
-        }
-
-        const verifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+        // Ensure the container is empty before initializing
+        recaptchaContainerRef.current.innerHTML = '';
+        
+        const verifier = new RecaptchaVerifier(auth, recaptchaContainerRef.current, {
             'size': 'invisible',
             'callback': () => {
                 console.log("reCAPTCHA auto-verified.");
             },
             'expired-callback': () => {
                 toast({
+                    variant: "destructive",
                     title: "reCAPTCHA समाप्त हो गया",
                     description: "कृपया OTP दोबारा भेजें।",
                 });
             }
         });
         recaptchaVerifierRef.current = verifier;
+
+        // Cleanup function to avoid memory leaks
+        return () => {
+            verifier.clear();
+        };
+
     }, [auth, toast]);
 
     useEffect(() => {
@@ -177,11 +183,11 @@ export default function MobileAuthPage() {
   return (
     <AuthLayout activeStep={1}>
         <div className="w-full max-w-sm mx-auto">
-            <Link href="/" className="absolute top-8 left-8 p-2 rounded-full hover:bg-muted transition-colors">
+            <Link href="/" className="absolute top-8 left-8 p-2 rounded-full hover:bg-muted transition-colors hidden lg:inline-flex">
                 <ArrowLeft className="h-6 w-6" />
                 <span className="sr-only">वापस जाएं</span>
             </Link>
-            <div id="recaptcha-container" />
+            <div ref={recaptchaContainerRef}></div>
             <div className="text-center">
                 <h1 className="text-3xl font-bold text-foreground">
                     मोबाइल नंबर से जारी रखें
