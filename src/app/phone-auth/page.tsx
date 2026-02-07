@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -30,27 +30,46 @@ const indianStates = [
   "लक्षद्वीप", "पुडुचेरी"
 ];
 
-declare global {
-    interface Window {
-        recaptchaVerifier?: RecaptchaVerifier;
-        confirmationResult?: ConfirmationResult;
-        grecaptcha?: any;
-    }
-}
-
 
 export default function MobileAuthPage() {
     const { createUserProfile, isAuthLoading, currentUser } = useAppContext();
     const router = useRouter();
     const searchParams = useSearchParams();
     const auth = useAuth();
+    const { toast } = useToast();
+    
     const [step, setStep] = useState<'details' | 'otp'>('details');
     const [name, setName] = useState('');
     const [state, setState] = useState('');
     const [mobile, setMobile] = useState('');
     const [otp, setOtp] = useState('');
     const [loading, setLoading] = useState(false);
-    const { toast } = useToast();
+
+    const recaptchaVerifierRef = useRef<RecaptchaVerifier | null>(null);
+    const confirmationResultRef = useRef<ConfirmationResult | null>(null);
+
+    useEffect(() => {
+        if (!auth || recaptchaVerifierRef.current) return;
+
+        const recaptchaContainer = document.getElementById('recaptcha-container');
+        if (recaptchaContainer) {
+            recaptchaContainer.innerHTML = '';
+        }
+
+        const verifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+            'size': 'invisible',
+            'callback': () => {
+                console.log("reCAPTCHA auto-verified.");
+            },
+            'expired-callback': () => {
+                toast({
+                    title: "reCAPTCHA समाप्त हो गया",
+                    description: "कृपया OTP दोबारा भेजें।",
+                });
+            }
+        });
+        recaptchaVerifierRef.current = verifier;
+    }, [auth, toast]);
 
     useEffect(() => {
         if (!isAuthLoading && currentUser) {
@@ -80,18 +99,16 @@ export default function MobileAuthPage() {
 
         setLoading(true);
         try {
-            // Just-in-time verifier creation for robustness
-            const verifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
-                'size': 'invisible',
-                'callback': (response: any) => {
-                    console.log("reCAPTCHA auto-verified, ready to send OTP.");
-                },
-            });
-            window.recaptchaVerifier = verifier;
-
+            const verifier = recaptchaVerifierRef.current;
+            if (!verifier) {
+                throw new Error("reCAPTCHA अभी तैयार नहीं है। कृपया कुछ सेकंड प्रतीक्षा करें।");
+            }
+            
             const phoneNumber = `+91${mobile}`;
             const confirmationResult = await signInWithPhoneNumber(auth, phoneNumber, verifier);
-            window.confirmationResult = confirmationResult;
+            
+            confirmationResultRef.current = confirmationResult;
+            
             setStep('otp');
             toast({
                 title: "OTP भेजा गया!",
@@ -99,12 +116,10 @@ export default function MobileAuthPage() {
             });
         } catch (error) {
             console.error("OTP भेजने में त्रुटि:", error);
-            // Attempt to reset reCAPTCHA widget if it exists, as it might be in a failed state
-            if (window.grecaptcha && window.recaptchaVerifier) {
-                window.recaptchaVerifier.render().then((widgetId) => {
-                   if(window.grecaptcha) {
-                       window.grecaptcha.reset(widgetId);
-                   }
+            const verifier = recaptchaVerifierRef.current;
+            if (verifier) {
+                verifier.render().then((widgetId) => {
+                    (window as any).grecaptcha?.reset(widgetId);
                 });
             }
             toast({
@@ -122,7 +137,7 @@ export default function MobileAuthPage() {
         setLoading(true);
 
         try {
-            const confirmationResult = window.confirmationResult;
+            const confirmationResult = confirmationResultRef.current;
             if (!confirmationResult) {
                 throw new Error("पहले OTP भेजें।");
             }
@@ -162,6 +177,10 @@ export default function MobileAuthPage() {
   return (
     <AuthLayout activeStep={1}>
         <div className="w-full max-w-sm mx-auto">
+            <Link href="/" className="absolute top-8 left-8 p-2 rounded-full hover:bg-muted transition-colors">
+                <ArrowLeft className="h-6 w-6" />
+                <span className="sr-only">वापस जाएं</span>
+            </Link>
             <div id="recaptcha-container" />
             <div className="text-center">
                 <h1 className="text-3xl font-bold text-foreground">
