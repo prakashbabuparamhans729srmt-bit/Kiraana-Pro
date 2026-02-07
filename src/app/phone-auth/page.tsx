@@ -4,16 +4,8 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import AppLogo from '@/components/common/AppLogo';
 import { Loader2, ArrowLeft } from 'lucide-react';
 import {
   Select,
@@ -26,6 +18,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAppContext } from '@/lib/app-provider';
 import { useAuth } from '@/firebase';
 import { RecaptchaVerifier, signInWithPhoneNumber, type ConfirmationResult } from 'firebase/auth';
+import AuthLayout from '@/components/common/AuthLayout';
 
 const indianStates = [
   "आंध्र प्रदेश", "अरुणाचल प्रदेश", "असम", "बिहार", "छत्तीसगढ़", "गोवा", "गुजरात",
@@ -160,117 +153,113 @@ export default function MobileAuthPage() {
 
     if (isAuthLoading || (!isAuthLoading && currentUser)) {
       return (
-          <div className="flex min-h-screen items-center justify-center">
+          <div className="flex min-h-screen items-center justify-center bg-background">
               <Loader2 className="h-10 w-10 animate-spin text-primary" />
           </div>
       );
     }
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8 bg-background">
-      <div id="recaptcha-container" />
-      <Card className="w-full max-w-sm mx-auto shadow-2xl relative">
-        <Link href="/" passHref>
-          <Button variant="ghost" size="icon" className="absolute top-4 left-4 text-muted-foreground hover:text-foreground z-10">
-              <ArrowLeft className="h-5 w-5" />
-              <span className="sr-only">वापस जाएं</span>
-          </Button>
-        </Link>
-        <CardHeader className="text-center pt-12">
-          <div className="mx-auto mb-4">
-            <AppLogo />
-          </div>
-          <CardTitle className="text-2xl font-headline text-primary">
-            मोबाइल नंबर से जारी रखें
-          </CardTitle>
-          <CardDescription>
-            शुरू करने के लिए कृपया अपनी जानकारी भरें।
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-
-            {step === 'details' && (
-                <form onSubmit={handleSendOtp} className="space-y-4">
-                    <div className="space-y-2">
-                        <Label htmlFor="name">आपका नाम</Label>
-                        <Input
-                            id="name"
-                            placeholder="जैसे, राजू कुमार"
-                            required
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                        />
-                    </div>
-                    <div className="space-y-2">
-                        <Label htmlFor="state">आपका राज्य</Label>
-                        <Select onValueChange={setState} value={state} required>
-                            <SelectTrigger>
-                                <SelectValue placeholder="अपना राज्य चुनें" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                {indianStates.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}
-                            </SelectContent>
-                        </Select>
-                    </div>
-                    <div className="space-y-2">
-                        <Label htmlFor="mobile">मोबाइल नंबर</Label>
-                        <div className="flex items-center">
-                            <span className="h-10 flex items-center justify-center rounded-l-md border border-r-0 border-input bg-muted px-3 text-sm">
-                                +91
-                            </span>
+    <AuthLayout activeStep={1}>
+        <div className="w-full max-w-sm mx-auto">
+            <div id="recaptcha-container" />
+            <div className="text-center">
+                <h1 className="text-3xl font-bold text-foreground">
+                    मोबाइल नंबर से जारी रखें
+                </h1>
+                <p className="text-muted-foreground mt-2">
+                    शुरू करने के लिए कृपया अपनी जानकारी भरें।
+                </p>
+            </div>
+            
+            <div className="space-y-6 mt-8">
+                {step === 'details' && (
+                    <form onSubmit={handleSendOtp} className="space-y-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="name">आपका नाम</Label>
                             <Input
-                                id="mobile"
-                                type="tel"
-                                placeholder="9876543210"
+                                id="name"
+                                placeholder="जैसे, राजू कुमार"
                                 required
-                                value={mobile}
-                                onChange={(e) => setMobile(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                                className="rounded-l-none"
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
                             />
                         </div>
-                    </div>
-                    <Button type="submit" className="w-full" disabled={loading}>
-                        {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                        {loading ? 'कृपया प्रतीक्षा करें...' : 'OTP भेजें'}
-                    </Button>
-                </form>
-            )}
+                        <div className="space-y-2">
+                            <Label htmlFor="state">आपका राज्य</Label>
+                            <Select onValueChange={setState} value={state} required>
+                                <SelectTrigger>
+                                    <SelectValue placeholder="अपना राज्य चुनें" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {indianStates.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+                                </SelectContent>
+                            </Select>
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="mobile">मोबाइल नंबर</Label>
+                            <div className="flex items-center">
+                                <span className="h-10 flex items-center justify-center rounded-l-md border border-r-0 border-input bg-muted px-3 text-sm">
+                                    +91
+                                </span>
+                                <Input
+                                    id="mobile"
+                                    type="tel"
+                                    placeholder="9876543210"
+                                    required
+                                    value={mobile}
+                                    onChange={(e) => setMobile(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                                    className="rounded-l-none"
+                                />
+                            </div>
+                        </div>
+                        <Button type="submit" className="w-full" disabled={loading}>
+                            {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                            {loading ? 'कृपया प्रतीक्षा करें...' : 'OTP भेजें'}
+                        </Button>
+                    </form>
+                )}
 
-            {step === 'otp' && (
-                 <form onSubmit={handleVerifyOtp} className="space-y-4">
-                    <div className="text-center text-sm text-muted-foreground">
-                        <p>हमने <span className="font-bold text-foreground">+91 {mobile}</span> पर एक OTP भेजा है।</p>
-                    </div>
-                    <div className="space-y-2">
-                        <Label htmlFor="otp">OTP दर्ज करें</Label>
-                        <Input
-                            id="otp"
-                            type="tel"
-                            placeholder="6-अंकीय OTP"
-                            maxLength={6}
-                            value={otp}
-                            onChange={(e) => setOtp(e.target.value)}
-                            required
-                        />
-                    </div>
-                    
-                     <Button type="submit" className="w-full" disabled={loading || otp.length < 6}>
-                        {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                        {loading ? 'वेरीफाई हो रहा है...' : 'वेरीफाई करें और लॉग इन करें'}
-                    </Button>
+                {step === 'otp' && (
+                    <form onSubmit={handleVerifyOtp} className="space-y-4">
+                        <div className="text-center text-sm text-muted-foreground">
+                            <p>हमने <span className="font-bold text-foreground">+91 {mobile}</span> पर एक OTP भेजा है।</p>
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="otp">OTP दर्ज करें</Label>
+                            <Input
+                                id="otp"
+                                type="tel"
+                                placeholder="6-अंकीय OTP"
+                                maxLength={6}
+                                value={otp}
+                                onChange={(e) => setOtp(e.target.value)}
+                                required
+                            />
+                        </div>
+                        
+                        <Button type="submit" className="w-full" disabled={loading || otp.length < 6}>
+                            {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                            {loading ? 'वेरीफाई हो रहा है...' : 'वेरीफाई करें और लॉग इन करें'}
+                        </Button>
 
-                    <Button variant="link" className="w-full" onClick={() => {
-                        setStep('details');
-                        setOtp('');
-                    }}
-                    disabled={loading}>
-                        <ArrowLeft className="mr-2 h-4 w-4" />
-                        मोबाइल नंबर बदलें
-                    </Button>
-                </form>
-            )}
-        </CardContent>
-      </Card>
-    </main>
+                        <Button variant="link" className="w-full" onClick={() => {
+                            setStep('details');
+                            setOtp('');
+                        }}
+                        disabled={loading}>
+                            <ArrowLeft className="mr-2 h-4 w-4" />
+                            मोबाइल नंबर बदलें
+                        </Button>
+                    </form>
+                )}
+                 <div className="mt-4 text-center text-sm">
+                    <Link href="/" className="underline">
+                        दूसरे लॉगिन विकल्पों पर वापस जाएं
+                    </Link>
+                </div>
+            </div>
+        </div>
+    </AuthLayout>
   );
 }
