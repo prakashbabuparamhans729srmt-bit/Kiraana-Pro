@@ -77,14 +77,18 @@ export default function ProfilePage() {
                             <Input id="phone" type="tel" defaultValue="+91 12345 67890" />
                             </div>
                             <div className="grid gap-2">
+                                <Label htmlFor="gst-number">GST नंबर</Label>
+                                <Input id="gst-number" placeholder="जैसे, 27ABCDE1234F1Z5" />
+                            </div>
+                            <div className="grid gap-2">
                             <Label htmlFor="address">दुकान का पता</Label>
                             <Input id="address" defaultValue="123, मॉडल टाउन, दिल्ली" />
                             </div>
-                            <div className="grid gap-2">
+                             <div className="grid gap-2">
                             <Label htmlFor="timing">स्टोर टाइमिंग</Label>
                             <Input id="timing" defaultValue="8 AM - 10 PM" />
                             </div>
-                             <div className="grid gap-2">
+                             <div className="grid gap-2 md:col-span-2">
                             <Label htmlFor="tagline">स्टोर टैगलाइन</Label>
                             <Input id="tagline" defaultValue="सबसे ताज़ा, सबसे सस्ता" />
                             </div>
