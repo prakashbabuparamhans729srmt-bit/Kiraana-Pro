@@ -11,7 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { kiranaAssistant } from '@/ai/flows/kirana-assistant';
 import { useUser, useFirestore, useAuth } from '@/firebase';
 import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
-import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
+import { GoogleAuthProvider, signInWithPopup, signInAnonymously as firebaseSignInAnonymously } from 'firebase/auth';
 
 
 // Types
@@ -86,6 +86,7 @@ interface AppContextType {
     isAuthLoading: boolean;
     createUserProfile: (uid: string, data: Partial<AppUser>) => Promise<void>;
     signInWithGoogle: () => Promise<void>;
+    signInAnonymously: () => Promise<void>;
 }
 
 // Create Context
@@ -160,7 +161,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
                 } else {
                     // If profile doesn't exist, create it from Firebase Auth info
                     await createUserProfile(firebaseUser.uid, {
-                        name: firebaseUser.displayName || 'नया उपयोगकर्ता',
+                        name: firebaseUser.isAnonymous ? 'अतिथि' : firebaseUser.displayName || 'नया उपयोगकर्ता',
                         phone: firebaseUser.phoneNumber || null,
                     });
                 }
@@ -193,9 +194,35 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
             throw error; // Re-throw to be caught by the UI
         }
     };
+    
+    const signInAnonymously = async () => {
+        if (!auth) throw new Error("Firebase Auth not initialized");
+        try {
+            const result = await firebaseSignInAnonymously(auth);
+            const user = result.user;
+            const userProfile = await getUserProfile(user.uid);
+            if (!userProfile) {
+                 await createUserProfile(user.uid, {
+                    name: 'अतिथि',
+                    state: 'अज्ञात',
+                });
+            }
+        } catch (error) {
+            console.error("Error during anonymous sign-in:", error);
+            throw error;
+        }
+    };
 
 
     const addProduct = (product: Omit<InventoryItem, 'id' | 'imageId'>) => {
+        if (firebaseUser?.isAnonymous) {
+            toast({
+                variant: 'destructive',
+                title: 'लॉगिन आवश्यक है',
+                description: 'प्रोडक्ट जोड़ने के लिए कृपया साइन-अप करें।',
+            });
+            return;
+        }
         const newProduct: InventoryItem = {
             id: inventory.reduce((maxId, item) => Math.max(item.id, maxId), 0) + 1,
             ...product,
@@ -209,6 +236,14 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const addCustomer = (customer: Omit<Customer, 'id' | 'avatarId'>) => {
+        if (firebaseUser?.isAnonymous) {
+            toast({
+                variant: 'destructive',
+                title: 'लॉगिन आवश्यक है',
+                description: 'ग्राहक जोड़ने के लिए कृपया साइन-अप करें।',
+            });
+            return;
+        }
         const newCustomer: Customer = {
             id: customers.reduce((maxId, item) => Math.max(Number(item.id), maxId), 0) + 1,
             ...customer,
@@ -222,6 +257,14 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const addSupplier = (supplier: Omit<Supplier, 'id' | 'lastOrder'>) => {
+        if (firebaseUser?.isAnonymous) {
+            toast({
+                variant: 'destructive',
+                title: 'लॉगिन आवश्यक है',
+                description: 'सप्लायर जोड़ने के लिए कृपया साइन-अप करें।',
+            });
+            return;
+        }
         const newSupplier: Supplier = {
             id: suppliers.reduce((maxId, item) => Math.max(item.id, maxId), 0) + 1,
             ...supplier,
@@ -235,6 +278,14 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const addOrder = (order: Omit<Order, 'id' | 'date' | 'status'>) => {
+        if (firebaseUser?.isAnonymous) {
+            toast({
+                variant: 'destructive',
+                title: 'लॉगिन आवश्यक है',
+                description: 'ऑर्डर बनाने के लिए कृपया साइन-अप करें। अतिथि उपयोगकर्ता ऑर्डर नहीं बना सकते।',
+            });
+            return;
+        }
         const newOrder: Order = {
             id: `ORD-${Date.now()}`,
             ...order,
@@ -327,7 +378,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     return (
         <AppContext.Provider value={{ 
             inventory, customers, suppliers, orders, deliveries, addProduct, addCustomer, addSupplier, addOrder, updateInventoryStock, getProductById, messages, inputValue, loading, setInputValue, sendMessage,
-            currentUser, isAuthLoading, createUserProfile, signInWithGoogle
+            currentUser, isAuthLoading, createUserProfile, signInWithGoogle, signInAnonymously
         }}>
             {children}
         </AppContext.Provider>

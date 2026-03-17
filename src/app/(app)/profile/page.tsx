@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { User, Camera, Settings, Globe, CreditCard, Lock, Smartphone } from "lucide-react";
+import { User, Camera, Settings, Globe, CreditCard, Lock, Smartphone, Sun, Moon, Laptop } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useToast } from "@/hooks/use-toast";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -14,7 +14,7 @@ import { useTheme } from "@/components/common/theme-provider";
 export default function ProfilePage() {
   const userAvatar = PlaceHolderImages.find(img => img.id === 'sidebar-user-avatar');
   const { toast } = useToast();
-  const { theme, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   
   const handleSave = () => {
     toast({
@@ -126,13 +126,25 @@ export default function ProfilePage() {
                      <CardContent className="space-y-4">
                         <div className="flex items-center justify-between rounded-lg border p-3">
                             <div className="space-y-0.5">
-                                <Label>डार्क मोड</Label>
-                                <CardDescription>ऐप में डार्क मोड ऑन/ऑफ करें।</CardDescription>
+                                <Label>ऐप थीम</Label>
+                                <CardDescription>ऐप का लुक डार्क, लाइट या सिस्टम डिफॉल्ट पर सेट करें।</CardDescription>
                             </div>
-                            <Switch 
-                                checked={theme === 'dark'}
-                                onCheckedChange={toggleTheme}
-                            />
+                            <Tabs onValueChange={(v) => setTheme(v as any)} value={theme} className="w-auto">
+                                <TabsList>
+                                    <TabsTrigger value="light" className="gap-1">
+                                        <Sun className="h-4 w-4" />
+                                        लाइट
+                                    </TabsTrigger>
+                                    <TabsTrigger value="dark" className="gap-1">
+                                        <Moon className="h-4 w-4" />
+                                        डार्क
+                                    </TabsTrigger>
+                                    <TabsTrigger value="system" className="gap-1">
+                                        <Laptop className="h-4 w-4" />
+                                        सिस्टम
+                                    </TabsTrigger>
+                                </TabsList>
+                            </Tabs>
                         </div>
                          <div className="flex items-center justify-between rounded-lg border p-3">
                             <div className="space-y-0.5">

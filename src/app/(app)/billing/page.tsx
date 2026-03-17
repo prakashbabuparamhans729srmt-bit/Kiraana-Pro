@@ -13,6 +13,7 @@ import {
   CreditCard,
   Landmark,
   Wallet,
+  Mic,
 } from 'lucide-react';
 import {
   Card,
@@ -52,6 +53,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import VoiceSearchModal from '@/components/common/VoiceSearchModal';
 
 const getProductImage = (
   imageId: string | undefined
@@ -70,6 +72,7 @@ export default function BillingPage() {
     addOrder,
     updateInventoryStock,
     getProductById,
+    currentUser,
   } = useAppContext();
 
   const [cart, setCart] = useState<OrderItem[]>([]);
@@ -77,6 +80,8 @@ export default function BillingPage() {
   const [selectedCustomer, setSelectedCustomer] = useState(customers[0]);
   const [isCustomerDialogOpen, setIsCustomerDialogOpen] = useState(false);
   const [customerSearchTerm, setCustomerSearchTerm] = useState('');
+  const [isVoiceModalOpen, setIsVoiceModalOpen] = useState(false);
+  
   const selectedCustomerImage = PlaceHolderImages.find(
     img => img.id === selectedCustomer.avatarId
   );
@@ -84,6 +89,23 @@ export default function BillingPage() {
   const quickAddItems = quickAddProductIds
     .map(id => getProductById(id))
     .filter(Boolean);
+    
+  const handleMicClick = () => {
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      toast({
+        variant: 'destructive',
+        title: 'Voice Recognition Not Supported',
+        description: 'Your browser does not support voice recognition.',
+      });
+      return;
+    }
+    setIsVoiceModalOpen(true);
+  };
+  
+  const handleVoiceSearchResult = (transcript: string) => {
+    setSearchTerm(transcript);
+  };
 
   const getIconForProduct = (productId: number) => {
     const product = getProductById(productId);
@@ -205,16 +227,19 @@ export default function BillingPage() {
       discount,
       total,
     });
+    
+    // addOrder shows a toast if user is guest. We only want to proceed if not guest.
+    if (!currentUser?.name.includes('अतिथि')) {
+        cart.forEach(item => {
+          updateInventoryStock(item.id, item.quantity);
+        });
 
-    cart.forEach(item => {
-      updateInventoryStock(item.id, item.quantity);
-    });
-
-    clearCart();
-    toast({
-      title: 'बिल बन गया!',
-      description: 'ऑर्डर सफलतापूर्वक बन गया है और इन्वेंटरी अपडेट हो गई है।',
-    });
+        clearCart();
+        toast({
+          title: 'बिल बन गया!',
+          description: 'ऑर्डर सफलतापूर्वक बन गया है और इन्वेंटरी अपडेट हो गई है।',
+        });
+    }
   };
 
   const filteredProducts = inventory.filter(item =>
@@ -243,14 +268,20 @@ export default function BillingPage() {
                     </div>
                     प्रोडक्ट्स
                   </div>
-                  <div className="relative w-full max-w-xs">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                    <Input
-                      placeholder="प्रोडक्ट खोजें या स्कैन करें..."
-                      className="pl-10 bg-background/70"
-                      value={searchTerm}
-                      onChange={e => setSearchTerm(e.target.value)}
-                    />
+                   <div className="flex w-full max-w-sm items-center gap-2">
+                    <div className="relative w-full">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                      <Input
+                        placeholder="प्रोडक्ट खोजें या स्कैन करें..."
+                        className="pl-10 bg-background/70"
+                        value={searchTerm}
+                        onChange={e => setSearchTerm(e.target.value)}
+                      />
+                    </div>
+                    <Button type="button" variant="outline" size="icon" onClick={handleMicClick}>
+                      <Mic className="h-4 w-4" />
+                      <span className="sr-only">Search with voice</span>
+                    </Button>
                   </div>
                 </CardTitle>
               </CardHeader>
@@ -602,6 +633,11 @@ export default function BillingPage() {
           </ScrollArea>
         </DialogContent>
       </Dialog>
+      <VoiceSearchModal
+        open={isVoiceModalOpen}
+        onOpenChange={setIsVoiceModalOpen}
+        onTranscript={handleVoiceSearchResult}
+      />
     </>
   );
 }

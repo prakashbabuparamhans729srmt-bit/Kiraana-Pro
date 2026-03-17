@@ -3,18 +3,20 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import AppLogo from '@/components/common/AppLogo';
-import { Smartphone, Mail, Loader2 } from 'lucide-react';
+import { Smartphone, Mail, Loader2, User } from 'lucide-react';
 import { GoogleIcon } from '@/components/icons/GoogleIcon';
 import { useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAppContext } from '@/lib/app-provider';
 import AuthLayout from '@/components/common/AuthLayout';
+import { useToast } from '@/hooks/use-toast';
 
 
 export default function WelcomePage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { currentUser, isAuthLoading } = useAppContext();
+  const { currentUser, isAuthLoading, signInAnonymously } = useAppContext();
+  const { toast } = useToast();
 
   useEffect(() => {
     if (!isAuthLoading && currentUser) {
@@ -22,6 +24,25 @@ export default function WelcomePage() {
       router.push(redirectUrl);
     }
   }, [currentUser, isAuthLoading, router, searchParams]);
+  
+  const handleGuestSignIn = async () => {
+    try {
+      await signInAnonymously();
+      toast({
+        title: 'अतिथि मोड में लॉग इन!',
+        description: 'आपको कमांड सेंटर पर रीडायरेक्ट किया जा रहा है...',
+      });
+      router.push('/dashboard');
+    } catch (error) {
+       toast({
+        variant: 'destructive',
+        title: 'अतिथि लॉगिन में त्रुटि',
+        description: 'लॉगिन करने में एक समस्या हुई। कृपया पुनः प्रयास करें।',
+      });
+      console.error("Anonymous sign in error", error);
+    }
+  };
+
 
   if (isAuthLoading || currentUser) {
     return (
@@ -59,6 +80,12 @@ export default function WelcomePage() {
                     मोबाइल नंबर से जारी रखें
                 </Link>
             </Button>
+            <Button asChild className="w-full" size="lg" variant="secondary">
+                <Link href="/google-auth/login">
+                    <Mail className="mr-2 h-5 w-5" />
+                    ईमेल से जारी रखें
+                </Link>
+            </Button>
             <div className="relative">
                 <div className="absolute inset-0 flex items-center">
                     <span className="w-full border-t" />
@@ -69,11 +96,9 @@ export default function WelcomePage() {
                     </span>
                 </div>
             </div>
-            <Button asChild className="w-full" size="lg" variant="secondary">
-                <Link href="/google-auth/login">
-                    <Mail className="mr-2 h-5 w-5" />
-                    ईमेल से जारी रखें
-                </Link>
+            <Button onClick={handleGuestSignIn} className="w-full" size="lg" variant="ghost">
+                <User className="mr-2 h-5 w-5" />
+                अतिथि के रूप में जारी रखें
             </Button>
           </div>
         </div>
