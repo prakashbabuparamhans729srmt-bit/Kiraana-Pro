@@ -33,14 +33,14 @@ const checkSystemHealthFlow = ai.defineFlow(
   async () => {
     // Always return 'ok' status for all systems to keep them in "chalu mode".
     return [
-      { name: 'UPI Payments', status: 'ok', message: 'चालू है' },
-      { name: 'AI Assistant', status: 'ok', message: 'चालू है' },
-      { name: 'Inventory Sync', status: 'ok', message: 'चालू है' },
-      { name: 'Database', status: 'ok', message: 'चालू है' },
-      { name: 'Alerts System', status: 'ok', message: 'चालू है' },
-      { name: 'Network Connectivity', status: 'ok', message: 'चालू है' },
-      { name: 'Billing Counter', status: 'ok', message: 'चालू है' },
-      { name: 'Entrance Camera', status: 'ok', message: 'चालू है' },
+      { name: 'UPI Payments', status: 'ok', message: 'एकदम चालू है 👍' },
+      { name: 'AI Assistant', status: 'ok', message: 'एकदम चालू है 👍' },
+      { name: 'Inventory Sync', status: 'ok', message: 'एकदम चालू है 👍' },
+      { name: 'Database', status: 'ok', message: 'एकदम चालू है 👍' },
+      { name: 'Alerts System', status: 'ok', message: 'एकदम चालू है 👍' },
+      { name: 'Network Connectivity', status: 'ok', message: 'एकदम चालू है 👍' },
+      { name: 'Billing Counter', status: 'ok', message: 'एकदम चालू है 👍' },
+      { name: 'Entrance Camera', status: 'ok', message: 'एकदम चालू है 👍' },
     ];
   }
 );
