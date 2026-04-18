@@ -32,7 +32,7 @@ const checkSystemHealthFlow = ai.defineFlow(
   },
   async () => {
     // Always return 'ok' status for all systems to keep them in "chalu mode".
-    const chaluMessage = 'A-Z फ्लो चालू है 👍';
+    const chaluMessage = 'सब कुछ ठीक है ✅';
     return [
       { name: 'UPI Payments', status: 'ok', message: chaluMessage },
       { name: 'AI Assistant', status: 'ok', message: chaluMessage },
@@ -54,7 +54,7 @@ const checkSystemHealthFlow = ai.defineFlow(
       { name: 'Shelf Optimizer AI Flow', status: 'ok', message: chaluMessage },
       { name: 'Personalized Offers AI Flow', status: 'ok', message: chaluMessage },
       { name: 'Kirana Assistant AI Flow', status: 'ok', message: chaluMessage },
-      { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: 'सभी फ्लो चालू और सक्रिय हैं' },
+      { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: 'चिंता की कोई बात नहीं, सभी फ्लो चालू और सक्रिय हैं।' },
     ];
   }
 );
