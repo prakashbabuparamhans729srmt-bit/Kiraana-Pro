@@ -219,7 +219,7 @@ export default function DashboardPage() {
           <div className="flex items-start gap-3">
             <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
             <p className="font-semibold">
-              <span className="font-bold">A to z esh web app flow:</span> <span className="text-green-200 font-bold">हमेशा चालू है।</span> कोई चिंता की बात नहीं।
+              <span className="font-bold">A to z esh web app flow:</span> <span className="text-green-200 font-bold">हमेशा चालू है, कभी बंद नहीं होता।</span> कोई चिंता की बात नहीं।
             </p>
           </div>
           <div className="flex items-start gap-3">
