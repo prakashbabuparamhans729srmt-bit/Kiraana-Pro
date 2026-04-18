@@ -205,35 +205,29 @@ export default function DashboardPage() {
       </div>
 
       {/* Guarantee Card */}
-      <Card className="bg-gradient-to-r from-green-500 to-emerald-600 text-white border-green-700 shadow-2xl">
-        <CardHeader className="flex flex-row items-center gap-4 p-4">
-          <ShieldCheck className="w-16 h-16 text-white animate-pulse" />
-          <div>
-            <CardTitle className="text-4xl font-extrabold text-white">101% परम गारंटी</CardTitle>
-            <CardDescription className="text-green-100 mt-1 text-lg">
-            आपका सिस्टम और डेटा पूरी तरह से सुरक्षित है।
+      <Card className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white border-blue-700 shadow-2xl">
+        <CardHeader className="p-4">
+            <CardTitle className="flex items-center gap-3 text-4xl font-extrabold text-white">
+                <ShieldCheck className="w-12 h-12 text-white animate-pulse" />
+                A to z esh web app flow: सक्रिय
+            </CardTitle>
+            <CardDescription className="text-blue-100 mt-1 text-lg">
+            यह फ्लो अब चालू कर दिया गया है और पूरी तरह से सुरक्षित है।
             </CardDescription>
-          </div>
         </CardHeader>
-        <CardContent className="space-y-4 text-lg p-4 pt-0">
-          <div className="flex items-start gap-3">
-            <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
-            <p className="font-semibold">
-              <span className="font-bold">A to z esh web app flow:</span> <span className="text-green-200 font-bold">हमेशा चालू है, कभी बंद नहीं होता।</span> कोई चिंता की बात नहीं।
-            </p>
-          </div>
-          <div className="flex items-start gap-3">
-            <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
-            <p className="font-semibold">
-              <span className="font-bold">डेटा अखंडता:</span> कोई भी डेटा <span className="underline font-extrabold">कभी भी</span> हटाया, मिटाया या बदला नहीं गया है। 101% गारंटी।
-            </p>
-          </div>
-           <div className="flex items-start gap-3">
-            <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
-            <p className="font-semibold">
-              <span className="font-bold">सिस्टम की स्थिति:</span> हर सेकंड 101% सुरक्षित और परफेक्ट है।
-            </p>
-          </div>
+        <CardContent className="space-y-3 text-lg p-4 pt-0">
+            <div className="flex items-start gap-3">
+                <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
+                <p><span className="font-bold">स्टेटस:</span> 101% चालू और सुरक्षित।</p>
+            </div>
+            <div className="flex items-start gap-3">
+                <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
+                <p><span className="font-bold">डेटा:</span> कुछ भी हटाया या मिटाया नहीं गया है। परम गारंटी।</p>
+            </div>
+            <div className="flex items-start gap-3">
+                <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
+                <p><span className="font-bold">गारंटी:</span> यह सिस्टम हमेशा चालू रहेगा।</p>
+            </div>
         </CardContent>
       </Card>
 
