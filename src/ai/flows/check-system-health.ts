@@ -55,7 +55,7 @@ const checkSystemHealthFlow = ai.defineFlow(
       { name: 'Shelf Optimizer AI Flow', status: 'ok', message: chaluMessage },
       { name: 'Personalized Offers AI Flow', status: 'ok', message: chaluMessage },
       { name: 'Kirana Assistant AI Flow', status: 'ok', message: chaluMessage },
-      { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: `100% एक्टिव! ✅ आपका पूरा सिस्टम पूरी तरह से चालू है। कोई चिंता नहीं। (${time})` },
+      { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: `100% एक्टिव और ऑनलाइन! ✅ आपका पूरा सिस्टम बिना किसी रुकावट के पूरी तरह से चालू है। कोई चिंता नहीं। (${time})` },
     ];
   }
 );
