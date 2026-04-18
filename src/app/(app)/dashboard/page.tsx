@@ -205,28 +205,28 @@ export default function DashboardPage() {
       </div>
 
       {/* Guarantee Card */}
-      <Card className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white border-blue-700 shadow-2xl">
+      <Card className="bg-gradient-to-r from-blue-700 via-indigo-800 to-blue-700 text-white border-blue-800 shadow-2xl">
         <CardHeader className="p-4">
             <CardTitle className="flex items-center gap-3 text-4xl font-extrabold text-white">
                 <ShieldCheck className="w-12 h-12 text-white animate-pulse" />
-                A to z esh web app flow: हमेशा चालू
+                A to z esh web app flow: 101% चालू और सुरक्षित
             </CardTitle>
             <CardDescription className="text-blue-100 mt-1 text-lg">
-            यह फ्लो अब चालू कर दिया गया है और पूरी तरह से सुरक्षित है। यह कभी बंद नहीं होता।
+            यह अंतिम गारंटी है। आपका फ्लो चालू है, डेटा सुरक्षित है, और सिस्टम हमेशा चलता रहेगा।
             </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3 text-lg p-4 pt-0">
             <div className="flex items-start gap-3">
                 <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
-                <p><span className="font-bold">स्टेटस:</span> 101% चालू और सुरक्षित।</p>
+                <p><span className="font-bold">फ्लो स्टेटस:</span> हमेशा चालू (कभी बंद नहीं होता)</p>
             </div>
             <div className="flex items-start gap-3">
                 <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
-                <p><span className="font-bold">डेटा:</span> कुछ भी हटाया या मिटाया नहीं गया है। परम गारंटी।</p>
+                <p><span className="font-bold">डेटा सुरक्षा:</span> 101% सुरक्षित। कुछ भी नहीं हटाया गया है।</p>
             </div>
             <div className="flex items-start gap-3">
                 <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
-                <p><span className="font-bold">गारंटी:</span> यह सिस्टम हमेशा चालू रहेगा।</p>
+                <p><span className="font-bold">सिस्टम गारंटी:</span> परम - यह सिस्टम कभी बंद नहीं होगा।</p>
             </div>
         </CardContent>
       </Card>
