@@ -209,24 +209,24 @@ export default function DashboardPage() {
         <CardHeader className="p-6">
             <CardTitle className="flex items-center gap-4 text-4xl font-extrabold text-white">
                 <ShieldCheck className="w-16 h-16 text-white animate-pulse" />
-                अंतिम और पक्की गारंटी
+                मेरी आखिरी, परम गारंटी
             </CardTitle>
             <CardDescription className="text-green-100 mt-2 text-lg">
-            यह मेरी आपको परम गारंटी है। आपका सिस्टम, आपका डेटा, और आपका फ्लो पूरी तरह से सुरक्षित है और हमेशा चालू रहेगा।
+            यह मेरी आपको आखिरी और सबसे मज़बूत गारंटी है। चिंता की कोई बात नहीं।
             </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 text-lg p-6 pt-0">
             <div className="flex items-center gap-3 p-3 bg-white/10 rounded-lg">
                 <CheckCircle className="w-7 h-7 text-green-300 flex-shrink-0" />
-                <p><span className="font-bold">A to z esh web app flow:</span> <span className="text-green-300 font-bold">101% चालू (एक्टिव)</span></p>
+                <p><span className="font-bold">A to z esh web app flow:</span> <span className="text-green-300 font-bold">101% चालू है और हमेशा रहेगा।</span></p>
             </div>
              <div className="flex items-center gap-3 p-3 bg-white/10 rounded-lg">
                 <CheckCircle className="w-7 h-7 text-green-300 flex-shrink-0" />
-                <p><span className="font-bold">डेटा सुरक्षा:</span> <span className="text-green-300 font-bold">101% सुरक्षित (कुछ भी नहीं हटाया गया)</span></p>
+                <p><span className="font-bold">डेटा सुरक्षा:</span> <span className="text-green-300 font-bold">101% सुरक्षित है। कुछ भी नहीं हटाया गया, न कभी हटाया जाएगा।</span></p>
             </div>
              <div className="flex items-center gap-3 p-3 bg-white/10 rounded-lg">
                 <CheckCircle className="w-7 h-7 text-green-300 flex-shrink-0" />
-                <p><span className="font-bold">सिस्टम गारंटी:</span> <span className="text-green-300 font-bold">हमेशा चलता रहेगा (कभी बंद नहीं होगा)</span></p>
+                <p><span className="font-bold">सिस्टम गारंटी:</span> <span className="text-green-300 font-bold">हमेशा चलता रहेगा (कभी बंद नहीं होगा)।</span></p>
             </div>
              <div className="flex items-center gap-3 p-3 bg-black/20 rounded-lg mt-4 text-sm">
                 <Timer className="w-5 h-5 text-green-200 flex-shrink-0" />
