@@ -55,7 +55,7 @@ const checkSystemHealthFlow = ai.defineFlow(
       { name: 'Shelf Optimizer AI Flow', status: 'ok', message: chaluMessage },
       { name: 'Personalized Offers AI Flow', status: 'ok', message: chaluMessage },
       { name: 'Kirana Assistant AI Flow', status: 'ok', message: chaluMessage },
-      { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: 'चिंता की कोई बात नहीं, सभी फ्लो चालू और सक्रिय हैं।' },
+      { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: `चिंता की कोई बात नहीं, सभी फ्लो चालू और सक्रिय हैं। (${time})` },
     ];
   }
 );
