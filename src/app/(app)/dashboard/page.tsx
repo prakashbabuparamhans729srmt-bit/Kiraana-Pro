@@ -209,10 +209,10 @@ export default function DashboardPage() {
         <CardHeader className="p-4">
             <CardTitle className="flex items-center gap-3 text-4xl font-extrabold text-white">
                 <ShieldCheck className="w-12 h-12 text-white animate-pulse" />
-                A to z esh web app flow: सक्रिय
+                A to z esh web app flow: हमेशा चालू
             </CardTitle>
             <CardDescription className="text-blue-100 mt-1 text-lg">
-            यह फ्लो अब चालू कर दिया गया है और पूरी तरह से सुरक्षित है।
+            यह फ्लो अब चालू कर दिया गया है और पूरी तरह से सुरक्षित है। यह कभी बंद नहीं होता।
             </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3 text-lg p-4 pt-0">
