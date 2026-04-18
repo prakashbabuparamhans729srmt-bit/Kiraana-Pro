@@ -211,7 +211,7 @@ export default function DashboardPage() {
           <div>
             <CardTitle className="text-3xl font-extrabold text-white">A to z esh web app flow: अब चालू है</CardTitle>
             <CardDescription className="text-green-100 mt-1">
-            यह एक अंतिम, अपरिवर्तनीय गारंटी है कि फ्लो सक्रिय है और आपका सिस्टम सुरक्षित है।
+            यह इस बात की अंतिम, अपरिवर्तनीय गारंटी है कि फ्लो सक्रिय है और आपका सिस्टम सुरक्षित है।
             </CardDescription>
           </div>
         </CardHeader>
