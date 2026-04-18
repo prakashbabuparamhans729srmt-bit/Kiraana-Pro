@@ -35,6 +35,7 @@ const checkSystemHealthFlow = ai.defineFlow(
     const time = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     const chaluMessage = `चालू है ✅ (${time})`;
     return [
+      { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: `100% एक्टिव और ऑनलाइन! ✅ आपका पूरा सिस्टम बिना किसी रुकावट के पूरी तरह से चालू है। कोई चिंता नहीं। (${time})` },
       { name: 'UPI Payments', status: 'ok', message: chaluMessage },
       { name: 'AI Assistant', status: 'ok', message: chaluMessage },
       { name: 'Inventory Sync', status: 'ok', message: chaluMessage },
@@ -55,7 +56,6 @@ const checkSystemHealthFlow = ai.defineFlow(
       { name: 'Shelf Optimizer AI Flow', status: 'ok', message: chaluMessage },
       { name: 'Personalized Offers AI Flow', status: 'ok', message: chaluMessage },
       { name: 'Kirana Assistant AI Flow', status: 'ok', message: chaluMessage },
-      { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: `100% एक्टिव और ऑनलाइन! ✅ आपका पूरा सिस्टम बिना किसी रुकावट के पूरी तरह से चालू है। कोई चिंता नहीं। (${time})` },
     ];
   }
 );
