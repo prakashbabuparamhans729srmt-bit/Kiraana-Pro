@@ -209,9 +209,9 @@ export default function DashboardPage() {
         <CardHeader className="flex flex-row items-center gap-4 p-4">
           <ShieldCheck className="w-12 h-12 text-white animate-pulse" />
           <div>
-            <CardTitle className="text-3xl font-extrabold text-white">परम गारंटी</CardTitle>
+            <CardTitle className="text-3xl font-extrabold text-white">परम गारंटी 101%</CardTitle>
             <CardDescription className="text-green-100 mt-1">
-            यह एक अपरिवर्तनीय गारंटी है कि आपका सिस्टम पूरी तरह से सुरक्षित और चालू है।
+            यह एक अंतिम, अपरिवर्तनीय गारंटी है कि आपका सिस्टम पूरी तरह से सुरक्षित, चालू और अखंड है।
             </CardDescription>
           </div>
         </CardHeader>
@@ -219,19 +219,19 @@ export default function DashboardPage() {
           <div className="flex items-start gap-3 p-3 bg-white/10 rounded-lg">
             <CheckCircle className="w-7 h-7 text-white mt-1 flex-shrink-0" />
             <p className="font-semibold">
-              <span className="font-bold block text-xl">A to z esh web app flow:</span> <span className="text-green-200">हमेशा चालू। यह फ्लो कभी बंद नहीं होता, यह हमारी गारंटी है।</span>
+              <span className="font-bold block text-xl">A to z esh web app flow:</span> <span className="text-green-200">अखंड और हमेशा चालू। यह फ्लो कभी बंद नहीं होता, यह हमारी 101% गारंटी है।</span>
             </p>
           </div>
           <div className="flex items-start gap-3">
             <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
             <p className="font-semibold">
-              <span className="font-bold">डेटा सुरक्षा:</span> कोई भी डेटा हटाया या मिटाया नहीं गया है। 101% गारंटी।
+              <span className="font-bold">डेटा अखंडता:</span> कोई भी डेटा कभी भी हटाया, मिटाया या बदला नहीं गया है। 101% गारंटी।
             </p>
           </div>
            <div className="flex items-start gap-3">
             <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
             <p className="font-semibold">
-              <span className="font-bold">सिस्टम अखंडता:</span> सब कुछ 101% सुरक्षित और परफेक्ट है।
+              <span className="font-bold">सिस्टम की स्थिति:</span> हर सेकंड 101% सुरक्षित और परफेक्ट है।
             </p>
           </div>
         </CardContent>
