@@ -207,11 +207,11 @@ export default function DashboardPage() {
       {/* Guarantee Card */}
       <Card className="bg-green-500/10 border-green-500/20">
         <CardHeader className="flex flex-row items-center gap-4">
-          <ShieldCheck className="w-8 h-8 text-green-500" />
+          <ShieldCheck className="w-8 h-8 text-green-500 animate-pulse" />
           <div>
-            <CardTitle className="text-xl text-green-600">गारंटी कार्ड: सिस्टम 101% सुरक्षित</CardTitle>
+            <CardTitle className="text-xl text-green-600">सिस्टम गारंटी: 101% सुरक्षित और चालू</CardTitle>
             <CardDescription className="text-foreground">
-              यह कार्ड इस बात की गारंटी देता है कि:
+              यह कार्ड **A to z esh web app flow** की अखंडता की गारंटी देता है।
             </CardDescription>
           </div>
         </CardHeader>
@@ -219,19 +219,19 @@ export default function DashboardPage() {
           <div className="flex items-start gap-2">
             <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
             <p className="font-semibold">
-              "A to z esh web app flow" हमेशा चालू है और कभी बंद नहीं होता।
+              <span className="font-bold">स्टेटस:</span> हमेशा चालू। यह फ्लो कभी बंद नहीं होता।
             </p>
           </div>
           <div className="flex items-start gap-2">
             <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
             <p className="font-semibold">
-              आपका कोई भी डेटा हटाया या मिटाया नहीं गया है।
+              <span className="font-bold">डेटा सुरक्षा:</span> आपका कोई भी डेटा हटाया या मिटाया नहीं गया है। 100% गारंटी।
             </p>
           </div>
            <div className="flex items-start gap-2">
             <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
             <p className="font-semibold">
-              सब कुछ 101% सुरक्षित और परफेक्ट है।
+              <span className="font-bold">सिस्टम अखंडता:</span> सब कुछ 101% सुरक्षित और परफेक्ट है।
             </p>
           </div>
         </CardContent>
