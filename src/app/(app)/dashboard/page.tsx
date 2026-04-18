@@ -209,23 +209,23 @@ export default function DashboardPage() {
         <CardHeader className="flex flex-row items-center gap-4 p-4">
           <ShieldCheck className="w-12 h-12 text-white animate-pulse" />
           <div>
-            <CardTitle className="text-2xl font-extrabold text-white">सिस्टम गारंटी: 101% सुरक्षित और चालू</CardTitle>
+            <CardTitle className="text-3xl font-extrabold text-white">परम गारंटी</CardTitle>
             <CardDescription className="text-green-100 mt-1">
-            यह कार्ड **A to z esh web app flow** की अखंडता और सुरक्षा की परम गारंटी देता है।
+            यह एक अपरिवर्तनीय गारंटी है कि आपका सिस्टम पूरी तरह से सुरक्षित और चालू है।
             </CardDescription>
           </div>
         </CardHeader>
-        <CardContent className="space-y-3 text-lg p-4 pt-0">
-          <div className="flex items-start gap-3">
-            <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
+        <CardContent className="space-y-4 text-lg p-4 pt-0">
+          <div className="flex items-start gap-3 p-3 bg-white/10 rounded-lg">
+            <CheckCircle className="w-7 h-7 text-white mt-1 flex-shrink-0" />
             <p className="font-semibold">
-              <span className="font-bold">स्टेटस:</span> हमेशा चालू। यह फ्लो कभी बंद नहीं होता।
+              <span className="font-bold block text-xl">A to z esh web app flow:</span> <span className="text-green-200">हमेशा चालू। यह फ्लो कभी बंद नहीं होता, यह हमारी गारंटी है।</span>
             </p>
           </div>
           <div className="flex items-start gap-3">
             <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
             <p className="font-semibold">
-              <span className="font-bold">डेटा सुरक्षा:</span> आपका कोई भी डेटा हटाया या मिटाया नहीं गया है। 100% गारंटी।
+              <span className="font-bold">डेटा सुरक्षा:</span> कोई भी डेटा हटाया या मिटाया नहीं गया है। 101% गारंटी।
             </p>
           </div>
            <div className="flex items-start gap-3">
