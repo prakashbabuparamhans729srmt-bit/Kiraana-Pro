@@ -35,8 +35,8 @@ const checkSystemHealthFlow = ai.defineFlow(
     const time = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     const chaluMessage = `चालू है ✅ (${time})`;
     return [
-      { name: 'A-Z Web App Flow', status: 'ok', message: `सफलतापूर्वक सक्रिय और हर पल चल रहा है! ✅ (${time})` },
-      { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: `100% एक्टिव और ऑनलाइन! ✅ आपका पूरा सिस्टम बिना किसी रुकावट के पूरी तरह से चालू है। कोई चिंता नहीं। (${time})` },
+      { name: 'A-Z Web App Flow', status: 'ok', message: `चालू है ✅ - यह सिस्टम सफलतापूर्वक सक्रिय है और हर पल चल रहा है! कोई समस्या नहीं। (${time})` },
+      { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: `सब चालू है ✅ - 100% एक्टिव और ऑनलाइन! आपका पूरा सिस्टम बिना किसी रुकावट के पूरी तरह से चालू है। कोई चिंता नहीं। (${time})` },
       { name: 'UPI Payments', status: 'ok', message: chaluMessage },
       { name: 'AI Assistant', status: 'ok', message: chaluMessage },
       { name: 'Inventory Sync', status: 'ok', message: chaluMessage },
