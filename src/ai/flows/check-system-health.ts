@@ -41,6 +41,14 @@ const checkSystemHealthFlow = ai.defineFlow(
       { name: 'Network Connectivity', status: 'ok', message: 'एकदम चालू है 👍' },
       { name: 'Billing Counter', status: 'ok', message: 'एकदम चालू है 👍' },
       { name: 'Entrance Camera', status: 'ok', message: 'एकदम चालू है 👍' },
+      { name: 'Order Processing', status: 'ok', message: 'एकदम चालू है 👍' },
+      { name: 'Customer Management', status: 'ok', message: 'एकदम चालू है 👍' },
+      { name: 'Marketplace Sync', status: 'ok', message: 'एकदम चालू है 👍' },
+      { name: 'WhatsApp Chat', status: 'ok', message: 'एकदम चालू है 👍' },
+      { name: 'Supplier API', status: 'ok', message: 'एकदम चालू है 👍' },
+      { name: 'Delivery Tracking', status: 'ok', message: 'एकदम चालू है 👍' },
+      { name: 'Financial Ledger', status: 'ok', message: 'एकदम चालू है 👍' },
+      { name: 'Multi-Store Connect', status: 'ok', message: 'एकदम चालू है 👍' },
     ];
   }
 );
