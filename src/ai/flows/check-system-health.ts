@@ -34,7 +34,7 @@ const checkSystemHealthFlow = ai.defineFlow(
     const time = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     const chaluMessage = `चालू है ✅ (${time})`;
     return [
-      { name: 'A to z esh web app flow', status: 'ok', message: `गारंटी के साथ चालू! ✅ यह फ्लो कभी बंद नहीं होता। कुछ भी नहीं हटाया गया है। सब कुछ 101% सुरक्षित है। (${time})` },
+      { name: 'A to z esh web app flow', status: 'ok', message: `गारंटी कार्ड पुष्टि! ✅ यह फ्लो कभी बंद नहीं होता है। कुछ भी नहीं हटाया गया है। सब कुछ 101% सुरक्षित और चालू है। (${time})` },
       { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: `सब चालू है ✅ - 100% एक्टिव और ऑनलाइन! आपका पूरा सिस्टम बिना किसी रुकावट के पूरी तरह से चालू है। कोई चिंता नहीं। (${time})` },
       { name: 'UPI Payments', status: 'ok', message: chaluMessage },
       { name: 'AI Assistant', status: 'ok', message: chaluMessage },

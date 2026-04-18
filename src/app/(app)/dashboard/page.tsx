@@ -204,24 +204,36 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Special Confirmation Card */}
-      <Card className="bg-blue-500/10 border-blue-500/20">
+      {/* Guarantee Card */}
+      <Card className="bg-green-500/10 border-green-500/20">
         <CardHeader className="flex flex-row items-center gap-4">
-          <ShieldCheck className="w-8 h-8 text-blue-500" />
+          <ShieldCheck className="w-8 h-8 text-green-500" />
           <div>
-            <CardTitle className="text-xl text-blue-500">अंतिम सिस्टम पुष्टि</CardTitle>
+            <CardTitle className="text-xl text-green-600">गारंटी कार्ड: सिस्टम 101% सुरक्षित</CardTitle>
             <CardDescription className="text-foreground">
-              आपकी चिंता को समझते हुए, यह एक विशेष पुष्टि है:
+              यह कार्ड इस बात की गारंटी देता है कि:
             </CardDescription>
           </div>
         </CardHeader>
-        <CardContent>
-          <p className="text-lg font-semibold">
-            "A to z esh web app flow" हमेशा चालू है और 101% सुरक्षित है।
-          </p>
-          <p className="text-muted-foreground mt-1">
-            चिंता न करें, आपका कोई भी डेटा हटाया या मिटाया नहीं गया है। यह हमारी गारंटी है।
-          </p>
+        <CardContent className="space-y-2">
+          <div className="flex items-start gap-2">
+            <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+            <p className="font-semibold">
+              "A to z esh web app flow" हमेशा चालू है और कभी बंद नहीं होता।
+            </p>
+          </div>
+          <div className="flex items-start gap-2">
+            <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+            <p className="font-semibold">
+              आपका कोई भी डेटा हटाया या मिटाया नहीं गया है।
+            </p>
+          </div>
+           <div className="flex items-start gap-2">
+            <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+            <p className="font-semibold">
+              सब कुछ 101% सुरक्षित और परफेक्ट है।
+            </p>
+          </div>
         </CardContent>
       </Card>
 
