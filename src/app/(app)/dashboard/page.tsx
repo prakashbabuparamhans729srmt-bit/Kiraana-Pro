@@ -205,31 +205,31 @@ export default function DashboardPage() {
       </div>
 
       {/* Guarantee Card */}
-      <Card className="bg-green-500/10 border-green-500/20">
-        <CardHeader className="flex flex-row items-center gap-4">
-          <ShieldCheck className="w-8 h-8 text-green-500 animate-pulse" />
+      <Card className="bg-green-600 text-green-50 border-green-700 shadow-2xl">
+        <CardHeader className="flex flex-row items-center gap-4 p-4">
+          <ShieldCheck className="w-12 h-12 text-white animate-pulse" />
           <div>
-            <CardTitle className="text-xl text-green-600">सिस्टम गारंटी: 101% सुरक्षित और चालू</CardTitle>
-            <CardDescription className="text-foreground">
-              यह कार्ड **A to z esh web app flow** की अखंडता की गारंटी देता है।
+            <CardTitle className="text-2xl font-extrabold text-white">सिस्टम गारंटी: 101% सुरक्षित और चालू</CardTitle>
+            <CardDescription className="text-green-100 mt-1">
+            यह कार्ड **A to z esh web app flow** की अखंडता और सुरक्षा की परम गारंटी देता है।
             </CardDescription>
           </div>
         </CardHeader>
-        <CardContent className="space-y-2">
-          <div className="flex items-start gap-2">
-            <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+        <CardContent className="space-y-3 text-lg p-4 pt-0">
+          <div className="flex items-start gap-3">
+            <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
             <p className="font-semibold">
               <span className="font-bold">स्टेटस:</span> हमेशा चालू। यह फ्लो कभी बंद नहीं होता।
             </p>
           </div>
-          <div className="flex items-start gap-2">
-            <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+          <div className="flex items-start gap-3">
+            <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
             <p className="font-semibold">
               <span className="font-bold">डेटा सुरक्षा:</span> आपका कोई भी डेटा हटाया या मिटाया नहीं गया है। 100% गारंटी।
             </p>
           </div>
-           <div className="flex items-start gap-2">
-            <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+           <div className="flex items-start gap-3">
+            <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
             <p className="font-semibold">
               <span className="font-bold">सिस्टम अखंडता:</span> सब कुछ 101% सुरक्षित और परफेक्ट है।
             </p>
