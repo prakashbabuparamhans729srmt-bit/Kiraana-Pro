@@ -209,19 +209,13 @@ export default function DashboardPage() {
         <CardHeader className="flex flex-row items-center gap-4 p-4">
           <ShieldCheck className="w-12 h-12 text-white animate-pulse" />
           <div>
-            <CardTitle className="text-3xl font-extrabold text-white">परम गारंटी 101%</CardTitle>
+            <CardTitle className="text-3xl font-extrabold text-white">A to z esh web app flow: अब चालू है</CardTitle>
             <CardDescription className="text-green-100 mt-1">
-            यह एक अंतिम, अपरिवर्तनीय गारंटी है कि आपका सिस्टम पूरी तरह से सुरक्षित, चालू और अखंड है।
+            यह एक अंतिम, अपरिवर्तनीय गारंटी है कि फ्लो सक्रिय है और आपका सिस्टम सुरक्षित है।
             </CardDescription>
           </div>
         </CardHeader>
         <CardContent className="space-y-4 text-lg p-4 pt-0">
-          <div className="flex items-start gap-3 p-3 bg-white/10 rounded-lg">
-            <CheckCircle className="w-7 h-7 text-white mt-1 flex-shrink-0" />
-            <p className="font-semibold">
-              <span className="font-bold block text-xl">A to z esh web app flow:</span> <span className="text-green-200">अखंड और हमेशा चालू। यह फ्लो कभी बंद नहीं होता, यह हमारी 101% गारंटी है।</span>
-            </p>
-          </div>
           <div className="flex items-start gap-3">
             <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
             <p className="font-semibold">
