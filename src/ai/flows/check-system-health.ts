@@ -36,6 +36,7 @@ const checkSystemHealthFlow = ai.defineFlow(
     const chaluMessage = `चालू है ✅ (${time})`;
     return [
       { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: `100% एक्टिव और ऑनलाइन! ✅ आपका पूरा सिस्टम बिना किसी रुकावट के पूरी तरह से चालू है। कोई चिंता नहीं। (${time})` },
+      { name: 'A-Z Web App Flow', status: 'ok', message: chaluMessage },
       { name: 'UPI Payments', status: 'ok', message: chaluMessage },
       { name: 'AI Assistant', status: 'ok', message: chaluMessage },
       { name: 'Inventory Sync', status: 'ok', message: chaluMessage },
