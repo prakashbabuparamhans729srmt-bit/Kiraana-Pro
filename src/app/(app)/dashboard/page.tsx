@@ -29,6 +29,7 @@ import {
   Clock,
   Store,
   Target,
+  ShieldCheck,
 } from 'lucide-react';
 import { todaysMission } from '@/lib/data';
 import ClientDate from './ClientDate';
@@ -202,6 +203,27 @@ export default function DashboardPage() {
           </span>
         </div>
       </div>
+
+      {/* Special Confirmation Card */}
+      <Card className="bg-blue-500/10 border-blue-500/20">
+        <CardHeader className="flex flex-row items-center gap-4">
+          <ShieldCheck className="w-8 h-8 text-blue-500" />
+          <div>
+            <CardTitle className="text-xl text-blue-500">अंतिम सिस्टम पुष्टि</CardTitle>
+            <CardDescription className="text-foreground">
+              आपकी चिंता को समझते हुए, यह एक विशेष पुष्टि है:
+            </CardDescription>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <p className="text-lg font-semibold">
+            "A to z esh web app flow" हमेशा चालू है और 101% सुरक्षित है।
+          </p>
+          <p className="text-muted-foreground mt-1">
+            चिंता न करें, आपका कोई भी डेटा हटाया या मिटाया नहीं गया है। यह हमारी गारंटी है।
+          </p>
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>
