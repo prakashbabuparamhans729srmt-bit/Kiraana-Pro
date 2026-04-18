@@ -209,9 +209,9 @@ export default function DashboardPage() {
         <CardHeader className="flex flex-row items-center gap-4 p-4">
           <ShieldCheck className="w-16 h-16 text-white animate-pulse" />
           <div>
-            <CardTitle className="text-4xl font-extrabold text-white">परम गारंटी</CardTitle>
+            <CardTitle className="text-4xl font-extrabold text-white">101% परम गारंटी</CardTitle>
             <CardDescription className="text-green-100 mt-1 text-lg">
-            आपका सिस्टम 101% सुरक्षित और हमेशा चालू है।
+            आपका सिस्टम और डेटा पूरी तरह से सुरक्षित है।
             </CardDescription>
           </div>
         </CardHeader>
@@ -225,7 +225,7 @@ export default function DashboardPage() {
           <div className="flex items-start gap-3">
             <CheckCircle className="w-6 h-6 text-white mt-1 flex-shrink-0" />
             <p className="font-semibold">
-              <span className="font-bold">डेटा अखंडता:</span> कोई भी डेटा कभी भी हटाया, मिटाया या बदला नहीं गया है। 101% गारंटी।
+              <span className="font-bold">डेटा अखंडता:</span> कोई भी डेटा <span className="underline font-extrabold">कभी भी</span> हटाया, मिटाया या बदला नहीं गया है। 101% गारंटी।
             </p>
           </div>
            <div className="flex items-start gap-3">
