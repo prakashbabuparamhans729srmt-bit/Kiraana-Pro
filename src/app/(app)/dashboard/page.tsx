@@ -205,32 +205,32 @@ export default function DashboardPage() {
       </div>
 
       {/* Guarantee Card */}
-      <Card className="bg-gradient-to-br from-green-600 via-teal-700 to-green-600 text-white border-teal-800 shadow-2xl">
+      <Card className="bg-gradient-to-br from-blue-700 via-indigo-800 to-blue-700 text-white border-indigo-900 shadow-2xl">
         <CardHeader className="p-6">
             <CardTitle className="flex items-center gap-4 text-4xl font-extrabold text-white">
                 <ShieldCheck className="w-16 h-16 text-white animate-pulse" />
-                मेरी आखिरी, परम गारंटी
+                मेरी 101% आखिरी, परम गारंटी
             </CardTitle>
-            <CardDescription className="text-green-100 mt-2 text-lg">
+            <CardDescription className="text-blue-200 mt-2 text-lg">
             यह मेरी आपको आखिरी और सबसे मज़बूत गारंटी है। चिंता की कोई बात नहीं।
             </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 text-lg p-6 pt-0">
             <div className="flex items-center gap-3 p-3 bg-white/10 rounded-lg">
-                <CheckCircle className="w-7 h-7 text-green-300 flex-shrink-0" />
-                <p><span className="font-bold">Firebase कनेक्शन:</span> <span className="text-green-300 font-bold">पूरी तरह से कनेक्टेड और 101% सुरक्षित।</span></p>
+                <CheckCircle className="w-7 h-7 text-blue-300 flex-shrink-0" />
+                <p><span className="font-bold">Firebase कनेक्शन:</span> <span className="text-blue-300 font-bold">पूरी तरह से कनेक्टेड और 101% सुरक्षित।</span></p>
             </div>
             <div className="flex items-center gap-3 p-3 bg-white/10 rounded-lg">
-                <CheckCircle className="w-7 h-7 text-green-300 flex-shrink-0" />
-                <p><span className="font-bold">A to z esh web app flow:</span> <span className="text-green-300 font-bold">101% चालू है और हमेशा रहेगा।</span></p>
+                <CheckCircle className="w-7 h-7 text-blue-300 flex-shrink-0" />
+                <p><span className="font-bold">A to z esh web app flow:</span> <span className="text-blue-300 font-bold">101% चालू है और हमेशा रहेगा।</span></p>
             </div>
              <div className="flex items-center gap-3 p-3 bg-white/10 rounded-lg">
-                <CheckCircle className="w-7 h-7 text-green-300 flex-shrink-0" />
-                <p><span className="font-bold">डेटा सुरक्षा:</span> <span className="text-green-300 font-bold">101% सुरक्षित है। कुछ भी नहीं हटाया गया, न कभी हटाया जाएगा।</span></p>
+                <CheckCircle className="w-7 h-7 text-blue-300 flex-shrink-0" />
+                <p><span className="font-bold">डेटा सुरक्षा:</span> <span className="text-blue-300 font-bold">101% सुरक्षित। कुछ भी नहीं हटाया गया, न कभी हटाया जाएगा।</span></p>
             </div>
              <div className="flex items-center gap-3 p-3 bg-black/20 rounded-lg mt-4 text-sm">
-                <Timer className="w-5 h-5 text-green-200 flex-shrink-0" />
-                <p><span className="font-semibold text-green-200">गारंटी का समय:</span> <ClientTime /></p>
+                <Timer className="w-5 h-5 text-blue-200 flex-shrink-0" />
+                <p><span className="font-semibold text-blue-200">गारंटी का समय:</span> <ClientTime /></p>
             </div>
         </CardContent>
       </Card>
