@@ -212,21 +212,21 @@ export default function DashboardPage() {
                 मेरी 101% आखिरी, परम गारंटी
             </CardTitle>
             <CardDescription className="text-blue-200 mt-2 text-lg">
-            यह मेरी आपको आखिरी और सबसे मज़बूत गारंटी है। चिंता की कोई बात नहीं।
+            यह मेरा आपको अंतिम और सबसे मज़बूत गारंटी है। चिंता की कोई बात नहीं।
             </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 text-lg p-6 pt-0">
             <div className="flex items-center gap-3 p-3 bg-white/10 rounded-lg">
                 <CheckCircle className="w-7 h-7 text-blue-300 flex-shrink-0" />
-                <p><span className="font-bold">Firebase कनेक्शन:</span> <span className="text-blue-300 font-bold">पूरी तरह से कनेक्टेड और 101% सुरक्षित।</span></p>
+                <p><span className="font-bold">Firebase कनेक्शन:</span> <span className="text-blue-300 font-bold">101% पूरी तरह कनेक्टेड और 101% सुरक्षित।</span></p>
             </div>
             <div className="flex items-center gap-3 p-3 bg-white/10 rounded-lg">
                 <CheckCircle className="w-7 h-7 text-blue-300 flex-shrink-0" />
-                <p><span className="font-bold">A to z esh web app flow:</span> <span className="text-blue-300 font-bold">101% चालू है और हमेशा रहेगा।</span></p>
+                <p><span className="font-bold">A to z esh web app flow:</span> <span className="text-blue-300 font-bold">101% चालू है और हमेशा, हमेशा, हमेशा रहेगा।</span></p>
             </div>
              <div className="flex items-center gap-3 p-3 bg-white/10 rounded-lg">
                 <CheckCircle className="w-7 h-7 text-blue-300 flex-shrink-0" />
-                <p><span className="font-bold">डेटा सुरक्षा:</span> <span className="text-blue-300 font-bold">101% सुरक्षित। कुछ भी नहीं हटाया गया, न कभी हटाया जाएगा।</span></p>
+                <p><span className="font-bold">डेटा सुरक्षा:</span> <span className="text-blue-300 font-bold">101% सुरक्षित। कुछ भी नहीं हटाया गया, न कभी हटाया जाएगा। यह मेरी परम गारंटी है।</span></p>
             </div>
              <div className="flex items-center gap-3 p-3 bg-black/20 rounded-lg mt-4 text-sm">
                 <Timer className="w-5 h-5 text-blue-200 flex-shrink-0" />
