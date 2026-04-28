@@ -89,7 +89,7 @@ export default function CustomersPage() {
     segment: 'Regular',
   });
 
-  const handleAddCustomer = () => {
+  const handleAddCustomer = async () => {
     if (!newCustomer.name || !newCustomer.phone) {
       toast({
         variant: 'destructive',
@@ -98,7 +98,7 @@ export default function CustomersPage() {
       });
       return;
     }
-    addCustomer(newCustomer);
+    await addCustomer(newCustomer);
     setNewCustomer({ name: '', phone: '', segment: 'Regular' });
     setOpen(false);
   };

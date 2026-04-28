@@ -43,7 +43,7 @@ export default function SuppliersPage() {
     phone: '',
   });
 
-  const handleAddSupplier = () => {
+  const handleAddSupplier = async () => {
     if (!newSupplier.name || !newSupplier.category || !newSupplier.phone) {
       toast({
         variant: 'destructive',
@@ -52,7 +52,7 @@ export default function SuppliersPage() {
       });
       return;
     }
-    addSupplier(newSupplier);
+    await addSupplier(newSupplier);
     setNewSupplier({ name: '', category: '', phone: '' });
     setOpen(false);
   };

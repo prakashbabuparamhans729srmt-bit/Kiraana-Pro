@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useEffect, useCallback } from 'react';
 import { 
     inventoryItems as initialInventory, 
     customers as initialCustomers, 
@@ -9,8 +9,8 @@ import {
 } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { kiranaAssistant } from '@/ai/flows/kirana-assistant';
-import { useUser, useFirestore, useAuth } from '@/firebase';
-import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
+import { useUser, useFirestore, useAuth, useCollection, useMemoFirebase } from '@/firebase';
+import { doc, setDoc, getDoc, serverTimestamp, collection, writeBatch, runTransaction, addDoc } from 'firebase/firestore';
 import { GoogleAuthProvider, signInWithPopup, signInAnonymously as firebaseSignInAnonymously } from 'firebase/auth';
 
 
@@ -71,11 +71,10 @@ interface AppContextType {
     suppliers: Supplier[];
     orders: Order[];
     deliveries: Delivery[];
-    addProduct: (product: Omit<InventoryItem, 'id' | 'imageId'>) => void;
-    addCustomer: (customer: Omit<Customer, 'id' | 'avatarId'>) => void;
-    addSupplier: (supplier: Omit<Supplier, 'id' | 'lastOrder'>) => void;
-    addOrder: (order: Omit<Order, 'id' | 'date' | 'status'>) => void;
-    updateInventoryStock: (productId: number, quantitySold: number) => void;
+    addProduct: (product: Omit<InventoryItem, 'id' | 'imageId'>) => Promise<void>;
+    addCustomer: (customer: Omit<Customer, 'id' | 'avatarId'>) => Promise<void>;
+    addSupplier: (supplier: Omit<Supplier, 'id' | 'lastOrder'>) => Promise<void>;
+    addOrder: (order: Omit<Order, 'id' | 'date' | 'status'>) => Promise<boolean>;
     getProductById: (id: number) => InventoryItem | undefined;
     messages: Message[];
     inputValue: string;
@@ -104,22 +103,37 @@ const initialMessages: Message[] = [
 // Provider Component
 export const AppProvider = ({ children }: { children: ReactNode }) => {
     const { toast } = useToast();
-    const [inventory, setInventory] = useState<InventoryItem[]>(initialInventory);
-    const [customers, setCustomers] = useState<Customer[]>(initialCustomers);
-    const [suppliers, setSuppliers] = useState<Supplier[]>(initialSuppliers);
-    const [orders, setOrders] = useState<Order[]>([]);
-    const [deliveries, setDeliveries] = useState<Delivery[]>([]);
-    const [messages, setMessages] = useState<Message[]>(initialMessages);
-    const [inputValue, setInputValue] = useState('');
-    const [loading, setLoading] = useState(false);
-    
     const { user: firebaseUser, isUserLoading: isAuthLoading } = useUser();
     const db = useFirestore();
     const auth = useAuth();
-
+    
     const [currentUser, setCurrentUser] = useState<AppUser | null>(null);
 
-    const getUserProfile = async (uid: string) => {
+    // Firestore Collections
+    const inventoryColRef = useMemoFirebase(() => firebaseUser ? collection(db, 'users', firebaseUser.uid, 'inventory') : null, [db, firebaseUser]);
+    const customersColRef = useMemoFirebase(() => firebaseUser ? collection(db, 'users', firebaseUser.uid, 'customers') : null, [db, firebaseUser]);
+    const suppliersColRef = useMemoFirebase(() => firebaseUser ? collection(db, 'users', firebaseUser.uid, 'suppliers') : null, [db, firebaseUser]);
+    const ordersColRef = useMemoFirebase(() => firebaseUser ? collection(db, 'users', firebaseUser.uid, 'orders') : null, [db, firebaseUser]);
+    const deliveriesColRef = useMemoFirebase(() => firebaseUser ? collection(db, 'users', firebaseUser.uid, 'deliveries') : null, [db, firebaseUser]);
+
+    const { data: inventoryData } = useCollection<InventoryItem>(inventoryColRef);
+    const { data: customersData } = useCollection<Customer>(customersColRef);
+    const { data: suppliersData } = useCollection<Supplier>(suppliersColRef);
+    const { data: ordersData } = useCollection<Order>(ordersColRef);
+    const { data: deliveriesData } = useCollection<Delivery>(deliveriesColRef);
+    
+    const inventory = inventoryData ?? [];
+    const customers = customersData ?? [];
+    const suppliers = suppliersData ?? [];
+    const orders = (ordersData ?? []).map(o => ({...o, date: (o.date as any)?.toDate ? (o.date as any).toDate() : new Date(o.date) })).sort((a, b) => b.date.getTime() - a.date.getTime());
+    const deliveries = deliveriesData ?? [];
+    
+    const [messages, setMessages] = useState<Message[]>(initialMessages);
+    const [inputValue, setInputValue] = useState('');
+    const [loading, setLoading] = useState(false);
+
+
+    const getUserProfile = useCallback(async (uid: string) => {
         if (!db) return null;
         const docRef = doc(db, "users", uid);
         const docSnap = await getDoc(docRef);
@@ -128,24 +142,56 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         } else {
             return null;
         }
-    };
+    }, [db]);
     
-    const createUserProfile = async (uid: string, data: Partial<AppUser>) => {
+    const createUserProfile = useCallback(async (uid: string, data: Partial<AppUser>) => {
         if (!db) return;
         const userRef = doc(db, 'users', uid);
-        // Use getDoc to check if the document exists
         const userSnap = await getDoc(userRef);
+        
+        const profileData = {
+            name: data.name || 'नया उपयोगकर्ता',
+            phone: data.phone || null,
+            state: data.state || 'अज्ञात',
+        };
+        
         if (!userSnap.exists()) {
-            const userProfile = {
-                name: data.name || 'नया उपयोगकर्ता',
-                phone: data.phone || null,
-                state: data.state || 'अज्ञात',
-                createdAt: serverTimestamp()
-            };
-            await setDoc(userRef, userProfile);
-            setCurrentUser({ uid, ...userProfile });
+            console.log(`Creating new user profile for ${uid} and seeding data...`);
+            const batch = writeBatch(db);
+            
+            // 1. Create user profile
+            batch.set(userRef, { ...profileData, createdAt: serverTimestamp() });
+
+            // 2. Seed initial data
+            const inventoryCollection = collection(db, 'users', uid, 'inventory');
+            initialInventory.forEach(item => {
+                const itemRef = doc(inventoryCollection, item.id.toString());
+                batch.set(itemRef, item);
+            });
+
+            const customerCollection = collection(db, 'users', uid, 'customers');
+            initialCustomers.forEach(customer => {
+                const customerRef = doc(customerCollection, customer.id.toString());
+                batch.set(customerRef, customer);
+            });
+            
+            const supplierCollection = collection(db, 'users', uid, 'suppliers');
+            initialSuppliers.forEach(supplier => {
+                const supplierRef = doc(supplierCollection, supplier.id.toString());
+                batch.set(supplierRef, supplier);
+            });
+
+            await batch.commit();
+            setCurrentUser({ uid, ...profileData });
+            console.log("New user profile and initial data created.");
+
+        } else {
+             if (!currentUser) {
+                 const existingData = userSnap.data() as AppUser;
+                 setCurrentUser({ uid, ...existingData });
+             }
         }
-    };
+    }, [db, currentUser]);
 
     useEffect(() => {
         const fetchUserProfile = async () => {
@@ -170,10 +216,10 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
             }
         };
 
-        if (!isAuthLoading) {
+        if (!isAuthLoading && db) {
             fetchUserProfile();
         }
-    }, [firebaseUser, isAuthLoading, db]);
+    }, [firebaseUser, isAuthLoading, db, getUserProfile, createUserProfile]);
 
      const signInWithGoogle = async () => {
         if (!auth) throw new Error("Firebase Auth not initialized");
@@ -181,17 +227,13 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         try {
             const result = await signInWithPopup(auth, provider);
             const user = result.user;
-            // Check if user profile exists, if not, create it
-            const userProfile = await getUserProfile(user.uid);
-            if (!userProfile) {
-                 await createUserProfile(user.uid, {
-                    name: user.displayName || 'नया उपयोगकर्ता',
-                    phone: user.phoneNumber,
-                });
-            }
+            await createUserProfile(user.uid, {
+                name: user.displayName || 'नया उपयोगकर्ता',
+                phone: user.phoneNumber,
+            });
         } catch (error) {
             console.error("Error during Google sign-in:", error);
-            throw error; // Re-throw to be caught by the UI
+            throw error;
         }
     };
     
@@ -200,128 +242,180 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         try {
             const result = await firebaseSignInAnonymously(auth);
             const user = result.user;
-            const userProfile = await getUserProfile(user.uid);
-            if (!userProfile) {
-                 await createUserProfile(user.uid, {
-                    name: 'अतिथि',
-                    state: 'अज्ञात',
-                });
-            }
+            await createUserProfile(user.uid, {
+                name: 'अतिथि',
+                state: 'अज्ञात',
+            });
         } catch (error) {
             console.error("Error during anonymous sign-in:", error);
             throw error;
         }
     };
 
-
-    const addProduct = (product: Omit<InventoryItem, 'id' | 'imageId'>) => {
-        if (firebaseUser?.isAnonymous) {
-            toast({
-                variant: 'destructive',
-                title: 'लॉगिन आवश्यक है',
-                description: 'प्रोडक्ट जोड़ने के लिए कृपया साइन-अप करें।',
-            });
+    const addProduct = async (product: Omit<InventoryItem, 'id' | 'imageId'>) => {
+        if (!firebaseUser || !inventoryColRef) {
+            toast({ variant: 'destructive', title: 'त्रुटि', description: 'पहले लॉग इन करें।' });
             return;
         }
+        if (firebaseUser.isAnonymous) {
+            toast({ variant: 'destructive', title: 'लॉगिन आवश्यक है', description: 'प्रोडक्ट जोड़ने के लिए कृपया साइन-अप करें।' });
+            return;
+        }
+        
+        const newId = (inventory.reduce((maxId, item) => Math.max(item.id, maxId), 0) || 0) + 1;
+        const newProductDoc = doc(inventoryColRef, newId.toString());
+
         const newProduct: InventoryItem = {
-            id: inventory.reduce((maxId, item) => Math.max(item.id, maxId), 0) + 1,
+            id: newId,
             ...product,
-            imageId: `product-${inventory.length + 1}-image`,
+            imageId: `product-${newId}-image`,
         };
-        setInventory(prev => [...prev, newProduct]);
+        
+        await setDoc(newProductDoc, newProduct);
+        
         toast({
             title: 'प्रोडक्ट जोड़ा गया!',
             description: `${newProduct.name} को आपकी इन्वेंटरी में जोड़ दिया गया है।`,
         });
     };
 
-    const addCustomer = (customer: Omit<Customer, 'id' | 'avatarId'>) => {
-        if (firebaseUser?.isAnonymous) {
-            toast({
-                variant: 'destructive',
-                title: 'लॉगिन आवश्यक है',
-                description: 'ग्राहक जोड़ने के लिए कृपया साइन-अप करें।',
-            });
+    const addCustomer = async (customer: Omit<Customer, 'id' | 'avatarId'>) => {
+        if (!firebaseUser || !customersColRef) {
+            toast({ variant: 'destructive', title: 'त्रुटि', description: 'पहले लॉग इन करें।' });
             return;
         }
+        if (firebaseUser.isAnonymous) {
+            toast({ variant: 'destructive', title: 'लॉगिन आवश्यक है', description: 'ग्राहक जोड़ने के लिए कृपया साइन-अप करें।' });
+            return;
+        }
+        const newId = (customers.reduce((maxId, item) => Math.max(Number(item.id), maxId), 0) || 0) + 1;
+        const newCustomerDoc = doc(customersColRef, newId.toString());
+
         const newCustomer: Customer = {
-            id: customers.reduce((maxId, item) => Math.max(Number(item.id), maxId), 0) + 1,
+            id: newId,
             ...customer,
-            avatarId: `customer-${customers.length}-avatar`,
+            avatarId: `customer-${newId}-avatar`,
         };
-        setCustomers(prev => [...prev, newCustomer]);
+        await setDoc(newCustomerDoc, newCustomer);
         toast({
             title: 'ग्राहक जोड़ा गया!',
             description: `${newCustomer.name} को आपकी सूची में जोड़ दिया गया है।`,
         });
     };
 
-    const addSupplier = (supplier: Omit<Supplier, 'id' | 'lastOrder'>) => {
-        if (firebaseUser?.isAnonymous) {
-            toast({
-                variant: 'destructive',
-                title: 'लॉगिन आवश्यक है',
-                description: 'सप्लायर जोड़ने के लिए कृपया साइन-अप करें।',
-            });
+    const addSupplier = async (supplier: Omit<Supplier, 'id' | 'lastOrder'>) => {
+        if (!firebaseUser || !suppliersColRef) {
+            toast({ variant: 'destructive', title: 'त्रुटि', description: 'पहले लॉग इन करें।' });
             return;
         }
+        if (firebaseUser.isAnonymous) {
+            toast({ variant: 'destructive', title: 'लॉगिन आवश्यक है', description: 'सप्लायर जोड़ने के लिए कृपया साइन-अप करें।' });
+            return;
+        }
+        const newId = (suppliers.reduce((maxId, item) => Math.max(item.id, maxId), 0) || 0) + 1;
+        const newSupplierDoc = doc(suppliersColRef, newId.toString());
         const newSupplier: Supplier = {
-            id: suppliers.reduce((maxId, item) => Math.max(item.id, maxId), 0) + 1,
+            id: newId,
             ...supplier,
             lastOrder: new Date().toISOString().split('T')[0],
         };
-        setSuppliers(prev => [...prev, newSupplier]);
+        await setDoc(newSupplierDoc, newSupplier);
         toast({
             title: 'सप्लायर जोड़ा गया!',
             description: `${newSupplier.name} को आपकी सूची में जोड़ दिया गया है।`,
         });
     };
 
-    const addOrder = (order: Omit<Order, 'id' | 'date' | 'status'>) => {
-        if (firebaseUser?.isAnonymous) {
+    const addOrder = async (order: Omit<Order, 'id' | 'date' | 'status'>): Promise<boolean> => {
+        if (!currentUser || !db || !ordersColRef || !inventoryColRef || !deliveriesColRef) {
+            toast({ variant: 'destructive', title: 'त्रुटि', description: 'सिस्टम अभी तैयार नहीं है।' });
+            return false;
+        };
+
+        if (currentUser.name.includes('अतिथि')) {
             toast({
                 variant: 'destructive',
                 title: 'लॉगिन आवश्यक है',
                 description: 'ऑर्डर बनाने के लिए कृपया साइन-अप करें। अतिथि उपयोगकर्ता ऑर्डर नहीं बना सकते।',
             });
-            return;
+            return false;
         }
-        const newOrder: Order = {
-            id: `ORD-${Date.now()}`,
-            ...order,
-            date: new Date(),
-            status: 'Completed',
-        };
-        setOrders(prev => [newOrder, ...prev]);
-        
-        if (order.customer.id !== 0) {
-            const randomBoy = deliveryBoys[Math.floor(Math.random() * deliveryBoys.length)];
-            const newDelivery: Delivery = {
-                orderId: newOrder.id,
-                customerName: order.customer.name,
-                customerPhone: order.customer.phone,
-                address: '123, मॉडल टाउन, दिल्ली', // Placeholder address
-                status: 'Pending',
-                deliveryBoy: randomBoy.name
-            };
-            setDeliveries(prev => [newDelivery, ...prev]);
-            toast({
-                title: 'नई डिलीवरी शेड्यूल हुई!',
-                description: `${order.customer.name} के लिए एक नई डिलीवरी शेड्यूल की गई है।`,
+
+        try {
+            await runTransaction(db, async (transaction) => {
+                const inventoryRefs = order.items.map(item => 
+                    doc(db, 'users', currentUser.uid, 'inventory', item.id.toString())
+                );
+                
+                const inventoryDocs = await Promise.all(inventoryRefs.map(ref => transaction.get(ref)));
+
+                for (let i = 0; i < order.items.length; i++) {
+                    const doc = inventoryDocs[i];
+                    const item = order.items[i];
+                    if (!doc.exists()) {
+                        throw new Error(`प्रोडक्ट ${item.name} इन्वेंटरी में नहीं मिला।`);
+                    }
+                    const currentStock = doc.data().stock;
+                    if (currentStock < item.quantity) {
+                        throw new Error(`${item.name} के लिए पर्याप्त स्टॉक नहीं है।`);
+                    }
+                }
+
+                // All checks passed, perform writes
+                for (let i = 0; i < order.items.length; i++) {
+                    const ref = inventoryRefs[i];
+                    const item = order.items[i];
+                    const newStock = inventoryDocs[i].data()!.stock - item.quantity;
+                    transaction.update(ref, { stock: newStock });
+                }
+
+                const newOrderRef = doc(ordersColRef);
+                const newOrderData = {
+                    ...order,
+                    id: newOrderRef.id,
+                    date: serverTimestamp(),
+                    status: 'Completed',
+                };
+                transaction.set(newOrderRef, newOrderData);
+                
+                if (order.customer.id !== 0) {
+                    const randomBoy = deliveryBoys[Math.floor(Math.random() * deliveryBoys.length)];
+                    const newDelivery = {
+                        orderId: newOrderRef.id,
+                        customerName: order.customer.name,
+                        customerPhone: order.customer.phone,
+                        address: '123, मॉडल टाउन, दिल्ली', // Placeholder
+                        status: 'Pending',
+                        deliveryBoy: randomBoy.name
+                    };
+                    const newDeliveryRef = doc(deliveriesColRef);
+                    transaction.set(newDeliveryRef, newDelivery);
+                }
             });
+
+            toast({
+              title: 'बिल बन गया!',
+              description: 'ऑर्डर सफलतापूर्वक बन गया है और इन्वेंटरी अपडेट हो गई है।',
+            });
+            if (order.customer.id !== 0) {
+                toast({
+                    title: 'नई डिलीवरी शेड्यूल हुई!',
+                    description: `${order.customer.name} के लिए एक नई डिलीवरी शेड्यूल की गई है।`,
+                });
+            }
+            return true;
+            
+        } catch (e) {
+            console.error("Transaction failed: ", e);
+            toast({
+                variant: 'destructive',
+                title: 'ऑर्डर विफल',
+                description: (e as Error).message || 'लेन-देन में कोई समस्या हुई।',
+            });
+            return false;
         }
     };
     
-    const updateInventoryStock = (productId: number, quantitySold: number) => {
-        setInventory(prevInventory => 
-            prevInventory.map(item =>
-                item.id === productId 
-                    ? { ...item, stock: Math.max(0, item.stock - quantitySold) } 
-                    : item
-            )
-        );
-    };
-
     const getProductById = (id: number) => {
         return inventory.find(p => p.id === id);
     }
@@ -377,7 +471,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
     return (
         <AppContext.Provider value={{ 
-            inventory, customers, suppliers, orders, deliveries, addProduct, addCustomer, addSupplier, addOrder, updateInventoryStock, getProductById, messages, inputValue, loading, setInputValue, sendMessage,
+            inventory, customers, suppliers, orders, deliveries, addProduct, addCustomer, addSupplier, addOrder, getProductById, messages, inputValue, loading, setInputValue, sendMessage,
             currentUser, isAuthLoading, createUserProfile, signInWithGoogle, signInAnonymously
         }}>
             {children}

@@ -226,7 +226,7 @@ export default function DashboardPage() {
             </div>
              <div className="flex items-center gap-3 p-3 bg-white/10 rounded-lg">
                 <CheckCircle className="w-7 h-7 text-green-300 flex-shrink-0" />
-                <p><span className="font-bold">सिस्टम गारंटी:</span> <span className="text-green-300 font-bold">हमेशा चलता रहेगा (कभी बंद नहीं होगा)।</span></p>
+                <p><span className="font-bold">सिस्टम गारंटी:</span> <span className="text-green-300 font-bold">हमेशा चलता रहेगा, फायरबेस से कनेक्टेड।</span></p>
             </div>
              <div className="flex items-center gap-3 p-3 bg-black/20 rounded-lg mt-4 text-sm">
                 <Timer className="w-5 h-5 text-green-200 flex-shrink-0" />

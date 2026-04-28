@@ -14,6 +14,7 @@ import {
   Landmark,
   Wallet,
   Mic,
+  Loader2,
 } from 'lucide-react';
 import {
   Card,
@@ -70,21 +71,27 @@ export default function BillingPage() {
     inventory,
     customers,
     addOrder,
-    updateInventoryStock,
     getProductById,
     currentUser,
   } = useAppContext();
 
   const [cart, setCart] = useState<OrderItem[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCustomer, setSelectedCustomer] = useState(customers[0]);
+  const [selectedCustomer, setSelectedCustomer] = useState(customers.find(c => c.id === 0) || customers[0]);
   const [isCustomerDialogOpen, setIsCustomerDialogOpen] = useState(false);
   const [customerSearchTerm, setCustomerSearchTerm] = useState('');
   const [isVoiceModalOpen, setIsVoiceModalOpen] = useState(false);
+  const [isFinalizing, setIsFinalizing] = useState(false);
   
   const selectedCustomerImage = PlaceHolderImages.find(
-    img => img.id === selectedCustomer.avatarId
+    img => img.id === selectedCustomer?.avatarId
   );
+  
+  React.useEffect(() => {
+    if(customers.length > 0 && !selectedCustomer) {
+        setSelectedCustomer(customers.find(c => c.id === 0) || customers[0]);
+    }
+  }, [customers, selectedCustomer]);
 
   const quickAddItems = quickAddProductIds
     .map(id => getProductById(id))
@@ -207,10 +214,10 @@ export default function BillingPage() {
 
   const clearCart = () => {
     setCart([]);
-    setSelectedCustomer(customers[0]); // Reset to walk-in customer
+    setSelectedCustomer(customers.find(c => c.id === 0) || customers[0]); // Reset to walk-in customer
   };
 
-  const handleFinalizeOrder = () => {
+  const handleFinalizeOrder = async () => {
     if (cart.length === 0) {
       toast({
         variant: 'destructive',
@@ -220,7 +227,8 @@ export default function BillingPage() {
       return;
     }
 
-    addOrder({
+    setIsFinalizing(true);
+    const success = await addOrder({
       customer: selectedCustomer,
       items: cart,
       subtotal,
@@ -228,18 +236,10 @@ export default function BillingPage() {
       total,
     });
     
-    // addOrder shows a toast if user is guest. We only want to proceed if not guest.
-    if (!currentUser?.name.includes('अतिथि')) {
-        cart.forEach(item => {
-          updateInventoryStock(item.id, item.quantity);
-        });
-
+    if (success) {
         clearCart();
-        toast({
-          title: 'बिल बन गया!',
-          description: 'ऑर्डर सफलतापूर्वक बन गया है और इन्वेंटरी अपडेट हो गई है।',
-        });
     }
+    setIsFinalizing(false);
   };
 
   const filteredProducts = inventory.filter(item =>
@@ -250,8 +250,16 @@ export default function BillingPage() {
     (acc, item) => acc + item.price * item.quantity,
     0
   );
-  const discount = selectedCustomer.segment === 'VIP' ? subtotal * 0.05 : 0;
+  const discount = selectedCustomer?.segment === 'VIP' ? subtotal * 0.05 : 0;
   const total = subtotal - discount;
+
+  if (!selectedCustomer) {
+    return (
+        <div className="flex items-center justify-center h-full">
+            <Loader2 className="h-10 w-10 animate-spin" />
+        </div>
+    );
+  }
 
   return (
     <>
@@ -553,8 +561,10 @@ export default function BillingPage() {
                   <Button
                     className="bg-primary/90 hover:bg-primary"
                     onClick={handleFinalizeOrder}
+                    disabled={isFinalizing}
                   >
-                    <Receipt className="mr-2 h-4 w-4" /> प्रिंट बिल
+                    {isFinalizing ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Receipt className="mr-2 h-4 w-4" />}
+                    {isFinalizing ? 'प्रोसेसिंग...' : 'प्रिंट बिल'}
                   </Button>
                   <Button
                     variant="secondary"
@@ -565,11 +575,12 @@ export default function BillingPage() {
                         description: 'बिल WhatsApp पर भेजा जा रहा है...',
                       })
                     }
+                    disabled={isFinalizing}
                   >
                     <MessageSquare className="mr-2 h-4 w-4" />
                     WhatsApp
                   </Button>
-                  <Button variant="destructive" onClick={clearCart}>
+                  <Button variant="destructive" onClick={clearCart} disabled={isFinalizing}>
                     नया बिल
                   </Button>
                 </div>

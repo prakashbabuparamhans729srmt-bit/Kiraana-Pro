@@ -126,7 +126,7 @@ export default function InventoryPage() {
 
   const categories = ['All', ...Array.from(new Set(inventory.map(item => item.category)))];
 
-  const handleAddProduct = () => {
+  const handleAddProduct = async () => {
     if (!newProduct.name || !newProduct.category || newProduct.price <= 0) {
       toast({
         variant: 'destructive',
@@ -136,7 +136,7 @@ export default function InventoryPage() {
       return;
     }
 
-    addProduct(newProduct);
+    await addProduct(newProduct);
 
     setNewProduct({
       name: '',
