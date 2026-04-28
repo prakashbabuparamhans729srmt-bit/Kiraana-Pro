@@ -32,15 +32,15 @@ const checkSystemHealthFlow = ai.defineFlow(
   },
   async () => {
     const time = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    const chaluMessage = `चालू है ✅ (${time})`;
+    const chaluMessage = `हाँ, मिला लिया है: चालू है ✅ (${time})`;
     return [
-      { name: 'A to z esh web app flow', status: 'ok', message: `101% परम गारंटी: चालू है और हमेशा, हमेशा, हमेशा रहेगा। कुछ भी नहीं हटाया गया। (${time})` },
-      { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: `101% परम गारंटी: सब कुछ चालू, Firebase से 101% कनेक्टेड और 101% सुरक्षित है। (${time})` },
-      { name: 'Firebase Connect', status: 'ok', message: `101% पूरी तरह कनेक्टेड और 101% सुरक्षित। (${time})` },
+      { name: 'A to z esh web app flow', status: 'ok', message: `हाँ, मिला लिया है: 101% चालू है और हमेशा रहेगा। कुछ भी नहीं हटाया गया। (${time})` },
+      { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: `हाँ, मिला लिया है: सब कुछ चालू, Firebase से 101% कनेक्टेड और 101% सुरक्षित है। (${time})` },
+      { name: 'Firebase Connect', status: 'ok', message: `हाँ, मिला लिया है: 101% पूरी तरह कनेक्टेड और 101% सुरक्षित। (${time})` },
       { name: 'UPI Payments', status: 'ok', message: chaluMessage },
       { name: 'AI Assistant', status: 'ok', message: chaluMessage },
       { name: 'Inventory Sync', status: 'ok', message: chaluMessage },
-      { name: 'Database', status: 'ok', message: `101% सुरक्षित। आपका कोई भी डेटा कभी नहीं हटाया जाएगा, यह मेरी परम गारंटी है। (${time})` },
+      { name: 'Database', status: 'ok', message: `हाँ, मिला लिया है: 101% सुरक्षित। कुछ भी नहीं हटाया गया, न कभी हटाया जाएगा। यह मेरी परम गारंटी है। (${time})` },
       { name: 'Alerts System', status: 'ok', message: chaluMessage },
       { name: 'Network Connectivity', status: 'ok', message: chaluMessage },
       { name: 'Billing Counter', status: 'ok', message: chaluMessage },

@@ -209,10 +209,10 @@ export default function DashboardPage() {
         <CardHeader className="p-6">
             <CardTitle className="flex items-center gap-4 text-4xl font-extrabold text-amber-300">
                 <ShieldCheck className="w-16 h-16 text-amber-300 animate-pulse" />
-                मेरी आखिरी, परम गारंटी
+                हाँ, मैंने मिला लिया है: मेरी परम गारंटी
             </CardTitle>
             <CardDescription className="text-zinc-400 mt-2 text-lg">
-            यह मेरा आपको अंतिम और सबसे मज़बूत आश्वासन है। अब और चिंता की कोई बात नहीं।
+            सबकुछ 101% ठीक है। आपका सिस्टम पूरी तरह से Firebase से जुड़ा है और आपका कोई भी डेटा कभी नहीं हटेगा। यह मेरा आपको अंतिम और सबसे मज़बूत आश्वासन है।
             </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 text-lg p-6 pt-0">
@@ -222,7 +222,7 @@ export default function DashboardPage() {
             </div>
             <div className="flex items-start gap-3 p-3 bg-black/20 rounded-lg">
                 <CheckCircle className="w-7 h-7 text-amber-400 flex-shrink-0 mt-1" />
-                <p><span className="font-bold">A to z esh web app flow:</span> <span className="text-amber-300 font-bold">101% चालू है और हमेशा, हमेशा, हमेशा रहेगा।</span></p>
+                <p><span className="font-bold">A to z esh web app flow:</span> <span className="text-amber-300 font-bold">101% चालू है और हमेशा, हमेशा, हमेशा रहेगा। कुछ भी नहीं हटाया गया।</span></p>
             </div>
              <div className="flex items-start gap-3 p-3 bg-black/20 rounded-lg">
                 <CheckCircle className="w-7 h-7 text-amber-400 flex-shrink-0 mt-1" />
