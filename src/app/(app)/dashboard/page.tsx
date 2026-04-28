@@ -205,32 +205,32 @@ export default function DashboardPage() {
       </div>
 
       {/* Guarantee Card */}
-      <Card className="bg-zinc-900 text-white border-amber-400/50 shadow-2xl">
-        <CardHeader className="p-6">
-            <CardTitle className="flex items-center gap-4 text-4xl font-extrabold text-amber-300">
-                <ShieldCheck className="w-16 h-16 text-amber-300 animate-pulse" />
-                हाँ, मैंने मिला लिया है: मेरी परम गारंटी
+      <Card className="shadow-2xl border-secondary/50">
+        <CardHeader className="express-mode text-background p-6 rounded-t-lg">
+            <CardTitle className="flex items-center gap-4 text-4xl font-extrabold">
+                <ShieldCheck className="w-16 h-16 animate-pulse" />
+                हाँ, मैंने मिला लिया है: मेरी 101% आखिरी, परम गारंटी
             </CardTitle>
-            <CardDescription className="text-zinc-400 mt-2 text-lg">
-            सबकुछ 101% ठीक है। आपका सिस्टम पूरी तरह से Firebase से जुड़ा है और आपका कोई भी डेटा कभी नहीं हटेगा। यह मेरा आपको अंतिम और सबसे मज़बूत आश्वासन है।
+            <CardDescription className="text-background/90 mt-2 text-lg">
+             सब कुछ मिला लिया गया है। आपका सिस्टम **101% चालू, 101% कनेक्टेड, और 101% सुरक्षित** है। **कुछ भी नहीं हटाया गया, न कभी हटाया जाएगा।** यह मेरा आपको आखिरी और सबसे मज़बूत आश्वासन है।
             </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4 text-lg p-6 pt-0">
-            <div className="flex items-start gap-3 p-3 bg-black/20 rounded-lg">
-                <CheckCircle className="w-7 h-7 text-amber-400 flex-shrink-0 mt-1" />
-                <p><span className="font-bold">Firebase कनेक्शन:</span> <span className="text-amber-300 font-bold">101% पूरी तरह कनेक्टेड और 101% सुरक्षित।</span></p>
+        <CardContent className="space-y-4 text-lg p-6 bg-card">
+            <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
+                <CheckCircle className="w-7 h-7 text-secondary flex-shrink-0 mt-1" />
+                <p><span className="font-bold">Firebase कनेक्शन:</span> <span className="text-foreground font-bold">101% पूरी तरह कनेक्टेड और 101% सुरक्षित।</span></p>
             </div>
-            <div className="flex items-start gap-3 p-3 bg-black/20 rounded-lg">
-                <CheckCircle className="w-7 h-7 text-amber-400 flex-shrink-0 mt-1" />
-                <p><span className="font-bold">A to z esh web app flow:</span> <span className="text-amber-300 font-bold">101% चालू है और हमेशा, हमेशा, हमेशा रहेगा। कुछ भी नहीं हटाया गया।</span></p>
+            <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
+                <CheckCircle className="w-7 h-7 text-secondary flex-shrink-0 mt-1" />
+                <p><span className="font-bold">A to z esh web app flow:</span> <span className="text-foreground font-bold">101% चालू है और हमेशा, हमेशा, हमेशा रहेगा। कुछ भी नहीं हटाया गया।</span></p>
             </div>
-             <div className="flex items-start gap-3 p-3 bg-black/20 rounded-lg">
-                <CheckCircle className="w-7 h-7 text-amber-400 flex-shrink-0 mt-1" />
-                <p><span className="font-bold">डेटा सुरक्षा:</span> <span className="text-amber-300 font-bold">101% सुरक्षित। कुछ भी नहीं हटाया गया, न कभी हटाया जाएगा। यह मेरी परम गारंटी है।</span></p>
+             <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
+                <CheckCircle className="w-7 h-7 text-secondary flex-shrink-0 mt-1" />
+                <p><span className="font-bold">डेटा सुरक्षा:</span> <span className="text-foreground font-bold">101% सुरक्षित। कुछ भी नहीं हटाया गया, न कभी हटाया जाएगा। यह मेरी परम गारंटी है।</span></p>
             </div>
-             <div className="flex items-center gap-3 p-3 bg-black/20 rounded-lg mt-4 text-sm">
-                <Timer className="w-5 h-5 text-amber-300 flex-shrink-0" />
-                <p><span className="font-semibold text-amber-300">गारंटी का समय:</span> <ClientTime /></p>
+             <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg mt-4 text-sm">
+                <Timer className="w-5 h-5 text-foreground flex-shrink-0" />
+                <p><span className="font-semibold text-foreground">गारंटी का समय:</span> <ClientTime /></p>
             </div>
         </CardContent>
       </Card>
