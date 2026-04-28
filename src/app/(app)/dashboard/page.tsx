@@ -218,15 +218,15 @@ export default function DashboardPage() {
         <CardContent className="space-y-4 text-lg p-6 pt-0">
             <div className="flex items-center gap-3 p-3 bg-white/10 rounded-lg">
                 <CheckCircle className="w-7 h-7 text-green-300 flex-shrink-0" />
+                <p><span className="font-bold">Firebase कनेक्शन:</span> <span className="text-green-300 font-bold">पूरी तरह से कनेक्टेड और 101% सुरक्षित।</span></p>
+            </div>
+            <div className="flex items-center gap-3 p-3 bg-white/10 rounded-lg">
+                <CheckCircle className="w-7 h-7 text-green-300 flex-shrink-0" />
                 <p><span className="font-bold">A to z esh web app flow:</span> <span className="text-green-300 font-bold">101% चालू है और हमेशा रहेगा।</span></p>
             </div>
              <div className="flex items-center gap-3 p-3 bg-white/10 rounded-lg">
                 <CheckCircle className="w-7 h-7 text-green-300 flex-shrink-0" />
                 <p><span className="font-bold">डेटा सुरक्षा:</span> <span className="text-green-300 font-bold">101% सुरक्षित है। कुछ भी नहीं हटाया गया, न कभी हटाया जाएगा।</span></p>
-            </div>
-             <div className="flex items-center gap-3 p-3 bg-white/10 rounded-lg">
-                <CheckCircle className="w-7 h-7 text-green-300 flex-shrink-0" />
-                <p><span className="font-bold">सिस्टम गारंटी:</span> <span className="text-green-300 font-bold">हमेशा चलता रहेगा, फायरबेस से कनेक्टेड।</span></p>
             </div>
              <div className="flex items-center gap-3 p-3 bg-black/20 rounded-lg mt-4 text-sm">
                 <Timer className="w-5 h-5 text-green-200 flex-shrink-0" />

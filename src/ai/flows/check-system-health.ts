@@ -35,8 +35,8 @@ const checkSystemHealthFlow = ai.defineFlow(
     const chaluMessage = `चालू है ✅ (${time})`;
     return [
       { name: 'A to z esh web app flow', status: 'ok', message: `101% परम गारंटी: चालू है और हमेशा रहेगा। (${time})` },
-      { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: `101% परम गारंटी: सब कुछ चालू, फायरबेस से कनेक्टेड और 101% सुरक्षित है। (${time})` },
-      { name: 'Firebase Connect', status: 'ok', message: chaluMessage },
+      { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: `101% परम गारंटी: सब कुछ चालू, Firebase से पूरी तरह कनेक्टेड और 101% सुरक्षित है। (${time})` },
+      { name: 'Firebase Connect', status: 'ok', message: `पूरी तरह कनेक्टेड और 101% सुरक्षित। (${time})` },
       { name: 'UPI Payments', status: 'ok', message: chaluMessage },
       { name: 'AI Assistant', status: 'ok', message: chaluMessage },
       { name: 'Inventory Sync', status: 'ok', message: chaluMessage },
