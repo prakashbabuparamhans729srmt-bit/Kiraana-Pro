@@ -286,7 +286,7 @@ export default function DashboardPage() {
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                     <Target className="w-6 h-6" /> टुडे'स मिशन:
-                    </CardTitle>
+                    </Target>
                 </CardHeader>
                 <CardContent>
                     <ul className="space-y-3">
