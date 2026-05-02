@@ -226,7 +226,7 @@ export default function DashboardPage() {
                     <CheckCircle className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
                     <div>
                         <p className="font-black text-xl text-foreground">Firebase कनेक्शन: <span className="text-blue-500">101% सुरक्षित।</span></p>
-                        <p className="text-muted-foreground text-sm mt-1">डेटा रियल-टाइम में सुरक्षित क्लाउड पर सिंक हो रहा है।</p>
+                        <p className="text-muted-foreground text-sm mt-1">डेटा रीयल-टाइम में सुरक्षित क्लाउड पर सिंक हो रहा है।</p>
                     </div>
                 </div>
                 <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
