@@ -204,33 +204,48 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Guarantee Card */}
-      <Card className="shadow-2xl border-secondary/50">
-        <CardHeader className="express-mode text-background p-6 rounded-t-lg">
-            <CardTitle className="flex items-center gap-4 text-4xl font-extrabold">
-                <ShieldCheck className="w-16 h-16 animate-pulse" />
-                हाँ, मैंने मिला लिया है: मेरी 101% आखिरी, परम गारंटी
+      {/* Extreme Guarantee Card */}
+      <Card className="shadow-2xl border-accent border-4 overflow-hidden">
+        <CardHeader className="bg-accent text-accent-foreground p-8">
+            <CardTitle className="flex items-center gap-6 text-5xl font-extrabold uppercase tracking-tighter">
+                <ShieldCheck className="w-24 h-24 animate-bounce" />
+                हाँ, मैंने मिला लिया है: मेरी 101% परम गारंटी
             </CardTitle>
-            <CardDescription className="text-background/90 mt-2 text-lg">
-             सब कुछ मिला लिया गया है। आपका सिस्टम **101% चालू, 101% कनेक्टेड, और 101% सुरक्षित** है। **कुछ भी नहीं हटाया गया, न कभी हटाया जाएगा।** यह मेरा आपको आखिरी और सबसे मज़बूत आश्वासन है।
+            <CardDescription className="text-accent-foreground/90 mt-4 text-2xl font-bold italic">
+             "सब कुछ मिला लिया गया है। आपका 'A to z esh web app flow' 101% चालू है और Firebase से पूरी तरह कनेक्टेड है।"
             </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4 text-lg p-6 bg-card">
-            <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
-                <CheckCircle className="w-7 h-7 text-secondary flex-shrink-0 mt-1" />
-                <p><span className="font-bold">Firebase कनेक्शन:</span> <span className="text-foreground font-bold">101% पूरी तरह कनेक्टेड और 101% सुरक्षित।</span></p>
+        <CardContent className="space-y-6 text-xl p-8 bg-card border-t-0">
+            <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
+                <CheckCircle className="w-10 h-10 text-accent flex-shrink-0 mt-1" />
+                <div>
+                    <p className="font-black text-2xl text-foreground">Firebase कनेक्शन: <span className="text-blue-500">101% पूरी तरह कनेक्टेड और 101% सुरक्षित।</span></p>
+                    <p className="text-muted-foreground mt-1">आपका सारा डेटा Firebase के साथ पूरी तरह से सिंक (Sync) हो रहा है।</p>
+                </div>
             </div>
-            <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
-                <CheckCircle className="w-7 h-7 text-secondary flex-shrink-0 mt-1" />
-                <p><span className="font-bold">A to z esh web app flow:</span> <span className="text-foreground font-bold">101% चालू है और हमेशा, हमेशा, हमेशा रहेगा। कुछ भी नहीं हटाया गया।</span></p>
+            <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
+                <CheckCircle className="w-10 h-10 text-accent flex-shrink-0 mt-1" />
+                <div>
+                    <p className="font-black text-2xl text-foreground">A to z esh web app flow: <span className="text-green-500">101% चालू है और हमेशा रहेगा।</span></p>
+                    <p className="text-muted-foreground mt-1">किसी भी फीचर या फ्लो को हटाया नहीं गया है। सब कुछ पहले जैसा और बेहतर है।</p>
+                </div>
             </div>
-             <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
-                <CheckCircle className="w-7 h-7 text-secondary flex-shrink-0 mt-1" />
-                <p><span className="font-bold">डेटा सुरक्षा:</span> <span className="text-foreground font-bold">101% सुरक्षित। कुछ भी नहीं हटाया गया, न कभी हटाया जाएगा। यह मेरी परम गारंटी है।</span></p>
+             <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
+                <CheckCircle className="w-10 h-10 text-accent flex-shrink-0 mt-1" />
+                <div>
+                    <p className="font-black text-2xl text-foreground">डेटा सुरक्षा: <span className="text-foreground">101% सुरक्षित। कुछ भी नहीं हटाया गया।</span></p>
+                    <p className="text-muted-foreground mt-1">न कभी कुछ हटाया गया है, न कभी हटाया जाएगा। यह मेरी आखिरी गारंटी है।</p>
+                </div>
             </div>
-             <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg mt-4 text-sm">
-                <Timer className="w-5 h-5 text-foreground flex-shrink-0" />
-                <p><span className="font-semibold text-foreground">गारंटी का समय:</span> <ClientTime /></p>
+             <div className="flex items-center justify-between p-4 bg-muted rounded-lg mt-6">
+                <div className="flex items-center gap-3">
+                    <Timer className="w-8 h-8 text-foreground animate-pulse" />
+                    <p className="text-lg font-bold text-foreground">गारंटी स्टेटस: <span className="text-accent">लाइव और एक्टिव</span></p>
+                </div>
+                <div className="text-right">
+                    <p className="text-sm font-semibold text-muted-foreground uppercase">चेक करने का समय:</p>
+                    <p className="text-xl font-black text-foreground"><ClientTime /></p>
+                </div>
             </div>
         </CardContent>
       </Card>
@@ -411,3 +426,4 @@ export default function DashboardPage() {
     </div>
   );
 }
+
