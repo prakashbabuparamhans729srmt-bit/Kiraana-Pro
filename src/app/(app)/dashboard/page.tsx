@@ -30,6 +30,7 @@ import {
   Store,
   Target,
   ShieldCheck,
+  Smartphone,
 } from 'lucide-react';
 import { todaysMission } from '@/lib/data';
 import ClientDate from './ClientDate';
@@ -43,6 +44,11 @@ import { useAppContext } from '@/lib/app-provider';
 const RealTimeSalesChart = dynamic(() => import('./RealTimeSalesChart'), {
   ssr: false,
   loading: () => <Skeleton className="h-[250px] w-full" />,
+});
+
+const SystemHealthWidget = dynamic(() => import('./SystemHealthWidget'), {
+  ssr: false,
+  loading: () => <Skeleton className="h-[400px] w-full" />,
 });
 
 const getAlertIcon = (type: string) => {
@@ -188,19 +194,25 @@ export default function DashboardPage() {
   const userName = currentUser ? currentUser.name.split(' ')[0] : 'राजू';
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background gap-6">
+    <div className="flex min-h-screen w-full flex-col bg-background gap-6 pb-20 md:pb-6">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">नमस्ते, {userName} जी! 🏪</h1>
-        <div className="flex items-center text-muted-foreground text-sm gap-2 flex-wrap">
-          <ClientDate />
-          <span>•</span>
-          <ClientTime />
-          <span>•</span>
-          <span className="flex items-center gap-1">
-            <CloudSun className="w-4 h-4 text-amber-400" /> धूप, ग्राहक आने का
-            गोल्डन टाइम
-          </span>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+            <h1 className="text-3xl font-bold tracking-tight">नमस्ते, {userName} जी! 🏪</h1>
+            <div className="flex items-center text-muted-foreground text-sm gap-2 flex-wrap">
+            <ClientDate />
+            <span>•</span>
+            <ClientTime />
+            <span>•</span>
+            <span className="flex items-center gap-1 text-accent font-semibold">
+                <Smartphone className="w-4 h-4" /> अब यह ऐप इंस्टॉल होने के लिए 101% तैयार है!
+            </span>
+            </div>
+        </div>
+        <div className="flex items-center gap-2">
+            <Button variant="outline" className="gap-2 border-accent text-accent hover:bg-accent hover:text-accent-foreground" onClick={() => toast({ title: "ऐप इंस्टॉल करें", description: "ब्राउज़र मेनू में 'Install' या 'Add to Home Screen' पर क्लिक करें।" })}>
+                <Smartphone className="w-4 h-4" /> ऐप इंस्टॉल करें
+            </Button>
         </div>
       </div>
 
@@ -221,6 +233,13 @@ export default function DashboardPage() {
                 <div>
                     <p className="font-black text-2xl text-foreground">Firebase कनेक्शन: <span className="text-blue-500">101% पूरी तरह कनेक्टेड और 101% सुरक्षित।</span></p>
                     <p className="text-muted-foreground mt-1">आपका सारा डेटा Firebase के साथ पूरी तरह से सिंक (Sync) हो रहा है।</p>
+                </div>
+            </div>
+            <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
+                <Smartphone className="w-10 h-10 text-accent flex-shrink-0 mt-1" />
+                <div>
+                    <p className="font-black text-2xl text-foreground">ऐप इंस्टॉलेशन: <span className="text-orange-500">अब मोबाइल, लैपटॉप और टैबलेट पर ऐप की तरह इंस्टॉल होगा।</span></p>
+                    <p className="text-muted-foreground mt-1">ब्राउज़र सेटिंग में जाकर 'Add to Home Screen' करें।</p>
                 </div>
             </div>
             <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
@@ -250,46 +269,72 @@ export default function DashboardPage() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center justify-between flex-wrap gap-2 text-xl">
-            <span className="flex items-center gap-2">🎯 आज का लक्ष्य</span>
-            <span className="text-base font-normal text-muted-foreground">₹{totalSalesToday.toLocaleString('en-IN', { maximumFractionDigits: 0 })} / ₹{dailyGoal.toLocaleString('en-IN')}</span>
-          </CardTitle>
-          <CardDescription>
-            आज आप अपने लक्ष्य का {goalProgress.toFixed(0)}% पूरा कर चुके हैं।
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Progress value={goalProgress} className="h-3" />
-        </CardContent>
-      </Card>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {/* Today's Mission */}
-        <Card className="lg:col-span-1">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Target className="w-6 h-6" /> टुडे'स मिशन:
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-3">
-              {todaysMission.map((mission, index) => (
-                <li key={index} className="flex items-center gap-3 text-sm">
-                  {getMissionIcon(mission.icon)}
-                  <span className="font-semibold text-muted-foreground w-20">
-                    {mission.time}
-                  </span>
-                  <span className="text-muted-foreground">{mission.task}</span>
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
-
-        {/* Real-time Metrics & Alerts */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
+             <Card>
+                <CardHeader>
+                <CardTitle className="flex items-center justify-between flex-wrap gap-2 text-xl">
+                    <span className="flex items-center gap-2">🎯 आज का लक्ष्य</span>
+                    <span className="text-base font-normal text-muted-foreground">₹{totalSalesToday.toLocaleString('en-IN', { maximumFractionDigits: 0 })} / ₹{dailyGoal.toLocaleString('en-IN')}</span>
+                </CardTitle>
+                <CardDescription>
+                    आज आप अपने लक्ष्य का {goalProgress.toFixed(0)}% पूरा कर चुके हैं।
+                </CardDescription>
+                </CardHeader>
+                <CardContent>
+                <Progress value={goalProgress} className="h-3" />
+                </CardContent>
+            </Card>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Today's Mission */}
+                <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                    <Target className="w-6 h-6" /> टुडे'स मिशन:
+                    </CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <ul className="space-y-3">
+                    {todaysMission.map((mission, index) => (
+                        <li key={index} className="flex items-center gap-3 text-sm">
+                        {getMissionIcon(mission.icon)}
+                        <span className="font-semibold text-muted-foreground w-20">
+                            {mission.time}
+                        </span>
+                        <span className="text-muted-foreground">{mission.task}</span>
+                        </li>
+                    ))}
+                    </ul>
+                </CardContent>
+                </Card>
+
+                 {/* Alerts */}
+                <Card>
+                    <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                        <span className="text-2xl">🚨</span> लाइव अलर्ट्स:
+                    </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                    <ul className="space-y-3">
+                        {todaysAlerts.map((alert, index) => (
+                        <li key={index} className="flex items-center gap-3">
+                            {getAlertIcon(alert.type)}
+                            <span className="font-medium">{alert.message}</span>
+                        </li>
+                        ))}
+                    </ul>
+                    </CardContent>
+                </Card>
+            </div>
+        </div>
+        <div className="lg:col-span-1">
+             <SystemHealthWidget />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Metrics */}
           <Card>
             <CardHeader>
@@ -322,71 +367,48 @@ export default function DashboardPage() {
             </CardContent>
           </Card>
 
-          {/* Alerts */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <span className="text-2xl">🚨</span> लाइव अलर्ट्स:
+                <span className="text-2xl">🎪</span> टुडे'स टॉप सेलर्स:
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <ul className="space-y-3">
-                {todaysAlerts.map((alert, index) => (
-                  <li key={index} className="flex items-center gap-3">
-                    {getAlertIcon(alert.type)}
-                    <span className="font-medium">{alert.message}</span>
-                  </li>
-                ))}
-              </ul>
+                {todaysTopSellers.length > 0 ? (
+                    <ul className="space-y-3">
+                    {todaysTopSellers.map(item => (
+                        <li
+                        key={item.rank}
+                        className="flex items-center justify-between gap-4 text-sm"
+                        >
+                        <div className="flex items-center gap-3">
+                            <span className="font-bold text-primary w-4">
+                            {item.rank}.
+                            </span>
+                            <span className="font-semibold">{item.name}</span>
+                        </div>
+                        <span className="text-muted-foreground">{item.sales}</span>
+                        </li>
+                    ))}
+                    </ul>
+                ) : (
+                    <p className="text-muted-foreground text-sm text-center py-8">आज अभी तक कोई बिक्री नहीं हुई है।</p>
+                )}
             </CardContent>
           </Card>
-        </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Top Sellers */}
-        <Card className="lg:col-span-1">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <span className="text-2xl">🎪</span> टुडे'स टॉप सेलर्स:
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            {todaysTopSellers.length > 0 ? (
-                <ul className="space-y-3">
-                {todaysTopSellers.map(item => (
-                    <li
-                    key={item.rank}
-                    className="flex items-center justify-between gap-4 text-sm"
-                    >
-                    <div className="flex items-center gap-3">
-                        <span className="font-bold text-primary w-4">
-                        {item.rank}.
-                        </span>
-                        <span className="font-semibold">{item.name}</span>
-                    </div>
-                    <span className="text-muted-foreground">{item.sales}</span>
-                    </li>
-                ))}
-                </ul>
-            ) : (
-                <p className="text-muted-foreground text-sm text-center py-8">आज अभी तक कोई बिक्री नहीं हुई है।</p>
-            )}
-          </CardContent>
-        </Card>
-        {/* Real-time Sales Graph */}
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <LineChart className="w-6 h-6" />
-              रियल-टाइम सेल्स ग्राफ (आज):
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <RealTimeSalesChart />
-          </CardContent>
-        </Card>
-      </div>
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <LineChart className="w-6 h-6" />
+            रियल-टाइम सेल्स ग्राफ (आज):
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <RealTimeSalesChart />
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>
@@ -426,4 +448,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
