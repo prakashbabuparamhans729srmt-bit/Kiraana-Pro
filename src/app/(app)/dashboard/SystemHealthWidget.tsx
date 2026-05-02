@@ -41,6 +41,7 @@ const getSystemIcon = (name: string, status: string) => {
         case 'Network Connectivity': return <Wifi {...props} />;
         case 'Billing Counter': return <CounterIcon {...props} />;
         case 'Entrance Camera': return <EntranceIcon {...props} />;
+        case 'App Installation Status': return <MonitorSmartphone {...props} />;
         case 'App Installable Status': return <MonitorSmartphone {...props} />;
         default: return <ShieldCheck {...props} />;
     }
@@ -54,15 +55,7 @@ const SystemHealthWidget = () => {
     setLoading(true);
     try {
         const health = await checkSystemHealth();
-        // Add PWA status manually to the result for 101% guarantee
-        const time = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        const pwaStatus = { 
-            name: 'App Installable Status', 
-            status: 'ok' as const, 
-            message: `हाँ, मिला लिया है: अब मोबाइल, टैबलेट और PC पर 'Install' के लिए 101% तैयार है ✅ (${time})` 
-        };
-        
-        setSystemHealth([pwaStatus, ...health]);
+        setSystemHealth(health);
     } catch (error) {
         console.error("Health check failed:", error);
     } finally {

@@ -209,7 +209,7 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Extreme Guarantee Card - ENHANCED FOR PWA */}
+      {/* Extreme Guarantee Card - ENHANCED FOR PWA & FULL FLOW */}
       <Card className="shadow-2xl border-accent border-4 overflow-hidden transform hover:scale-[1.01] transition-all duration-300">
         <CardHeader className="bg-accent text-accent-foreground p-8">
             <CardTitle className="flex items-center gap-6 text-4xl md:text-5xl font-extrabold uppercase tracking-tighter">
