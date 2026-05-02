@@ -16,6 +16,7 @@ import {
   RefreshCw,
   Siren,
   Smartphone,
+  MonitorSmartphone,
 } from 'lucide-react';
 import { CounterIcon, EntranceIcon, UPIIcon } from '@/components/icons';
 import { checkSystemHealth, type SystemHealthStatus } from '@/ai/flows/check-system-health';
@@ -40,7 +41,7 @@ const getSystemIcon = (name: string, status: string) => {
         case 'Network Connectivity': return <Wifi {...props} />;
         case 'Billing Counter': return <CounterIcon {...props} />;
         case 'Entrance Camera': return <EntranceIcon {...props} />;
-        case 'App Installable Status': return <Smartphone {...props} />;
+        case 'App Installable Status': return <MonitorSmartphone {...props} />;
         default: return <ShieldCheck {...props} />;
     }
 };
@@ -58,7 +59,7 @@ const SystemHealthWidget = () => {
         const pwaStatus = { 
             name: 'App Installable Status', 
             status: 'ok' as const, 
-            message: `हाँ, मिला लिया है: अब मोबाइल और PC पर इंस्टॉल के लिए 101% तैयार है ✅ (${time})` 
+            message: `हाँ, मिला लिया है: अब मोबाइल, टैबलेट और PC पर 'Install' के लिए 101% तैयार है ✅ (${time})` 
         };
         
         setSystemHealth([pwaStatus, ...health]);

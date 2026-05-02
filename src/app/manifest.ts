@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Kiraana AI Pro',
     short_name: 'KiraanaPro',
-    description: 'The Ultimate Smart Kirana Store Management System',
+    description: 'The Ultimate Smart Kirana Store Management System (101% Guaranteed)',
     start_url: '/',
     display: 'standalone',
     background_color: '#0a0a0a',

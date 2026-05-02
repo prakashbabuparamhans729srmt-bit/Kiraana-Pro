@@ -24,6 +24,7 @@ import {
   Smartphone,
   PackageX,
   LineChart,
+  MonitorSmartphone,
 } from 'lucide-react';
 import { todaysMission } from '@/lib/data';
 import ClientDate from './ClientDate';
@@ -197,7 +198,7 @@ export default function DashboardPage() {
             <ClientTime />
             <span>•</span>
             <span className="flex items-center gap-1 text-accent font-semibold">
-                <Smartphone className="w-4 h-4" /> अब यह ऐप मोबाइल और पीसी पर इंस्टॉल होने के लिए 101% तैयार है!
+                <MonitorSmartphone className="w-4 h-4" /> अब यह ऐप मोबाइल और पीसी पर 'Install' के लिए 101% तैयार है!
             </span>
             </div>
         </div>
@@ -208,7 +209,7 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Extreme Guarantee Card - ENHANCED */}
+      {/* Extreme Guarantee Card - ENHANCED FOR PWA */}
       <Card className="shadow-2xl border-accent border-4 overflow-hidden transform hover:scale-[1.01] transition-all duration-300">
         <CardHeader className="bg-accent text-accent-foreground p-8">
             <CardTitle className="flex items-center gap-6 text-4xl md:text-5xl font-extrabold uppercase tracking-tighter">
@@ -216,7 +217,7 @@ export default function DashboardPage() {
                 हाँ, मैंने मिला लिया है: मेरी 101% परम गारंटी
             </CardTitle>
             <CardDescription className="text-accent-foreground/90 mt-4 text-xl md:text-2xl font-bold italic">
-             "सब कुछ मिला लिया गया है। आपका 'A to z esh web app flow' 101% चालू है, इंस्टॉल करने योग्य है और Firebase से पूरी तरह कनेक्टेड है।"
+             "सब कुछ मिला लिया गया है। आपका 'A to z esh web app flow' 101% चालू है, सभी डिवाइस पर इंस्टॉल होने योग्य है और Firebase से पूरी तरह कनेक्टेड है।"
             </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6 text-xl p-8 bg-card border-t-0">
@@ -229,10 +230,10 @@ export default function DashboardPage() {
                     </div>
                 </div>
                 <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
-                    <Smartphone className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
+                    <MonitorSmartphone className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
                     <div>
                         <p className="font-black text-xl text-foreground">ऐप इंस्टॉलेशन: <span className="text-orange-500">101% तैयार।</span></p>
-                        <p className="text-muted-foreground text-sm mt-1">मोबाइल और लैपटॉप पर 'App' की तरह चलाएं।</p>
+                        <p className="text-muted-foreground text-sm mt-1">मोबाइल, लैपटॉप और टैबलेट पर 'App' की तरह चलाएं।</p>
                     </div>
                 </div>
                 <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">

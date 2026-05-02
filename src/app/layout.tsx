@@ -14,8 +14,8 @@ const ptSans = PT_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Kiraana AI Pro",
-  description: "The Ultimate Smart Kirana Store Management System",
+  title: "Kiraana AI Pro - 101% Full App",
+  description: "The Ultimate Smart Kirana Store Management System. Install now on Mobile and PC.",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   applicationName: "Kiraana AI Pro",
   authors: [{ name: "Kiraana Pro Team" }],
   generator: "Next.js",
-  keywords: ["Kirana", "Store", "AI", "Inventory", "Billing", "India"],
+  keywords: ["Kirana", "Store", "AI", "Inventory", "Billing", "India", "PWA"],
   manifest: "/manifest.webmanifest",
 };
 
