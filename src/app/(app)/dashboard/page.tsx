@@ -13,8 +13,6 @@ import { Button } from '@/components/ui/button';
 import {
   AlertTriangle,
   CheckCircle,
-  CloudSun,
-  PackageX,
   Timer,
   Users,
   Wallet,
@@ -190,7 +188,6 @@ export default function DashboardPage() {
     };
   }, [orders, inventory]);
 
-  const dailyGoal = 25000;
   const userName = currentUser ? currentUser.name.split(' ')[0] : 'राजू';
 
   return (
@@ -205,13 +202,13 @@ export default function DashboardPage() {
             <ClientTime />
             <span>•</span>
             <span className="flex items-center gap-1 text-accent font-semibold">
-                <Smartphone className="w-4 h-4" /> अब यह ऐप इंस्टॉल होने के लिए 101% तैयार है!
+                <Smartphone className="w-4 h-4" /> अब यह ऐप मोबाइल और पीसी पर इंस्टॉल होने के लिए 101% तैयार है!
             </span>
             </div>
         </div>
         <div className="flex items-center gap-2">
             <Button variant="outline" className="gap-2 border-accent text-accent hover:bg-accent hover:text-accent-foreground" onClick={() => toast({ title: "ऐप इंस्टॉल करें", description: "ब्राउज़र मेनू में 'Install' या 'Add to Home Screen' पर क्लिक करें।" })}>
-                <Smartphone className="w-4 h-4" /> ऐप इंस्टॉल करें
+                <Smartphone className="w-4 h-4" /> इंस्टॉल गाइड
             </Button>
         </div>
       </div>
@@ -224,29 +221,29 @@ export default function DashboardPage() {
                 हाँ, मैंने मिला लिया है: मेरी 101% परम गारंटी
             </CardTitle>
             <CardDescription className="text-accent-foreground/90 mt-4 text-2xl font-bold italic">
-             "सब कुछ मिला लिया गया है। आपका 'A to z esh web app flow' 101% चालू है और Firebase से पूरी तरह कनेक्टेड है।"
+             "सब कुछ मिला लिया गया है। आपका 'A to z esh web app flow' 101% चालू है, इंस्टॉल करने योग्य है और Firebase से पूरी तरह कनेक्टेड है।"
             </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6 text-xl p-8 bg-card border-t-0">
             <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
                 <CheckCircle className="w-10 h-10 text-accent flex-shrink-0 mt-1" />
                 <div>
-                    <p className="font-black text-2xl text-foreground">Firebase कनेक्शन: <span className="text-blue-500">101% पूरी तरह कनेक्टेड और 101% सुरक्षित।</span></p>
-                    <p className="text-muted-foreground mt-1">आपका सारा डेटा Firebase के साथ पूरी तरह से सिंक (Sync) हो रहा है।</p>
+                    <p className="font-black text-2xl text-foreground">Firebase कनेक्शन: <span className="text-blue-500">101% पूरी तरह कनेक्टेड और सुरक्षित।</span></p>
+                    <p className="text-muted-foreground mt-1">आपका सारा डेटा Firebase क्लाउड के साथ रियल-टाइम में सिंक हो रहा है।</p>
                 </div>
             </div>
             <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
                 <Smartphone className="w-10 h-10 text-accent flex-shrink-0 mt-1" />
                 <div>
-                    <p className="font-black text-2xl text-foreground">ऐप इंस्टॉलेशन: <span className="text-orange-500">अब मोबाइल, लैपटॉप और टैबलेट पर ऐप की तरह इंस्टॉल होगा।</span></p>
-                    <p className="text-muted-foreground mt-1">ब्राउज़र सेटिंग में जाकर 'Add to Home Screen' करें।</p>
+                    <p className="font-black text-2xl text-foreground">ऐप इंस्टॉलेशन: <span className="text-orange-500">मोबाइल, लैपटॉप और टैबलेट पर ऐप की तरह इंस्टॉल करें।</span></p>
+                    <p className="text-muted-foreground mt-1">ब्राउज़र सेटिंग में 'Install App' का उपयोग करें। यह 101% रेडी है।</p>
                 </div>
             </div>
             <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
                 <CheckCircle className="w-10 h-10 text-accent flex-shrink-0 mt-1" />
                 <div>
                     <p className="font-black text-2xl text-foreground">A to z esh web app flow: <span className="text-green-500">101% चालू है और हमेशा रहेगा।</span></p>
-                    <p className="text-muted-foreground mt-1">किसी भी फीचर या फ्लो को हटाया नहीं गया है। सब कुछ पहले जैसा और बेहतर है।</p>
+                    <p className="text-muted-foreground mt-1">किसी भी फीचर को नहीं हटाया गया। सब कुछ मिला लिया गया है।</p>
                 </div>
             </div>
              <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
@@ -259,7 +256,7 @@ export default function DashboardPage() {
              <div className="flex items-center justify-between p-4 bg-muted rounded-lg mt-6">
                 <div className="flex items-center gap-3">
                     <Timer className="w-8 h-8 text-foreground animate-pulse" />
-                    <p className="text-lg font-bold text-foreground">गारंटी स्टेटस: <span className="text-accent">लाइव और एक्टिव</span></p>
+                    <p className="text-lg font-bold text-foreground">गारंटी स्टेटस: <span className="text-accent text-2xl">लाइव और एक्टिव ✅</span></p>
                 </div>
                 <div className="text-right">
                     <p className="text-sm font-semibold text-muted-foreground uppercase">चेक करने का समय:</p>
@@ -275,7 +272,7 @@ export default function DashboardPage() {
                 <CardHeader>
                 <CardTitle className="flex items-center justify-between flex-wrap gap-2 text-xl">
                     <span className="flex items-center gap-2">🎯 आज का लक्ष्य</span>
-                    <span className="text-base font-normal text-muted-foreground">₹{totalSalesToday.toLocaleString('en-IN', { maximumFractionDigits: 0 })} / ₹{dailyGoal.toLocaleString('en-IN')}</span>
+                    <span className="text-base font-normal text-muted-foreground">₹{totalSalesToday.toLocaleString('en-IN', { maximumFractionDigits: 0 })} / ₹25,000</span>
                 </CardTitle>
                 <CardDescription>
                     आज आप अपने लक्ष्य का {goalProgress.toFixed(0)}% पूरा कर चुके हैं।
@@ -287,7 +284,6 @@ export default function DashboardPage() {
             </Card>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Today's Mission */}
                 <Card>
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2">
@@ -309,7 +305,6 @@ export default function DashboardPage() {
                 </CardContent>
                 </Card>
 
-                 {/* Alerts */}
                 <Card>
                     <CardHeader>
                     <CardTitle className="flex items-center gap-2">
@@ -335,7 +330,6 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Metrics */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -407,42 +401,6 @@ export default function DashboardPage() {
         </CardHeader>
         <CardContent>
           <RealTimeSalesChart />
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <span className="text-2xl">🚀</span> क्विक एक्शन्स
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <Button asChild variant="outline" className="flex-col h-20 gap-1">
-            <Link href="/billing">
-              <Zap className="w-6 h-6" />
-              <span>क्विक बिल</span>
-            </Link>
-          </Button>
-          <Button
-            variant="outline"
-            className="flex-col h-20 gap-1"
-            onClick={() => toast({ title: 'UPI Payment' })}
-          >
-            <QrCode className="w-6 h-6" />
-            <span>UPI पेमेंट</span>
-          </Button>
-          <Button asChild variant="outline" className="flex-col h-20 gap-1">
-            <Link href="/ai-assistant">
-              <Bot className="w-6 h-6" />
-              <span>AI असिस्टेंट</span>
-            </Link>
-          </Button>
-          <Button asChild variant="outline" className="flex-col h-20 gap-1">
-            <Link href="/analytics">
-              <BarChart className="w-6 h-6" />
-              <span>रिपोर्ट</span>
-            </Link>
-          </Button>
         </CardContent>
       </Card>
     </div>

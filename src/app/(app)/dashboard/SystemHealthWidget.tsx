@@ -66,16 +66,16 @@ const SystemHealthWidget = () => {
 
   useEffect(() => {
     fetchHealth();
-    const interval = setInterval(fetchHealth, 10000); // Refresh every 10 seconds
+    const interval = setInterval(fetchHealth, 15000); // Refresh every 15 seconds
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <Card>
+    <Card className="h-full">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <ShieldCheck className="w-6 h-6" />
-          A-Z सिस्टम चेक
+          A-Z सिस्टम चेक (101% गारंटी)
         </CardTitle>
         <CardDescription>सभी सिस्टम्स का रियल-टाइम स्टेटस</CardDescription>
       </CardHeader>
@@ -95,12 +95,12 @@ const SystemHealthWidget = () => {
         ) : (
             <ul className="space-y-3">
             {systemHealth.map((item, index) => (
-                <li key={index} className={`flex items-center justify-between gap-4 p-3 rounded-lg transition-all ${item.status === 'critical' ? 'bg-red-500/10' : item.status === 'warning' ? 'bg-accent/10' : ''}`}>
+                <li key={index} className={`flex items-center justify-between gap-4 p-3 rounded-lg transition-all ${item.status === 'critical' ? 'bg-red-500/10' : item.status === 'warning' ? 'bg-accent/10' : 'bg-muted/30'}`}>
                 <div className="flex items-center gap-3">
                     {getSystemIcon(item.name, item.status)}
-                    <span className="font-medium">{item.name}</span>
+                    <span className="font-medium text-sm">{item.name}</span>
                 </div>
-                <span className={cn('font-semibold transition-colors text-xs md:text-sm text-right',
+                <span className={cn('font-semibold transition-colors text-xs text-right',
                     item.status === 'ok' ? 'text-blue-500' : 
                     item.status === 'warning' ? 'text-accent' : 
                     'text-red-500'

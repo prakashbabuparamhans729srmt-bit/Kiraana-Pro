@@ -16,7 +16,6 @@ const ptSans = PT_Sans({
 export const metadata: Metadata = {
   title: "Kiraana AI Pro",
   description: "The Ultimate Smart Kirana Store Management System",
-  icons: [{ rel: "icon", url: "/favicon.ico" }],
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
