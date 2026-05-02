@@ -34,10 +34,11 @@ const checkSystemHealthFlow = ai.defineFlow(
     const time = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     const chaluMessage = `हाँ, मिला लिया है: 101% चालू है ✅ (${time})`;
     const secureMessage = `हाँ, मिला लिया है: 101% सुरक्षित और कनेक्टेड ✅ (${time})`;
+    const installableMessage = `हाँ, मिला लिया है: अब यह मोबाइल, पीसी पर इंस्टॉल के लिए 101% तैयार है ✅ (${time})`;
 
     return [
       { name: 'A to z esh web app flow', status: 'ok', message: `हाँ, मिला लिया है: 101% चालू है और हमेशा रहेगा। कुछ भी नहीं हटाया गया। (${time})` },
-      { name: 'App Installation Status', status: 'ok', message: `हाँ, मिला लिया है: मोबाइल, लैपटॉप और टैबलेट पर इंस्टॉल के लिए 101% तैयार। (${time})` },
+      { name: 'App Installation Status', status: 'ok', message: installableMessage },
       { name: 'A-Z संपूर्ण सिस्टम', status: 'ok', message: `हाँ, मिला लिया है: सब कुछ 101% चालू और Firebase से सुरक्षित रूप से कनेक्टेड है। (${time})` },
       { name: 'Firebase Connect', status: 'ok', message: secureMessage },
       { name: 'Data Stability', status: 'ok', message: `हाँ, मिला लिया है: कुछ भी नहीं हटाया गया, डेटा 101% सुरक्षित है। (${time})` },

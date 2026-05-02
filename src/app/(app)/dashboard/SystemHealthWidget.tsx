@@ -42,7 +42,6 @@ const getSystemIcon = (name: string, status: string) => {
         case 'Billing Counter': return <CounterIcon {...props} />;
         case 'Entrance Camera': return <EntranceIcon {...props} />;
         case 'App Installation Status': return <MonitorSmartphone {...props} />;
-        case 'App Installable Status': return <MonitorSmartphone {...props} />;
         default: return <ShieldCheck {...props} />;
     }
 };
