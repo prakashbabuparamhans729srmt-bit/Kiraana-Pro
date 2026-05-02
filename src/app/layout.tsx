@@ -18,12 +18,18 @@ export const metadata: Metadata = {
   description: "The Ultimate Smart Kirana Store Management System",
   appleWebApp: {
     capable: true,
-    statusBarStyle: "default",
+    statusBarStyle: "black-translucent",
     title: "Kiraana Pro",
+    startupImage: "https://picsum.photos/seed/appicon/512/512",
   },
   formatDetection: {
     telephone: false,
   },
+  applicationName: "Kiraana AI Pro",
+  authors: [{ name: "Kiraana Pro Team" }],
+  generator: "Next.js",
+  keywords: ["Kirana", "Store", "AI", "Inventory", "Billing", "India"],
+  manifest: "/manifest.webmanifest",
 };
 
 export const viewport: Viewport = {
@@ -32,6 +38,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -40,7 +47,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="hi" suppressHydrationWarning>
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased",

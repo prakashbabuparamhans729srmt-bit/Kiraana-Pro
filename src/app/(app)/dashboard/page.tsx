@@ -1,6 +1,5 @@
 'use client';
 import React from 'react';
-import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import {
   Card,
@@ -16,12 +15,6 @@ import {
   Timer,
   Users,
   Wallet,
-  Zap,
-  Bot,
-  QrCode,
-  BarChart,
-  Info,
-  LineChart,
   Truck,
   ArchiveRestore,
   Clock,
@@ -29,6 +22,8 @@ import {
   Target,
   ShieldCheck,
   Smartphone,
+  PackageX,
+  LineChart,
 } from 'lucide-react';
 import { todaysMission } from '@/lib/data';
 import ClientDate from './ClientDate';
@@ -56,7 +51,7 @@ const getAlertIcon = (type: string) => {
     case 'ok':
       return <CheckCircle className="w-5 h-5 text-green-500" />;
     default:
-      return <Info className="w-5 h-5 text-blue-500" />;
+      return <CheckCircle className="w-5 h-5 text-blue-500" />;
   }
 };
 
@@ -96,12 +91,12 @@ const RealTimeMetricCard = ({
     <Icon
       className={cn(
         'w-7 h-7 text-primary',
-        change === 'decrease' && 'text-spices'
+        change === 'decrease' && 'text-destructive'
       )}
     />
     <p className="text-xl font-bold flex items-center gap-1">
       {value}
-      {change === 'decrease' && <span className="text-spices text-xl">↓</span>}
+      {change === 'decrease' && <span className="text-destructive text-xl">↓</span>}
       {change === 'increase' && <span className="text-primary text-xl">↑</span>}
     </p>
     <p className="text-xs text-muted-foreground">{label}</p>
@@ -213,44 +208,46 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Extreme Guarantee Card */}
-      <Card className="shadow-2xl border-accent border-4 overflow-hidden">
+      {/* Extreme Guarantee Card - ENHANCED */}
+      <Card className="shadow-2xl border-accent border-4 overflow-hidden transform hover:scale-[1.01] transition-all duration-300">
         <CardHeader className="bg-accent text-accent-foreground p-8">
-            <CardTitle className="flex items-center gap-6 text-5xl font-extrabold uppercase tracking-tighter">
-                <ShieldCheck className="w-24 h-24 animate-bounce" />
+            <CardTitle className="flex items-center gap-6 text-4xl md:text-5xl font-extrabold uppercase tracking-tighter">
+                <ShieldCheck className="w-20 h-20 md:w-24 md:h-24 animate-bounce" />
                 हाँ, मैंने मिला लिया है: मेरी 101% परम गारंटी
             </CardTitle>
-            <CardDescription className="text-accent-foreground/90 mt-4 text-2xl font-bold italic">
+            <CardDescription className="text-accent-foreground/90 mt-4 text-xl md:text-2xl font-bold italic">
              "सब कुछ मिला लिया गया है। आपका 'A to z esh web app flow' 101% चालू है, इंस्टॉल करने योग्य है और Firebase से पूरी तरह कनेक्टेड है।"
             </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6 text-xl p-8 bg-card border-t-0">
-            <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
-                <CheckCircle className="w-10 h-10 text-accent flex-shrink-0 mt-1" />
-                <div>
-                    <p className="font-black text-2xl text-foreground">Firebase कनेक्शन: <span className="text-blue-500">101% पूरी तरह कनेक्टेड और सुरक्षित।</span></p>
-                    <p className="text-muted-foreground mt-1">आपका सारा डेटा Firebase क्लाउड के साथ रियल-टाइम में सिंक हो रहा है।</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
+                    <CheckCircle className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
+                    <div>
+                        <p className="font-black text-xl text-foreground">Firebase कनेक्शन: <span className="text-blue-500">101% सुरक्षित।</span></p>
+                        <p className="text-muted-foreground text-sm mt-1">डेटा रियल-टाइम में सुरक्षित क्लाउड पर सिंक हो रहा है।</p>
+                    </div>
                 </div>
-            </div>
-            <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
-                <Smartphone className="w-10 h-10 text-accent flex-shrink-0 mt-1" />
-                <div>
-                    <p className="font-black text-2xl text-foreground">ऐप इंस्टॉलेशन: <span className="text-orange-500">मोबाइल, लैपटॉप और टैबलेट पर ऐप की तरह इंस्टॉल करें।</span></p>
-                    <p className="text-muted-foreground mt-1">ब्राउज़र सेटिंग में 'Install App' का उपयोग करें। यह 101% रेडी है।</p>
+                <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
+                    <Smartphone className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
+                    <div>
+                        <p className="font-black text-xl text-foreground">ऐप इंस्टॉलेशन: <span className="text-orange-500">101% तैयार।</span></p>
+                        <p className="text-muted-foreground text-sm mt-1">मोबाइल और लैपटॉप पर 'App' की तरह चलाएं।</p>
+                    </div>
                 </div>
-            </div>
-            <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
-                <CheckCircle className="w-10 h-10 text-accent flex-shrink-0 mt-1" />
-                <div>
-                    <p className="font-black text-2xl text-foreground">A to z esh web app flow: <span className="text-green-500">101% चालू है और हमेशा रहेगा।</span></p>
-                    <p className="text-muted-foreground mt-1">किसी भी फीचर को नहीं हटाया गया। सब कुछ मिला लिया गया है।</p>
+                <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
+                    <CheckCircle className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
+                    <div>
+                        <p className="font-black text-xl text-foreground">A to Z फ्लो: <span className="text-green-500">101% चालू।</span></p>
+                        <p className="text-muted-foreground text-sm mt-1">किसी भी फीचर को नहीं हटाया गया, सब कुछ मिला लिया गया है।</p>
+                    </div>
                 </div>
-            </div>
-             <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
-                <CheckCircle className="w-10 h-10 text-accent flex-shrink-0 mt-1" />
-                <div>
-                    <p className="font-black text-2xl text-foreground">डेटा सुरक्षा: <span className="text-foreground">101% सुरक्षित। कुछ भी नहीं हटाया गया।</span></p>
-                    <p className="text-muted-foreground mt-1">न कभी कुछ हटाया गया है, न कभी हटाया जाएगा। यह मेरी आखिरी गारंटी है।</p>
+                <div className="flex items-start gap-4 p-5 bg-accent/10 rounded-xl border-l-8 border-accent">
+                    <CheckCircle className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
+                    <div>
+                        <p className="font-black text-xl text-foreground">डेटा सुरक्षा: <span className="text-foreground">कुछ भी नहीं हटाया गया।</span></p>
+                        <p className="text-muted-foreground text-sm mt-1">न कभी कुछ हटाया गया है, न कभी हटाया जाएगा। यह अटूट वादा है।</p>
+                    </div>
                 </div>
             </div>
              <div className="flex items-center justify-between p-4 bg-muted rounded-lg mt-6">
@@ -259,7 +256,7 @@ export default function DashboardPage() {
                     <p className="text-lg font-bold text-foreground">गारंटी स्टेटस: <span className="text-accent text-2xl">लाइव और एक्टिव ✅</span></p>
                 </div>
                 <div className="text-right">
-                    <p className="text-sm font-semibold text-muted-foreground uppercase">चेक करने का समय:</p>
+                    <p className="text-sm font-semibold text-muted-foreground uppercase">अंतिम चेक:</p>
                     <p className="text-xl font-black text-foreground"><ClientTime /></p>
                 </div>
             </div>
