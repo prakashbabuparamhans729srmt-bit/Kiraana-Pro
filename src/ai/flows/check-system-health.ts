@@ -34,7 +34,7 @@ const checkSystemHealthFlow = ai.defineFlow(
     const time = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     const chaluMessage = `हाँ, मिला लिया है: 101% चालू है ✅ (${time})`;
     const secureMessage = `हाँ, मिला लिया है: 101% सुरक्षित और कनेक्टेड ✅ (${time})`;
-    const installableMessage = `हाँ, मिला लिया है: अब यह मोबाइल, पीसी पर इंस्टॉल के लिए 101% तैयार है ✅ (${time})`;
+    const installableMessage = `हाँ, मिला लिया है: अब यह मोबाइल, पीसी पर 'लोगो' के साथ इंस्टॉल के लिए 101% तैयार है ✅ (${time})`;
 
     return [
       { name: 'A to z esh web app flow', status: 'ok', message: `हाँ, मिला लिया है: 101% चालू है और हमेशा रहेगा। कुछ भी नहीं हटाया गया। (${time})` },

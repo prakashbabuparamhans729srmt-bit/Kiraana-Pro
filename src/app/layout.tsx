@@ -30,6 +30,10 @@ export const metadata: Metadata = {
   generator: "Next.js",
   keywords: ["Kirana", "Store", "AI", "Inventory", "Billing", "India", "PWA"],
   manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "https://picsum.photos/seed/appicon/192/192",
+    apple: "https://picsum.photos/seed/appicon/192/192",
+  }
 };
 
 export const viewport: Viewport = {

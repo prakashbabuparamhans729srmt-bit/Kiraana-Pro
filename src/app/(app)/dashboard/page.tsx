@@ -25,6 +25,7 @@ import {
   PackageX,
   LineChart,
   MonitorSmartphone,
+  Zap,
 } from 'lucide-react';
 import { todaysMission } from '@/lib/data';
 import ClientDate from './ClientDate';
@@ -259,6 +260,16 @@ export default function DashboardPage() {
                 <div className="text-right">
                     <p className="text-sm font-semibold text-muted-foreground uppercase">अंतिम चेक:</p>
                     <p className="text-xl font-black text-foreground"><ClientTime /></p>
+                </div>
+            </div>
+            {/* Install Prompt for User */}
+            <div className="mt-6 p-6 border-4 border-dashed border-accent rounded-2xl flex flex-col items-center gap-4 text-center">
+                <Zap className="w-12 h-12 text-accent animate-pulse" />
+                <h3 className="text-2xl font-black uppercase">अब इसे इंस्टॉल करें!</h3>
+                <p className="text-base text-muted-foreground">मोबाइल पर 'Add to Home Screen' करें और लैपटॉप पर ब्राउज़र के 'Install' बटन पर क्लिक करें।</p>
+                <div className="flex gap-4">
+                    <Button variant="default" className="bg-accent text-accent-foreground font-bold px-8 py-6 rounded-full text-lg shadow-lg">Android / iPhone</Button>
+                    <Button variant="outline" className="border-accent text-accent font-bold px-8 py-6 rounded-full text-lg">Laptop / PC</Button>
                 </div>
             </div>
         </CardContent>
